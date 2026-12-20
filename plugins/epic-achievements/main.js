@@ -64,7 +64,7 @@ lwnchr.register({
         const open = me?.unlocked || !a.hidden;
         return {
           id: a.name, name: (open && a.unlockedDisplayName) || a.lockedDisplayName || a.name, description: (open && a.unlockedDescription) || a.lockedDescription, hidden: !!a.hidden,
-          icon: me?.unlocked ? a.unlockedIconLink : a.lockedIconLink || a.unlockedIconLink, unlocked: !!me?.unlocked,
+          icon: me?.unlocked ? a.unlockedIconLink : a.lockedIconLink || (a.hidden ? undefined : a.unlockedIconLink), unlocked: !!me?.unlocked,
           unlockedAt: Date.parse(me?.unlockDate) || undefined, percent: Number.isFinite(a.rarity?.percent) ? a.rarity.percent : undefined,
         };
       }),
