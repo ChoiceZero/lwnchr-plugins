@@ -1,7 +1,7 @@
 {
   "id": "battlenet",
   "name": "Battle.net",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "ChoiceZero",
   "description": "Finds Blizzard games installed with Battle.net.",
   "license": "GPL-3.0-or-later",

@@ -67,9 +67,11 @@ lwnchr.register({
   async owned(ctx) {
     const out = [];
     for (const root of heroicRoots(ctx)) {
+      // Heroic's library cache can be out of date about installs; installed.json is what scan reads too.
+      const installed = new Set(((await ctx.fs.readJSON(ctx.join(root, 'gog_store', 'installed.json')))?.installed || []).map(g => g?.appName));
       for (const g of await heroicLibrary(ctx, root)) {
         if (!g?.app_name || !g.title || g.install?.is_dlc || g.app_name === 'gog-redist') continue;
-        out.push({ id: g.app_name, name: g.title, platform: 'gog', installed: !!g.is_installed, image: g.art_cover || g.art_square, url: g.store_url, developer: g.developer });
+        out.push({ id: g.app_name, name: g.title, platform: 'gog', installed: installed.has(g.app_name), image: g.art_cover || g.art_square, url: g.store_url, developer: g.developer });
       }
     }
     return out;

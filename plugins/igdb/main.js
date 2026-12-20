@@ -35,7 +35,6 @@ lwnchr.register({
         source: 'IGDB', url: g.url, developer: companies('developer'), publisher: companies('publisher'),
         release: g.first_release_date ? new Date(g.first_release_date * 1000).toISOString().slice(0, 10) : undefined,
         genres: g.genres?.map(x => x.name).join(', ') || undefined,
-        metacritic: g.aggregated_rating ? Math.round(g.aggregated_rating) : undefined,
       },
     };
   },

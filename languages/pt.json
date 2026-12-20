@@ -1,7 +1,7 @@
 {
   "id": "pt",
   "name": "Português",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "author": "ChoiceZero",
   "description": "lwnchr em português.",
   "license": "GPL-3.0-or-later",
@@ -228,7 +228,8 @@
       "unhide": "Mostrar novamente",
       "hiddenSec": "Ocultos",
       "showAdult": "Conteúdo adulto",
-      "adultNote": "Mostrar jogos que a Steam marca com conteúdo sexual só para adultos ou nudez frequente"
+      "adultNote": "Mostrar jogos que a Steam marca com conteúdo sexual só para adultos ou nudez frequente",
+      "saveFail": "Não foi possível guardar a biblioteca: {0}"
     },
     "pages": {
       "about": "Sobre",

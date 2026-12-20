@@ -11,7 +11,8 @@ lwnchr.register({
       if (!/^Blizzard Entertainment$/i.test(k.Publisher || '') || !k.DisplayName || /^Battle\.net/i.test(k.DisplayName)) continue;
       // shortcut: starts the game's own launcher exe (from DisplayIcon), which hands over to Battle.net; battlenet:// product codes are not in the registry.
       const exe = exeOf(k.DisplayIcon);
-      if (exe || k.InstallLocation) out.push({ name: k.DisplayName, path: exe || k.InstallLocation, platform: 'battlenet' });
+      // Without an exe there is nothing to start (a folder would only open the file manager).
+      if (exe) out.push({ name: k.DisplayName, path: exe, platform: 'battlenet' });
     }
     return out;
   },

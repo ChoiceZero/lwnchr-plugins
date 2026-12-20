@@ -27,7 +27,10 @@ lwnchr.register({
         const code = PS3_LANGS[ctx.lang] || PS3_LANGS[ctx.lang.split('-')[0]];
         const text = (code && await ctx.fs.read(ctx.join(base, `TROP_${code}.SFM`))) || await ctx.fs.read(ctx.join(base, 'TROP.SFM'));
         const names = new Map((text ? LW.parseTrophyXml(text).trophies : conf.trophies).map(x => [x.id, x]));
-        const state = LW.parseTropusr(await ctx.fs.readBytes(ctx.join(base, 'TROPUSR.DAT')) || []);
+        const bytes = await ctx.fs.readBytes(ctx.join(base, 'TROPUSR.DAT'));
+        // Without the state file there is no telling what is unlocked, so nothing is reported as locked either.
+        if (!bytes) throw new Error(`Could not read ${ctx.join(base, 'TROPUSR.DAT')}`);
+        const state = LW.parseTropusr(bytes);
         return {
           kind: 'trophies',
           list: conf.trophies.map(x => ({

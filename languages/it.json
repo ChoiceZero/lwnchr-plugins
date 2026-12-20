@@ -1,7 +1,7 @@
 {
   "id": "it",
   "name": "Italiano",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "author": "ChoiceZero",
   "description": "lwnchr in italiano.",
   "license": "GPL-3.0-or-later",
@@ -228,7 +228,8 @@
       "unhide": "Mostra di nuovo",
       "hiddenSec": "Nascosti",
       "showAdult": "Contenuti per adulti",
-      "adultNote": "Mostra i giochi che Steam segnala con contenuti sessuali solo per adulti o nudità frequente"
+      "adultNote": "Mostra i giochi che Steam segnala con contenuti sessuali solo per adulti o nudità frequente",
+      "saveFail": "Impossibile salvare la libreria: {0}"
     },
     "pages": {
       "about": "Informazioni",

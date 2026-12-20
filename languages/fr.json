@@ -1,7 +1,7 @@
 {
   "id": "fr",
   "name": "Français",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "author": "ChoiceZero",
   "description": "Interface de lwnchr en français.",
   "license": "GPL-3.0-or-later",
@@ -228,7 +228,8 @@
       "unhide": "Afficher à nouveau",
       "hiddenSec": "Masqués",
       "showAdult": "Contenu adulte",
-      "adultNote": "Afficher les jeux que Steam signale comme ayant du contenu sexuel réservé aux adultes ou de la nudité fréquente"
+      "adultNote": "Afficher les jeux que Steam signale comme ayant du contenu sexuel réservé aux adultes ou de la nudité fréquente",
+      "saveFail": "Impossible d’enregistrer la bibliothèque : {0}"
     },
     "pages": {
       "about": "À propos",

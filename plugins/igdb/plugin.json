@@ -1,7 +1,7 @@
 {
   "id": "igdb",
   "name": "IGDB",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "ChoiceZero",
   "description": "Descriptions, artwork, developers, release dates and genres from IGDB, for games on any platform. Needs the client id and secret of a free Twitch developer app.",
   "license": "GPL-3.0-or-later",

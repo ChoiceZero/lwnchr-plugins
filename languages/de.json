@@ -1,7 +1,7 @@
 {
   "id": "de",
   "name": "Deutsch",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "author": "ChoiceZero",
   "description": "lwnchr auf Deutsch.",
   "license": "GPL-3.0-or-later",
@@ -228,7 +228,8 @@
       "unhide": "Wieder anzeigen",
       "hiddenSec": "Ausgeblendet",
       "showAdult": "Inhalte für Erwachsene",
-      "adultNote": "Spiele zeigen, die Steam mit sexuellen Inhalten nur für Erwachsene oder häufiger Nacktheit kennzeichnet"
+      "adultNote": "Spiele zeigen, die Steam mit sexuellen Inhalten nur für Erwachsene oder häufiger Nacktheit kennzeichnet",
+      "saveFail": "Die Bibliothek konnte nicht gespeichert werden: {0}"
     },
     "pages": {
       "about": "Info",
