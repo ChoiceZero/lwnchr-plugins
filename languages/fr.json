@@ -1,7 +1,7 @@
 {
   "id": "fr",
   "name": "Français",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "author": "ChoiceZero",
   "description": "Interface de lwnchr en français.",
   "license": "GPL-3.0-or-later",
@@ -218,7 +218,8 @@
       "region": "Région des boutiques",
       "regionNote": "Les prix et les classements des boutiques suivent cette région.",
       "noLive": "Aucun fournisseur de métadonnées ne donne les prix ni le nombre de joueurs en direct. Activez-en un dans Plugins.",
-      "platPlaytime": "Sur {0}"
+      "platPlaytime": "Sur {0}",
+      "dealCurrency": "Les offres et le prix le plus bas sont en {0} : leur fournisseur n'a pas de prix pour votre région."
     },
     "pages": {
       "about": "À propos",

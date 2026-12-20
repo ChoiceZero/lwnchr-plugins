@@ -11,7 +11,9 @@ lwnchr.register({
     if (!hit) return null;
     const [stores, g] = await Promise.all([ctx.fetchJSON(`${API}/stores`), ctx.fetchJSON(`${API}/games?id=${hit.gameID}`)]);
     const name = Object.fromEntries(stores.map(s => [s.storeID, s.storeName]));
+    // CheapShark tracks US prices only.
     return {
+      currency: 'USD',
       lowest: g.cheapestPriceEver ? { cents: Math.round(g.cheapestPriceEver.price * 100), t: g.cheapestPriceEver.date * 1000 } : null,
       deals: (g.deals || []).map(d => ({
         store: name[d.storeID] || `Store ${d.storeID}`, cents: Math.round(d.price * 100), retail: Math.round(d.retailPrice * 100), savings: Math.round(+d.savings),

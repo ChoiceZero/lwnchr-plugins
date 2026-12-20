@@ -1,21 +1,42 @@
 {
   "id": "igdb",
   "name": "IGDB",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "ChoiceZero",
   "description": "Descriptions, artwork, developers, release dates and genres from IGDB, for games on any platform. Needs the client id and secret of a free Twitch developer app.",
   "license": "GPL-3.0-or-later",
   "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
   "type": "metadata",
-  "platforms": ["linux", "windows", "macos"],
+  "platforms": [
+    "linux",
+    "windows",
+    "macos"
+  ],
   "entry": "main.js",
-  "permissions": ["network"],
-  "hosts": ["id.twitch.tv", "api.igdb.com"],
-  "provides": ["details"],
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "id.twitch.tv",
+    "api.igdb.com"
+  ],
+  "provides": [
+    "details"
+  ],
   "priority": 25,
   "settings": [
-    { "key": "clientId", "label": "Twitch client id", "type": "text", "placeholder": "From dev.twitch.tv/console/apps" },
-    { "key": "clientSecret", "label": "Twitch client secret", "type": "text", "secret": true }
+    {
+      "key": "clientId",
+      "label": "Twitch client id",
+      "type": "text",
+      "placeholder": "From dev.twitch.tv/console/apps"
+    },
+    {
+      "key": "clientSecret",
+      "label": "Twitch client secret",
+      "type": "text",
+      "secret": true
+    }
   ],
   "minAppVersion": "1.0.0"
 }

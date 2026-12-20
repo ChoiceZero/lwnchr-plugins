@@ -1,9 +1,9 @@
 {
   "id": "xbox",
   "name": "Xbox",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "ChoiceZero",
-  "description": "Finds PC Game Pass and Microsoft Store games that ship a MicrosoftGame.config.",
+  "description": "Finds PC Game Pass and Microsoft Store games: GDK games and older UWP games with Xbox services.",
   "license": "GPL-3.0-or-later",
   "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
   "type": "library",

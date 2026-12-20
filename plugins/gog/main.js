@@ -24,8 +24,29 @@ async function playtime(ctx) {
   return null;
 }
 
+// GOG achievements Heroic fetched when you opened the game's page (store_cache/gog_achievements.json, by product id):
+// { "<id>": { locale, achievements: [{ achievement_key, name, description, image_url_unlocked, image_url_locked, visible, rarity, date_unlocked }] } }.
+async function achievements(ctx) {
+  const id = /^heroic:\/\/launch\/gog\/([^/?#]+)/.exec(ctx.game.path || '')?.[1];
+  if (!id) return null;
+  for (const root of heroicRoots(ctx)) {
+    const list = (await ctx.fs.readJSON(ctx.join(root, 'store_cache', 'gog_achievements.json')))?.[decodeURIComponent(id)]?.achievements;
+    if (!Array.isArray(list) || !list.length) continue;
+    return {
+      kind: 'achievements',
+      list: list.map(a => ({
+        id: a.achievement_key || a.achievement_id, name: a.name, description: a.description, hidden: a.visible === false,
+        icon: a.date_unlocked ? a.image_url_unlocked : a.image_url_locked || a.image_url_unlocked,
+        unlocked: !!a.date_unlocked, unlockedAt: Date.parse(String(a.date_unlocked).replace(/([+-]\d\d)(\d\d)$/, '$1:$2')) || undefined, percent: Number.isFinite(+a.rarity) ? +a.rarity : undefined,
+      })),
+    };
+  }
+  return null;
+}
+
 lwnchr.register({
   playtime,
+  achievements,
   async scan(ctx) {
     const out = [];
     if (ctx.platform === 'windows') {

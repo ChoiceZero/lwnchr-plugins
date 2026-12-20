@@ -8,14 +8,16 @@ lwnchr lists this gallery under **Plugins, themes and languages → Gallery** ou
 | --- | --- | --- | --- |
 | [Steam](plugins/steam) | Installed Steam games, your Steam library for the Not installed tab, and Steam's recorded playtime | Linux, Windows, macOS | Files, Windows registry |
 | [Epic Games](plugins/epic) | Games from the Epic Games Launcher or Heroic, your Heroic Epic library, and Heroic's playtime | Linux, Windows, macOS | Files |
-| [GOG](plugins/gog) | Games from GOG Galaxy or Heroic, your Heroic GOG library, and Heroic's playtime | Linux, Windows, macOS | Files, Windows registry |
+| [GOG](plugins/gog) | Games from GOG Galaxy or Heroic, your Heroic GOG library, Heroic's playtime, and the GOG achievements Heroic loaded | Linux, Windows, macOS | Files, Windows registry |
 | [Heroic: Amazon and sideloaded](plugins/heroic) | Amazon Prime Gaming games and sideloaded apps in Heroic, and your Heroic Amazon library | Linux, Windows, macOS | Files |
-| [Lutris](plugins/lutris) | Games set up in Lutris | Linux | Files |
-| [itch.io](plugins/itch) | Games installed with the itch app | Linux, Windows, macOS | Files |
+| [Lutris](plugins/lutris) | Games installed in Lutris, with their titles and playtime | Linux | Files |
+| [itch.io](plugins/itch) | Games installed with the itch app, the program it would start, and its playtime | Linux, Windows, macOS | Files |
 | [Battle.net](plugins/battlenet) | Blizzard games installed with Battle.net | Windows | Windows registry |
-| [Xbox](plugins/xbox) | PC Game Pass and Microsoft Store games | Windows | Windows registry |
+| [Xbox](plugins/xbox) | PC Game Pass and Microsoft Store games, GDK and older UWP games with Xbox services | Windows | Windows registry |
 | [Steam](plugins/steam) | Also: Steam achievements from the cache on this computer | Linux, Windows, macOS | Files |
 | [Steam Web API](plugins/steam-web) | Steam achievements and rarity, with your Web API key and Steam ID | All | Network: api.steampowered.com |
+| [Epic Games achievements](plugins/epic-achievements) | Epic achievements and rarity; your unlocks when your Epic profile shows them publicly | All | Files, Network: store.epicgames.com |
+| [PlayStation Network](plugins/psn) | Your PSN trophies for games matched by name, with your NPSSO token | All | Network: ca.account.sony.com, m.np.playstation.com |
 | [RetroAchievements](plugins/retroachievements) | Achievements for emulated games, with your username and web API key | All | Network: retroachievements.org |
 | [RPCS3 trophies](plugins/rpcs3) | PlayStation 3 trophies saved by RPCS3 | Linux, Windows, macOS | Files |
 | [Xbox network](plugins/openxbl) | Xbox achievements through OpenXBL, with your xbl.io API key | All | Network: xbl.io |
@@ -248,7 +250,9 @@ With no `trending` provider on, Explore shows a warning instead of a grid; with 
 | `fs.realpath(path)` | The path with links resolved, to skip a folder seen twice. Needs `fs`. Older lwnchr builds lack it, so add `.catch(() => path)`. |
 | `reg(key, ...switches)` | The output of `reg query` with `/v` or `/s`. Parse it with `LW.parseRegQuery`. Windows only. Needs `registry`. |
 | `windows.query('xbox')` | JSON text listing installed Xbox games. Windows only. Needs `registry`. |
-| `fetchJSON(url, { headers, method, body })` | Fetches JSON over HTTPS from a host in `hosts`. `headers` may hold up to 10 plain string headers, such as an API key; lwnchr refuses `User-Agent`, `Host` and `Cookie`. `method` is `GET` (the default) or `POST`; `body` is a string of up to 10,000 characters. Needs `network`. |
+| `fetchJSON(url, { headers, method, body })` | Fetches JSON over HTTPS from a host in `hosts`. `headers` may hold up to 10 plain string headers, such as an API key or a sign-in cookie the user entered; lwnchr refuses `User-Agent` and `Host`. `method` is `GET` (the default) or `POST`; `body` is a string of up to 10,000 characters. Needs `network`. |
+| `fetch(url, { headers, method, body, redirect })` | Like `fetchJSON`, for any response: resolves with `{ status, headers, text }` (header names in lowercase) and doesn't fail on an HTTP error. `redirect: 'manual'` returns a redirect instead of following it, for sign-in flows that read its `location`. Needs `network`. |
+| `cache.get(key)`, `cache.set(key, value, seconds)` | Values kept for this session only, such as an access token: up to 50 JSON values of 100 kB each, for at most a day (an hour by default). `get` gives `null` once a value expired. |
 
 The helpers from lwnchr's `lib.js` are there as `LW`, for example `LW.parseVdf` and `LW.parseRegQuery`.
 
@@ -256,7 +260,7 @@ The helpers from lwnchr's `lib.js` are there as `LW`, for example `LW.parseVdf` 
 
 Every hook runs in a new sandboxed frame with no access to lwnchr's window, storage or the Tauri API. The plugin's code runs inside its own function, so its top-level names never clash with lwnchr's. The frame cannot use the network itself. Every request goes through `ctx`, and lwnchr checks it against the plugin's `permissions` and `hosts`. A hook that runs longer than 60 seconds is stopped.
 
-lwnchr lets the sandbox reach any HTTPS host and limits each plugin to the `hosts` in its own `plugin.json`, so a plugin can use any web API it declares.
+lwnchr lets the sandbox reach any HTTPS host and limits each plugin to the `hosts` in its own `plugin.json`, so a plugin can use any web API it declares. lwnchr follows redirects itself, up to 5, and every hop must be one of the plugin's hosts too. Requests share no cookies: a plugin sends only the headers it sets.
 
 ## Languages
 

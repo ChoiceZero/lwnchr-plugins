@@ -1,7 +1,7 @@
 {
   "id": "de",
   "name": "Deutsch",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "author": "ChoiceZero",
   "description": "lwnchr auf Deutsch.",
   "license": "GPL-3.0-or-later",
@@ -218,7 +218,8 @@
       "region": "Shop-Region",
       "regionNote": "Preise und Shop-Charts richten sich nach dieser Region.",
       "noLive": "Kein Metadaten-Anbieter liefert Live-Preise oder Spielerzahlen. Schalte einen unter Plugins ein.",
-      "platPlaytime": "Auf {0}"
+      "platPlaytime": "Auf {0}",
+      "dealCurrency": "Angebote und der niedrigste Preis sind in {0}: deren Anbieter hat keine Preise für deine Region."
     },
     "pages": {
       "about": "Info",

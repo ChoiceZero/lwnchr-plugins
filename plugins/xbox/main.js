@@ -1,5 +1,6 @@
 // Xbox plugin for lwnchr (Windows only).
-// shortcut: only finds PC Game Pass / Microsoft Store games that ship a MicrosoftGame.config (GDK titles).
+// Finds GDK games (MicrosoftGame.config) and older UWP games with Xbox services (xboxservices.config).
+// shortcut: a UWP game without Xbox services has nothing that marks it as a game, so it isn't found; add it by hand.
 /* global lwnchr */
 
 lwnchr.register({

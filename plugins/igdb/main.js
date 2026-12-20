@@ -10,13 +10,18 @@ lwnchr.register({
   async details(ctx) {
     const id = String(ctx.config.clientId || '').trim(), secret = String(ctx.config.clientSecret || '').trim();
     if (!id || !secret) return null;
-    // shortcut: asks Twitch for a new app token on every lookup (plugins keep no state between runs); fine at one lookup per game.
-    const auth = await ctx.fetchJSON(`https://id.twitch.tv/oauth2/token?client_id=${encodeURIComponent(id)}&client_secret=${encodeURIComponent(secret)}&grant_type=client_credentials`, { method: 'POST' });
-    if (!auth?.access_token) throw new Error('Twitch refused the client id or secret');
+    // One app token per session and client id: Twitch tokens last weeks, the session cache at most a day.
+    let token = await ctx.cache.get(`token:${id}`);
+    if (!token) {
+      const auth = await ctx.fetchJSON(`https://id.twitch.tv/oauth2/token?client_id=${encodeURIComponent(id)}&client_secret=${encodeURIComponent(secret)}&grant_type=client_credentials`, { method: 'POST' });
+      if (!auth?.access_token) throw new Error('Twitch refused the client id or secret');
+      token = auth.access_token;
+      await ctx.cache.set(`token:${id}`, token, Math.max(60, (+auth.expires_in || 3600) - 300));
+    }
     const name = ctx.game.name.replace(/["\\]/g, ' ');
     const hits = await ctx.fetchJSON('https://api.igdb.com/v4/games', {
       method: 'POST', body: `search "${name}"; fields ${FIELDS}; limit 5;`,
-      headers: { 'Client-ID': id, Authorization: `Bearer ${auth.access_token}`, 'Content-Type': 'text/plain' },
+      headers: { 'Client-ID': id, Authorization: `Bearer ${token}`, 'Content-Type': 'text/plain' },
     });
     const g = (hits || []).find(h => fold(h.name) === fold(ctx.game.name)) || hits?.[0];
     if (!g) return null;
