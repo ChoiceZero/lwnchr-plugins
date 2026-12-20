@@ -48,7 +48,8 @@ async function achievements(ctx) {
     if (!schema) continue;
     const files = (await ctx.fs.list(dir)).filter(f => f.startsWith('UserGameStats_') && f.endsWith(`_${app}.bin`));
     const account = await recentAccount(ctx, root);
-    const file = files.find(f => f === `UserGameStats_${account}_${app}.bin`) || files[0];
+    // Only the recent account's stats, or a single file; another account's unlocks must not show.
+    const file = files.find(f => f === `UserGameStats_${account}_${app}.bin`) || (files.length === 1 && !account ? files[0] : null);
     const user = file ? await ctx.fs.readBytes(ctx.join(dir, file)) : null;
     const list = LW.steamAchievements(LW.parseBinaryVdf(schema), user && LW.parseBinaryVdf(user), app, LW.steamLang(ctx.lang));
     if (list.length) return { kind: 'achievements', list };
@@ -71,7 +72,7 @@ async function ownedIds(ctx) {
   const ids = new Set();
   for (const root of await roots(ctx)) {
     for (const f of await ctx.fs.list(ctx.join(root, 'appcache', 'librarycache'))) if (/^\d+$/.test(f)) ids.add(f);
-    for (const [id, a] of Object.entries(await localApps(ctx, root))) if (a?.LastPlayed || a?.Playtime) ids.add(id);
+    for (const [id, a] of Object.entries(await localApps(ctx, root))) if (+a?.LastPlayed > 0 || +a?.Playtime > 0) ids.add(id);
   }
   return [...ids];
 }

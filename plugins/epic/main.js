@@ -42,7 +42,7 @@ lwnchr.register({
     for (const root of heroicRoots(ctx)) {
       const installed = await ctx.fs.readJSON(ctx.join(root, 'legendaryConfig', 'legendary', 'installed.json'));
       for (const g of Object.values(installed || {}))
-        if (g?.app_name && !g.is_dlc) out.push({ name: g.title || g.app_name, path: `heroic://launch/legendary/${g.app_name}`, platform: 'epic' });
+        if (g?.app_name && !g.is_dlc && !g.install?.is_dlc) out.push({ name: g.title || g.app_name, path: `heroic://launch/legendary/${g.app_name}`, platform: 'epic' });
     }
     return out;
   },

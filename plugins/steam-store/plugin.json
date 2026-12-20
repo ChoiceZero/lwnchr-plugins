@@ -1,7 +1,7 @@
 {
   "id": "steam-store",
   "name": "Steam Store",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "ChoiceZero",
   "description": "Artwork, descriptions, release details and prices from the Steam Store, Steam's trending and most-played charts for Explore, store search, and live player counts.",
   "license": "GPL-3.0-or-later",

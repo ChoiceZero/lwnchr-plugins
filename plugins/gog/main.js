@@ -58,7 +58,7 @@ lwnchr.register({
       if (!installed.length) continue;
       const titles = Object.fromEntries((await heroicLibrary(ctx, root)).map(g => [g.app_name, g.title]));
       for (const g of installed) {
-        const name = titles[g.appName] || String(g.install_path || g.appName).split(/[\\/]/).pop();
+        const name = titles[g.appName] || String(g.install_path || '').split(/[\\/]/).filter(Boolean).pop() || g.appName;
         if (g?.appName && !g.is_dlc) out.push({ name, path: `heroic://launch/gog/${g.appName}`, platform: 'gog' });
       }
     }

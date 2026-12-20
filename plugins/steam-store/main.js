@@ -49,7 +49,7 @@ async function appDetails(ctx, id) {
   const j = await ctx.fetchJSON(`${STORE}/api/appdetails?appids=${id}&cc=${cc(ctx)}&l=${lang(ctx)}`);
   return j?.[id]?.success ? j[id].data : null;
 }
-const priceOf = d => d.price_overview ? { cents: d.price_overview.final, currency: d.price_overview.currency } : d.is_free ? { cents: 0, currency: 'USD' } : null;
+const priceOf = (d, currency) => d.price_overview ? { cents: d.price_overview.final, currency: d.price_overview.currency } : d.is_free ? { cents: 0, currency } : null;
 
 lwnchr.register({
   async details(ctx) {
@@ -68,7 +68,7 @@ lwnchr.register({
         release: d.release_date?.date, genres: d.genres?.map(g => g.description).join(', '),
         metacritic: d.metacritic?.score, reviews: d.recommendations?.total,
       },
-      price: priceOf(d),
+      price: priceOf(d, ctx.currency),
     };
   },
 
@@ -100,6 +100,6 @@ lwnchr.register({
       ctx.fetchJSON(`${API}/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=${id}`),
       appDetails(ctx, id),
     ]);
-    return { players: players.value?.response?.player_count ?? null, price: d.value ? priceOf(d.value) : null };
+    return { players: players.value?.response?.player_count ?? null, price: d.value ? priceOf(d.value, ctx.currency) : null };
   },
 });

@@ -165,8 +165,12 @@ A plugin is a folder with a `plugin.json` and one JavaScript file.
 | `hosts` | Host names it may fetch from, such as `api.example.com`. Only with `network`. |
 | `settings` | Fields for its Configure form. `type` is `text` (with `multiline` and `placeholder`), `bool` or `select` (with `options`, a list of strings). `default` sets the starting value. `secret: true` hides a text value, for API keys. |
 | `minAppVersion` | The oldest lwnchr version it works with. |
+| `requires` | Other plugins it needs, by id, each optionally with a minimum version: `["epic", "steam>=1.2.0"]`. Each one must be installed and on. |
+| `conflicts` | Plugins it can't run beside, by id. lwnchr shows an error on both cards while both are on. |
 
 lwnchr checks every plugin when the Plugins page opens, after an install and after a save in the editor. The card lists what it found: errors (the code never calls `lwnchr.register`, uses access it didn't ask for, lists no hosts for `network`, lacks a hook its `provides` names) and warnings (access it never uses, browser APIs the sandbox blocks such as `fetch()` or `localStorage`, missing `version`/`author`/`description`/`license`/`repository`, malformed settings, hooks of another plugin type). It also notes problems seen while the plugin ran: requests the sandbox refused, hooks that failed or took over 15 seconds, and results it had to drop. **Check** runs it again.
+
+It also checks plugins against each other: a plugin in `requires` that is missing, off or too old, two plugins on that `conflicts` names, two library plugins with the same `platform` that both scan (games can show twice), and two metadata plugins that provide the same hook at the same `priority` (their order then depends on their names).
 
 ### Code
 

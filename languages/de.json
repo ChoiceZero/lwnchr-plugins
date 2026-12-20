@@ -1,7 +1,7 @@
 {
   "id": "de",
   "name": "Deutsch",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "author": "ChoiceZero",
   "description": "lwnchr auf Deutsch.",
   "license": "GPL-3.0-or-later",
@@ -349,7 +349,14 @@
       "issFailed": "{0} ist fehlgeschlagen: {1}",
       "issBadResult": "{0} hat {1} Einträge geliefert, die lwnchr nicht nutzen konnte.",
       "issNotList": "{0} hat etwas anderes als eine Liste geliefert.",
-      "issSlow": "{0} hat {1} Sekunden gedauert."
+      "issSlow": "{0} hat {1} Sekunden gedauert.",
+      "issBadRequire": "„{0}“ in „requires“ ist keine Plugin-ID wie „epic“ oder „epic>=1.1.0“.",
+      "issNeedsPlugin": "Es braucht das Plugin „{0}“, das nicht installiert ist.",
+      "issNeedsOn": "Es braucht {0}, das ausgeschaltet ist.",
+      "issNeedsVersion": "Es braucht {0} {1} oder neuer, installiert ist aber {2}.",
+      "issConflicts": "Es kann nicht neben {0} laufen. Schalte eines davon aus.",
+      "issSameScan": "Es und {0} suchen beide nach {1}-Spielen, daher können Spiele doppelt erscheinen.",
+      "issSamePriority": "Es und {0} liefern beide {1} mit Priorität {2}, daher hängt die Reihenfolge von ihren Namen ab."
     }
   }
 }
