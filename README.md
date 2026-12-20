@@ -16,6 +16,14 @@ lwnchr lists this gallery under **Plugins, themes and languages → Gallery** ou
 | [RPCS3 trophies](plugins/rpcs3) | PlayStation 3 trophies saved by RPCS3 | Linux, Windows, macOS | Files |
 | [Xbox network](plugins/openxbl) | Xbox achievements through OpenXBL, with your xbl.io API key | All | Network: xbl.io |
 
+| Metadata provider | Gives | Access |
+| --- | --- | --- |
+| [Steam Store](plugins/steam-store) | Artwork and details, Steam charts and search for Explore, Steam games for Not installed, player counts and prices | Network: store.steampowered.com, api.steampowered.com |
+| [Epic Games Store](plugins/epic-store) | The week's free games for Explore | Network: store-site-backend-static-ipv4.ak.epicgames.com |
+| [GOG catalog](plugins/gog-catalog) | GOG charts and search for Explore | Network: catalog.gog.com |
+| [CheapShark](plugins/cheapshark) | Prices by store and the lowest recorded price | Network: www.cheapshark.com |
+| [Wikipedia](plugins/wikipedia) | A description and an image for anything the others don't know | Network: en.wikipedia.org |
+
 | Theme | Look |
 | --- | --- |
 | [Dark](themes/dark.json) | The default: dark surfaces, thin borders, indigo accent |
@@ -138,7 +146,9 @@ A plugin is a folder with a `plugin.json` and one JavaScript file.
 | Field | Meaning |
 | --- | --- |
 | `id` | Lowercase letters, digits and dashes. It must match the folder name. A plugin you install replaces a built-in plugin with the same id. |
-| `type` | `library` (finds games) or `achievements` (syncs achievements and trophies). |
+| `type` | `library` (finds games), `achievements` (syncs achievements and trophies) or `metadata` (artwork, details, store charts and prices). |
+| `provides` | Metadata plugins only: the hooks it implements, any of `details`, `trending`, `search`, `items`, `live`. lwnchr runs only those hooks, and uses the list to tell the user when nothing provides a feature. |
+| `priority` | Metadata plugins only: lower numbers go first. The built-ins use 10 (Steam Store) to 90 (Wikipedia). Default 50. |
 | `platform` | The service its games belong to, such as `steam` or `epic`. lwnchr uses it for the sidebar, the store links and the logo. A new value gets a sidebar entry named after the plugin. |
 | `platforms` | The systems it runs on: `linux`, `windows`, `macos`. Leave it out for all three. |
 | `entry` | The JavaScript file name in the plugin's folder. |
@@ -181,6 +191,22 @@ lwnchr.register({
 
 `owned` returns a list of `{ name, id?, installed, url?, image?, description?, developer?, platform? }`. A Steam entry may give only `{ steamAppId, installed }`, and lwnchr fills in the rest from the Steam store.
 
+### Metadata hooks
+
+A plugin of type `metadata` implements the hooks in its `provides` list. Store items share one shape: `{ id, name, service?, image?, hero?, url?, steamAppId?, description?, meta?, price?, players?, badge? }`. `image`, `hero` and `url` must be HTTPS. `meta` may hold `developer`, `publisher`, `release`, `genres`, `reviews`, `metacritic`, `source` and `url`. `price` is `{ cents, base?, discount?, currency }`. `badge` may be `freeNow`.
+
+| Hook | Gets | Returns | Used for |
+| --- | --- | --- | --- |
+| `details` | `ctx.game`: `{ name, path, steamAppId? }` | `{ description, image, hero?, steamAppId?, meta, price? }` or `null` | Artwork and details for a shortcut. Providers run in priority order until one answers. |
+| `trending` | `ctx.kind`: `trending` or `popular` | A list of store items | The Explore tab and its banner. Every provider's list is shown, in priority order. |
+| `search` | `ctx.query` | A list of store items | Explore search. |
+| `items` | `ctx.steamAppIds` | A list of store items | Steam games that a library plugin listed by app id only, for Not installed. |
+| `live` | `ctx.game`: `{ steamAppId }` | `{ players?, price?, lowest?: { cents, t }, deals?: [{ store, cents, retail, savings }] }` | Player counts and prices. Every provider runs; the first value for each field wins and deals are joined. |
+
+With no `trending` provider on, Explore shows a warning instead of a grid; with no `items` provider, Not installed does too.
+
+### Achievements hook
+
 `achievements` returns `{ kind, url?, list }` or `null`. `kind` is `achievements` or `trophies`. Each list entry is `{ id, name, description?, icon?, unlocked, unlockedAt?, hidden?, grade?, percent? }`: `icon` is an HTTPS URL or a local file path, `unlockedAt` is milliseconds since 1970, `grade` is `platinum`, `gold`, `silver` or `bronze`, and `percent` is the share of players who have it. lwnchr asks the plugin for the game's platform first, then the others, and keeps the first non-empty answer. Values the user set by hand stay until the platform agrees.
 
 ### ctx
@@ -208,7 +234,7 @@ The helpers from lwnchr's `lib.js` are there as `LW`, for example `LW.parseVdf` 
 
 ### The sandbox
 
-Every hook runs in a new sandboxed frame with no access to lwnchr's window, storage or the Tauri API. The frame cannot use the network itself. Every request goes through `ctx`, and lwnchr checks it against the plugin's `permissions` and `hosts`. A hook that runs longer than 60 seconds is stopped.
+Every hook runs in a new sandboxed frame with no access to lwnchr's window, storage or the Tauri API. The plugin's code runs inside its own function, so its top-level names never clash with lwnchr's. The frame cannot use the network itself. Every request goes through `ctx`, and lwnchr checks it against the plugin's `permissions` and `hosts`. A hook that runs longer than 60 seconds is stopped.
 
 lwnchr's own network allowlist also applies. `fetchJSON` reaches only hosts that lwnchr's build allows, even when they are listed in `hosts`.
 

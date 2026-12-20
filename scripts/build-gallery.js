@@ -9,7 +9,8 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const LANG_ID = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/;
-const TYPES = ['library', 'achievements'];
+const TYPES = ['library', 'achievements', 'metadata'];
+const META_HOOKS = ['details', 'trending', 'search', 'items', 'live'];
 const PERMS = ['fs', 'registry', 'network'];
 const META = ['id', 'name', 'version', 'author', 'description', 'license', 'repository'];
 const errors = [];
@@ -27,7 +28,9 @@ const plugins = dirs('plugins').filter(d => fs.existsSync(path.join(root, 'plugi
   need(/^[\w.-]+\.js$/.test(m.entry || '') && fs.existsSync(path.join(root, 'plugins', d, m.entry || '')), where, 'entry must name a .js file in the folder');
   need(Array.isArray(m.permissions) && m.permissions.every(p => PERMS.includes(p)), where, `permissions must be a list of: ${PERMS.join(', ')}`);
   need(!m.hosts || (Array.isArray(m.hosts) && m.hosts.every(h => /^[a-z0-9.-]+$/i.test(h))), where, 'hosts must be a list of host names');
-  return { ...pick(m, [...META, 'type', 'platform', 'platforms', 'permissions', 'hosts', 'minAppVersion']), path: `plugins/${d}` };
+  need(m.type !== 'metadata' || (Array.isArray(m.provides) && m.provides.length && m.provides.every(h => META_HOOKS.includes(h))), where, `provides must be a list of: ${META_HOOKS.join(', ')}`);
+  need(m.priority == null || Number.isFinite(m.priority), where, 'priority must be a number');
+  return { ...pick(m, [...META, 'type', 'platform', 'platforms', 'permissions', 'hosts', 'provides', 'priority', 'minAppVersion']), path: `plugins/${d}` };
 });
 
 const themes = dirs('themes').filter(f => f.endsWith('.json')).map(f => {

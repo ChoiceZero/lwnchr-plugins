@@ -1,0 +1,22 @@
+{
+  "id": "wikipedia",
+  "name": "Wikipedia",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "A description and an image from English Wikipedia, for games and apps no other provider knows.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "metadata",
+  "entry": "main.js",
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "en.wikipedia.org"
+  ],
+  "provides": [
+    "details"
+  ],
+  "priority": 90,
+  "minAppVersion": "1.0.0"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "steam-store",
+  "name": "Steam Store",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "Artwork, descriptions, release details and prices from the Steam Store, Steam's trending and most-played charts for Explore, store search, and live player counts.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "metadata",
+  "platform": "steam",
+  "entry": "main.js",
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "store.steampowered.com",
+    "api.steampowered.com"
+  ],
+  "provides": [
+    "details",
+    "trending",
+    "search",
+    "items",
+    "live"
+  ],
+  "priority": 10,
+  "minAppVersion": "1.0.0"
+}

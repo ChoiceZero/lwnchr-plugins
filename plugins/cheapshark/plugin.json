@@ -1,0 +1,22 @@
+{
+  "id": "cheapshark",
+  "name": "CheapShark",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "Prices by store and the lowest recorded price for Steam games, from CheapShark.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "metadata",
+  "entry": "main.js",
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "www.cheapshark.com"
+  ],
+  "provides": [
+    "live"
+  ],
+  "priority": 40,
+  "minAppVersion": "1.0.0"
+}

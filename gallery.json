@@ -3,6 +3,28 @@
   "description": "The plugins, themes and languages that ship with lwnchr.",
   "plugins": [
     {
+      "id": "cheapshark",
+      "name": "CheapShark",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Prices by store and the lowest recorded price for Steam games, from CheapShark.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "metadata",
+      "permissions": [
+        "network"
+      ],
+      "hosts": [
+        "www.cheapshark.com"
+      ],
+      "provides": [
+        "live"
+      ],
+      "priority": 40,
+      "minAppVersion": "1.0.0",
+      "path": "plugins/cheapshark"
+    },
+    {
       "id": "epic",
       "name": "Epic Games",
       "version": "1.0.0",
@@ -23,6 +45,29 @@
       "hosts": [],
       "minAppVersion": "1.0.0",
       "path": "plugins/epic"
+    },
+    {
+      "id": "epic-store",
+      "name": "Epic Games Store",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "The week's free games on the Epic Games Store, for the Explore tab.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "metadata",
+      "platform": "epic",
+      "permissions": [
+        "network"
+      ],
+      "hosts": [
+        "store-site-backend-static-ipv4.ak.epicgames.com"
+      ],
+      "provides": [
+        "trending"
+      ],
+      "priority": 20,
+      "minAppVersion": "1.0.0",
+      "path": "plugins/epic-store"
     },
     {
       "id": "gog",
@@ -46,6 +91,30 @@
       "hosts": [],
       "minAppVersion": "1.0.0",
       "path": "plugins/gog"
+    },
+    {
+      "id": "gog-catalog",
+      "name": "GOG catalog",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Trending and bestselling games from the GOG catalog for Explore, and GOG store search.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "metadata",
+      "platform": "gog",
+      "permissions": [
+        "network"
+      ],
+      "hosts": [
+        "catalog.gog.com"
+      ],
+      "provides": [
+        "trending",
+        "search"
+      ],
+      "priority": 30,
+      "minAppVersion": "1.0.0",
+      "path": "plugins/gog-catalog"
     },
     {
       "id": "openxbl",
@@ -141,6 +210,34 @@
       "path": "plugins/steam"
     },
     {
+      "id": "steam-store",
+      "name": "Steam Store",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Artwork, descriptions, release details and prices from the Steam Store, Steam's trending and most-played charts for Explore, store search, and live player counts.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "metadata",
+      "platform": "steam",
+      "permissions": [
+        "network"
+      ],
+      "hosts": [
+        "store.steampowered.com",
+        "api.steampowered.com"
+      ],
+      "provides": [
+        "details",
+        "trending",
+        "search",
+        "items",
+        "live"
+      ],
+      "priority": 10,
+      "minAppVersion": "1.0.0",
+      "path": "plugins/steam-store"
+    },
+    {
       "id": "steam-web",
       "name": "Steam Web API",
       "version": "1.0.0",
@@ -163,6 +260,28 @@
       ],
       "minAppVersion": "1.0.0",
       "path": "plugins/steam-web"
+    },
+    {
+      "id": "wikipedia",
+      "name": "Wikipedia",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "A description and an image from English Wikipedia, for games and apps no other provider knows.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "metadata",
+      "permissions": [
+        "network"
+      ],
+      "hosts": [
+        "en.wikipedia.org"
+      ],
+      "provides": [
+        "details"
+      ],
+      "priority": 90,
+      "minAppVersion": "1.0.0",
+      "path": "plugins/wikipedia"
     },
     {
       "id": "xbox",
@@ -224,7 +343,7 @@
     {
       "id": "de",
       "name": "Deutsch",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "ChoiceZero",
       "description": "lwnchr auf Deutsch.",
       "license": "GPL-3.0-or-later",
@@ -234,7 +353,7 @@
     {
       "id": "fr",
       "name": "Français",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "ChoiceZero",
       "description": "Interface de lwnchr en français.",
       "license": "GPL-3.0-or-later",
@@ -244,7 +363,7 @@
     {
       "id": "it",
       "name": "Italiano",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "ChoiceZero",
       "description": "lwnchr in italiano.",
       "license": "GPL-3.0-or-later",
@@ -254,7 +373,7 @@
     {
       "id": "pt",
       "name": "Português",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "ChoiceZero",
       "description": "lwnchr em português.",
       "license": "GPL-3.0-or-later",
