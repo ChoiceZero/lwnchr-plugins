@@ -30,7 +30,7 @@ const plugins = dirs('plugins').filter(d => fs.existsSync(path.join(root, 'plugi
   need(!m.hosts || (Array.isArray(m.hosts) && m.hosts.every(h => /^[a-z0-9.-]+$/i.test(h))), where, 'hosts must be a list of host names');
   need(m.type !== 'metadata' || (Array.isArray(m.provides) && m.provides.length && m.provides.every(h => META_HOOKS.includes(h))), where, `provides must be a list of: ${META_HOOKS.join(', ')}`);
   need(m.priority == null || Number.isFinite(m.priority), where, 'priority must be a number');
-  return { ...pick(m, [...META, 'type', 'platform', 'platforms', 'permissions', 'hosts', 'provides', 'priority', 'minAppVersion']), path: `plugins/${d}` };
+  return { ...pick(m, [...META, 'type', 'platform', 'platforms', 'permissions', 'hosts', 'provides', 'priority', 'requires', 'conflicts', 'minAppVersion']), path: `plugins/${d}` };
 });
 
 const themes = dirs('themes').filter(f => f.endsWith('.json')).map(f => {

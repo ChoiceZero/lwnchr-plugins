@@ -559,7 +559,7 @@
     {
       "id": "de",
       "name": "Deutsch",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "author": "ChoiceZero",
       "description": "lwnchr auf Deutsch.",
       "license": "GPL-3.0-or-later",
@@ -569,7 +569,7 @@
     {
       "id": "fr",
       "name": "Français",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "author": "ChoiceZero",
       "description": "Interface de lwnchr en français.",
       "license": "GPL-3.0-or-later",
@@ -579,7 +579,7 @@
     {
       "id": "it",
       "name": "Italiano",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "author": "ChoiceZero",
       "description": "lwnchr in italiano.",
       "license": "GPL-3.0-or-later",
@@ -589,7 +589,7 @@
     {
       "id": "pt",
       "name": "Português",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "author": "ChoiceZero",
       "description": "lwnchr em português.",
       "license": "GPL-3.0-or-later",

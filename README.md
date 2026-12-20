@@ -2,7 +2,10 @@
 
 The default plugin, theme and language gallery for [lwnchr](https://github.com/ChoiceZero/lwnchr), the game and app launcher.
 
-lwnchr lists this gallery under **Plugins, themes and languages → Gallery** out of the box. You can add other galleries there by pasting a GitHub repository link, or an https link to any web folder that holds a `gallery.json`.
+lwnchr lists this gallery under **Settings → Gallery** out of the box. You can add other galleries there by pasting a GitHub repository link, or an https link to any web folder that holds a `gallery.json`.
+
+> [!WARNING]
+> **Third-party plugins.** Plugins, themes and language packs that don't ship with lwnchr are made by third parties. The lwnchr developers don't review, control or endorse them, and aren't responsible for any damage, data loss, malware, security problem or legal issue that comes from installing or using them. lwnchr does not endorse piracy: don't use lwnchr or its plugins to get, run or share games or software you have no right to use. Install and use third-party plugins at your own risk.
 
 | Plugin | Finds | Systems | Access |
 | --- | --- | --- | --- |
@@ -172,6 +175,10 @@ lwnchr checks every plugin when the Plugins page opens, after an install and aft
 
 It also checks plugins against each other: a plugin in `requires` that is missing, off or too old, two plugins on that `conflicts` names, two library plugins with the same `platform` that both scan (games can show twice), and two metadata plugins that provide the same hook at the same `priority` (their order then depends on their names).
 
+A plugin whose `requires` aren't met (missing, off, too old, or itself unable to run) doesn't run, and neither does one that `conflicts` with a plugin that runs. When two plugins name each other in `conflicts`, the first by name keeps running. Turning on a plugin that conflicts with one that is on offers to turn the other one off. The gallery shows `requires` that aren't installed, and doesn't offer plugins whose `minAppVersion` or `platforms` rule out this lwnchr.
+
+Plugins lwnchr can't run show as **Unsupported** with the reason: an unknown `type`, a `plugin.json` that fails the checks above, or a folder name that doesn't match the `id`. lwnchr still reads a few older `plugin.json` shapes, converting them and warning the author: a single string where a list belongs (`"permissions": "network"`), hosts written as URLs (`https://api.example.com/`), a missing `permissions` (read as none) and a `priority` written as a string.
+
 ### Code
 
 The entry file calls `lwnchr.register` with the hooks it implements. Each hook gets a `ctx` and may be `async`.
@@ -287,7 +294,7 @@ A language pack is one JSON file. Its `id` is a language code such as `nl` or `p
 }
 ```
 
-- `strings` has three tables: `app` (the main window), `pages` (Help, About, Legal, Setup) and `plugins` (the Plugins, themes and languages page).
+- `strings` has three tables: `app` (the main window), `pages` (Help, About, Legal, Setup) and `plugins` (the Plugins, Languages, Gallery and Data sections of Settings).
 - Any key a pack leaves out shows in English. The language's card shows how much it covers.
 - Keep placeholders such as `{0}`, `{lib}` and `{rom}` as they are.
 - Strings may use only simple HTML: `a` (with an `https://` `href`), `b`, `i`, `em`, `strong`, `s`, `small`, `code`, `kbd`, `br`, `p`, `h3`, `h4`, `ul`, `ol`, `li`, `dl`, `dt` and `dd`, plus a `class`. lwnchr shows any other tag as plain text.
