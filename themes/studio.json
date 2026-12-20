@@ -1,0 +1,44 @@
+{
+  "id": "studio",
+  "name": "Studio",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "description": "A compact layout: collections on the right, details along the bottom and the toolbar at the bottom edge. Amber accent, tighter corners.",
+  "scheme": "dark",
+  "colors": {
+    "bg": "#0b0d12",
+    "panel": "#11141b",
+    "raise": "#171b24",
+    "hover": "#1d2230",
+    "line": "rgba(160, 180, 255, .08)",
+    "line2": "rgba(160, 180, 255, .14)",
+    "text": "#e6e8ee",
+    "text2": "#c3c7d2",
+    "muted": "#8a90a0",
+    "faint": "#596073",
+    "accent": "#f5a524",
+    "on-accent": "#1a1204",
+    "danger": "#ef5f5f",
+    "success": "#5fd39a",
+    "tip-bg": "#1d2230"
+  },
+  "font": {
+    "family": "\"IBM Plex Sans\", Inter, system-ui, sans-serif",
+    "size": 12.5
+  },
+  "radius": {
+    "large": 4,
+    "small": 3
+  },
+  "layout": {
+    "sidebar": "right",
+    "panel": "bottom",
+    "toolbar": "bottom",
+    "density": "compact",
+    "sidebarWidth": 180,
+    "panelHeight": 280
+  },
+  "css": ""
+}

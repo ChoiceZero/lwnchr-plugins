@@ -1,0 +1,51 @@
+// Epic Games plugin for lwnchr: the Epic Games Launcher's manifests (Windows, macOS) and Heroic (any system).
+/* global lwnchr */
+
+const heroicRoots = ctx => [
+  ...(ctx.platform === 'linux'
+    ? [`${ctx.home}/.config/heroic`, `${ctx.home}/.var/app/com.heroicgameslauncher.hgl/config/heroic`]
+    : [ctx.join(ctx.appdata, 'heroic')]),
+  ...ctx.lines(ctx.config.heroicPath),
+];
+
+const manifestDir = ctx => ctx.platform === 'windows' ? ctx.join(ctx.programdata, 'Epic', 'EpicGamesLauncher', 'Data', 'Manifests')
+  : ctx.platform === 'macos' ? `${ctx.home}/Library/Application Support/Epic/EpicGamesLauncher/Data/Manifests` : null;
+
+async function launcherGames(ctx) {
+  const dir = manifestDir(ctx), out = [];
+  if (!dir) return out;
+  for (const f of await ctx.fs.list(dir)) {
+    if (!f.endsWith('.item')) continue;
+    const m = await ctx.fs.readJSON(ctx.join(dir, f));
+    if (!m?.AppName || !(m.AppCategories || []).includes('games')) continue;
+    const id = [m.CatalogNamespace, m.CatalogItemId, m.AppName].map(encodeURIComponent).join('%3A');
+    out.push({ name: m.DisplayName || m.AppName, path: `com.epicgames.launcher://apps/${id}?action=launch&silent=true`, platform: 'epic' });
+  }
+  return out;
+}
+
+lwnchr.register({
+  async scan(ctx) {
+    const out = await launcherGames(ctx);
+    for (const root of heroicRoots(ctx)) {
+      const installed = await ctx.fs.readJSON(ctx.join(root, 'legendaryConfig', 'legendary', 'installed.json'));
+      for (const g of Object.values(installed || {}))
+        if (g?.app_name && !g.is_dlc) out.push({ name: g.title || g.app_name, path: `heroic://launch/legendary/${g.app_name}`, platform: 'epic' });
+    }
+    return out;
+  },
+  // Heroic caches the whole Epic library, installed or not. The Epic Games Launcher keeps no readable list.
+  async owned(ctx) {
+    const out = [];
+    for (const root of heroicRoots(ctx)) {
+      for (const g of (await ctx.fs.readJSON(ctx.join(root, 'store_cache', 'legendary_library.json')))?.library || []) {
+        if (!g?.app_name || !g.title || g.install?.is_dlc) continue;
+        out.push({
+          id: g.app_name, name: g.title, platform: 'epic', installed: !!g.is_installed, image: g.art_cover || g.art_square,
+          url: g.store_url, description: g.extra?.about?.shortDescription || g.extra?.about?.description || '', developer: g.developer,
+        });
+      }
+    }
+    return out;
+  },
+});

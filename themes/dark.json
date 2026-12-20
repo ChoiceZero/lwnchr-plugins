@@ -1,0 +1,44 @@
+{
+  "id": "dark",
+  "name": "Dark",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "description": "lwnchr's default look: dark surfaces, thin borders and an indigo accent.",
+  "scheme": "dark",
+  "colors": {
+    "bg": "#0e0f11",
+    "panel": "#141517",
+    "raise": "#1b1c1f",
+    "hover": "#202125",
+    "line": "rgba(255, 255, 255, .07)",
+    "line2": "rgba(255, 255, 255, .12)",
+    "text": "#e4e5e7",
+    "text2": "#c9cbcf",
+    "muted": "#8b8e95",
+    "faint": "#5d6066",
+    "accent": "#5e6ad2",
+    "danger": "#eb5757",
+    "success": "#6fd39b",
+    "tip-bg": "#26272b"
+  },
+  "font": {
+    "family": "Inter, \"Inter Variable\", system-ui, -apple-system, sans-serif",
+    "size": 13
+  },
+  "radius": {
+    "large": 10,
+    "small": 8
+  },
+  "layout": {
+    "sidebar": "left",
+    "panel": "right",
+    "toolbar": "top",
+    "density": "comfortable",
+    "sidebarWidth": 196,
+    "panelWidth": 420,
+    "panelHeight": 300
+  },
+  "css": ""
+}

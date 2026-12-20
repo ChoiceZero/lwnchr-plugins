@@ -1,0 +1,31 @@
+{
+  "id": "gog",
+  "name": "GOG",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "Finds GOG games installed with GOG Galaxy or Heroic, and your Heroic GOG library.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "library",
+  "platform": "gog",
+  "platforms": [
+    "linux",
+    "windows",
+    "macos"
+  ],
+  "entry": "main.js",
+  "permissions": [
+    "fs",
+    "registry"
+  ],
+  "hosts": [],
+  "settings": [
+    {
+      "key": "heroicPath",
+      "label": "Extra Heroic config folder",
+      "type": "text",
+      "placeholder": "Only if Heroic keeps its config somewhere unusual"
+    }
+  ],
+  "minAppVersion": "1.0.0"
+}

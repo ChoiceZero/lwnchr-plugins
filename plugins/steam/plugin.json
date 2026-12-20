@@ -1,0 +1,32 @@
+{
+  "id": "steam",
+  "name": "Steam",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "Finds installed Steam games, and the games in your Steam library for the Not installed tab.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "library",
+  "platform": "steam",
+  "platforms": [
+    "linux",
+    "windows",
+    "macos"
+  ],
+  "entry": "main.js",
+  "permissions": [
+    "fs",
+    "registry"
+  ],
+  "hosts": [],
+  "settings": [
+    {
+      "key": "extraRoots",
+      "label": "Extra Steam folders",
+      "type": "text",
+      "multiline": true,
+      "placeholder": "One folder per line"
+    }
+  ],
+  "minAppVersion": "1.0.0"
+}

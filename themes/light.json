@@ -1,0 +1,41 @@
+{
+  "id": "light",
+  "name": "Light",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "description": "A bright theme for daylight, with the same layout as Dark.",
+  "scheme": "light",
+  "colors": {
+    "bg": "#f5f5f7",
+    "panel": "#ffffff",
+    "raise": "#f0f0f3",
+    "hover": "#e9e9ee",
+    "line": "rgba(0, 0, 0, .08)",
+    "line2": "rgba(0, 0, 0, .14)",
+    "text": "#1b1c1f",
+    "text2": "#3a3c42",
+    "muted": "#6b6e76",
+    "faint": "#9a9da5",
+    "accent": "#4f5bd5",
+    "danger": "#d93f3f",
+    "success": "#1f9d55",
+    "tip-bg": "#ffffff"
+  },
+  "font": {
+    "family": "Inter, \"Inter Variable\", system-ui, -apple-system, sans-serif",
+    "size": 13
+  },
+  "radius": {
+    "large": 10,
+    "small": 8
+  },
+  "layout": {
+    "sidebar": "left",
+    "panel": "right",
+    "toolbar": "top",
+    "density": "comfortable"
+  },
+  "css": ".chip { background: rgba(255, 255, 255, .8); }\n.row .name { text-shadow: none; }\n.row .art { opacity: .35; }\n.tip { box-shadow: 0 6px 20px rgba(0, 0, 0, .12); }"
+}

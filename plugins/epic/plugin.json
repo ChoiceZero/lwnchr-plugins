@@ -1,0 +1,30 @@
+{
+  "id": "epic",
+  "name": "Epic Games",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "Finds Epic Games Store games installed with the Epic Games Launcher or Heroic, and your Heroic Epic library.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "library",
+  "platform": "epic",
+  "platforms": [
+    "linux",
+    "windows",
+    "macos"
+  ],
+  "entry": "main.js",
+  "permissions": [
+    "fs"
+  ],
+  "hosts": [],
+  "settings": [
+    {
+      "key": "heroicPath",
+      "label": "Extra Heroic config folder",
+      "type": "text",
+      "placeholder": "Only if Heroic keeps its config somewhere unusual"
+    }
+  ],
+  "minAppVersion": "1.0.0"
+}
