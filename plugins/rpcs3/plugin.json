@@ -1,7 +1,7 @@
 {
   "id": "rpcs3",
   "name": "RPCS3 trophies",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "ChoiceZero",
   "description": "PS3 trophies from the RPCS3 emulator's save folder, matched by game name. Works for shortcuts that run with an emulator.",
   "license": "GPL-3.0-or-later",
