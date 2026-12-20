@@ -1,7 +1,7 @@
 {
   "id": "de",
   "name": "Deutsch",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "author": "ChoiceZero",
   "description": "lwnchr auf Deutsch.",
   "license": "GPL-3.0-or-later",
@@ -223,7 +223,12 @@
       "setGeneral": "Allgemein",
       "setLook": "Darstellung",
       "setData": "Daten",
-      "backToLib": "Zurück zur Bibliothek"
+      "backToLib": "Zurück zur Bibliothek",
+      "hide": "Ausblenden",
+      "unhide": "Wieder anzeigen",
+      "hiddenSec": "Ausgeblendet",
+      "showAdult": "Inhalte für Erwachsene",
+      "adultNote": "Spiele zeigen, die Steam mit sexuellen Inhalten nur für Erwachsene oder häufiger Nacktheit kennzeichnet"
     },
     "pages": {
       "about": "Info",

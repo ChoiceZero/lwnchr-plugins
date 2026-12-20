@@ -58,8 +58,10 @@ lwnchr.register({
       kind: 'achievements',
       list: defs.map(({ achievement: a }) => {
         const me = mine.get(a.name);
+        // A hidden achievement keeps its locked text until it is unlocked.
+        const open = me?.unlocked || !a.hidden;
         return {
-          id: a.name, name: a.unlockedDisplayName || a.lockedDisplayName, description: a.unlockedDescription || a.lockedDescription, hidden: !!a.hidden,
+          id: a.name, name: (open && a.unlockedDisplayName) || a.lockedDisplayName || a.name, description: (open && a.unlockedDescription) || a.lockedDescription, hidden: !!a.hidden,
           icon: me?.unlocked ? a.unlockedIconLink : a.lockedIconLink || a.unlockedIconLink, unlocked: !!me?.unlocked,
           unlockedAt: Date.parse(me?.unlockDate) || undefined, percent: Number.isFinite(a.rarity?.percent) ? a.rarity.percent : undefined,
         };

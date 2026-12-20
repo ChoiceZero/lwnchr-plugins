@@ -14,18 +14,24 @@ async function roots(ctx) {
   return [...out.values()];
 }
 
-async function installed(ctx) {
-  const games = new Map();
+// Every steamapps folder: each Steam root and the libraries its libraryfolders.vdf lists.
+async function libraries(ctx) {
+  const dirs = new Set();
   for (const root of await roots(ctx)) {
     const lf = LW.parseVdf(await ctx.fs.read(ctx.join(root, 'steamapps', 'libraryfolders.vdf'))).libraryfolders || {};
-    for (const lib of new Set([root, ...Object.values(lf).map(l => l.path).filter(Boolean)])) {
-      const dir = ctx.join(lib, 'steamapps');
-      for (const f of await ctx.fs.list(dir)) {
-        if (!/^appmanifest_\d+\.acf$/.test(f)) continue;
-        const a = LW.parseVdf(await ctx.fs.read(ctx.join(dir, f))).AppState;
-        if (a?.appid && a.name && !LW.isSteamTool(a.name))
-          games.set(a.appid, { name: a.name, path: `steam://rungameid/${a.appid}`, steamAppId: a.appid, platform: 'steam' });
-      }
+    for (const lib of [root, ...Object.values(lf).map(l => l.path).filter(Boolean)]) dirs.add(ctx.join(lib, 'steamapps'));
+  }
+  return [...dirs];
+}
+
+async function installed(ctx) {
+  const games = new Map();
+  for (const dir of await libraries(ctx)) {
+    for (const f of await ctx.fs.list(dir)) {
+      if (!/^appmanifest_\d+\.acf$/.test(f)) continue;
+      const a = LW.parseVdf(await ctx.fs.read(ctx.join(dir, f))).AppState;
+      if (a?.appid && a.name && !LW.isSteamTool(a.name))
+        games.set(a.appid, { name: a.name, path: `steam://rungameid/${a.appid}`, steamAppId: a.appid, platform: 'steam' });
     }
   }
   return [...games.values()];
@@ -93,7 +99,9 @@ lwnchr.register({
   achievements,
   playtime,
   async owned(ctx) {
-    const have = new Set((await installed(ctx)).map(g => g.steamAppId));
+    // Installed means an appmanifest exists; the file names are enough, so no manifest is parsed here.
+    const have = new Set();
+    for (const dir of await libraries(ctx)) for (const f of await ctx.fs.list(dir)) { const m = /^appmanifest_(\d+)\.acf$/.exec(f); if (m) have.add(m[1]); }
     return (await ownedIds(ctx)).map(id => ({ platform: 'steam', steamAppId: id, installed: have.has(id) }));
   },
 });

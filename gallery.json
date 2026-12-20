@@ -69,7 +69,7 @@
     {
       "id": "epic-achievements",
       "name": "Epic Games achievements",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "ChoiceZero",
       "description": "Achievements and how rare they are for Epic Games Store games, from the store's public data. Your unlocks show when your Epic profile shares achievements publicly; lwnchr uses the account id Heroic signed in with, or the one you enter.",
       "license": "GPL-3.0-or-later",
@@ -117,7 +117,7 @@
     {
       "id": "gog",
       "name": "GOG",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "author": "ChoiceZero",
       "description": "Finds GOG games installed with GOG Galaxy or Heroic, your Heroic GOG library, the playtime Heroic recorded, and the GOG achievements Heroic loaded.",
       "license": "GPL-3.0-or-later",
@@ -378,7 +378,7 @@
     {
       "id": "steam",
       "name": "Steam",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "author": "ChoiceZero",
       "description": "Finds installed Steam games, the games in your Steam library for the Not installed tab, achievements from Steam's cache on this computer, and the playtime Steam recorded.",
       "license": "GPL-3.0-or-later",
@@ -401,7 +401,7 @@
     {
       "id": "steam-store",
       "name": "Steam Store",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "author": "ChoiceZero",
       "description": "Artwork, descriptions, release details and prices from the Steam Store, Steam's trending and most-played charts for Explore, store search, and live player counts.",
       "license": "GPL-3.0-or-later",
@@ -559,7 +559,7 @@
     {
       "id": "de",
       "name": "Deutsch",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "author": "ChoiceZero",
       "description": "lwnchr auf Deutsch.",
       "license": "GPL-3.0-or-later",
@@ -569,7 +569,7 @@
     {
       "id": "fr",
       "name": "Français",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "author": "ChoiceZero",
       "description": "Interface de lwnchr en français.",
       "license": "GPL-3.0-or-later",
@@ -579,7 +579,7 @@
     {
       "id": "it",
       "name": "Italiano",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "author": "ChoiceZero",
       "description": "lwnchr in italiano.",
       "license": "GPL-3.0-or-later",
@@ -589,7 +589,7 @@
     {
       "id": "pt",
       "name": "Português",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "author": "ChoiceZero",
       "description": "lwnchr em português.",
       "license": "GPL-3.0-or-later",

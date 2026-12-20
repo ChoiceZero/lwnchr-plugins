@@ -37,7 +37,7 @@ async function achievements(ctx) {
       list: list.map(a => ({
         id: a.achievement_key || a.achievement_id, name: a.name, description: a.description, hidden: a.visible === false,
         icon: a.date_unlocked ? a.image_url_unlocked : a.image_url_locked || a.image_url_unlocked,
-        unlocked: !!a.date_unlocked, unlockedAt: Date.parse(String(a.date_unlocked).replace(/([+-]\d\d)(\d\d)$/, '$1:$2')) || undefined, percent: Number.isFinite(+a.rarity) ? +a.rarity : undefined,
+        unlocked: !!a.date_unlocked, unlockedAt: Date.parse(String(a.date_unlocked).replace(/([+-]\d\d)(\d\d)$/, '$1:$2')) || undefined, percent: a.rarity != null && a.rarity !== '' && Number.isFinite(+a.rarity) ? +a.rarity : undefined,
       })),
     };
   }

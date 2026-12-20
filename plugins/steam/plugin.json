@@ -1,7 +1,7 @@
 {
   "id": "steam",
   "name": "Steam",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "author": "ChoiceZero",
   "description": "Finds installed Steam games, the games in your Steam library for the Not installed tab, achievements from Steam's cache on this computer, and the playtime Steam recorded.",
   "license": "GPL-3.0-or-later",

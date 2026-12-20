@@ -17,6 +17,8 @@ const call = (ctx, method, input) => ctx.fetchJSON(`${API}/${method}/v1/?input_j
 function item(it, currency = 'USD') {
   const bp = it.best_purchase_option, rv = it.reviews?.summary_filtered;
   return {
+    // Steam's content descriptors 3 (adult only sexual content) and 4 (frequent nudity or sexual content).
+    adult: (it.content_descriptorids || []).some(d => d === 3 || d === 4) || undefined,
     id: String(it.appid), service: 'steam', steamAppId: String(it.appid), name: it.name,
     image: asset(it, 'header') || `${CDN}steam/apps/${it.appid}/header.jpg`,
     hero: asset(it, 'library_hero') || asset(it, 'header'),

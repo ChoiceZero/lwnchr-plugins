@@ -1,7 +1,7 @@
 {
   "id": "pt",
   "name": "Português",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "author": "ChoiceZero",
   "description": "lwnchr em português.",
   "license": "GPL-3.0-or-later",
@@ -223,7 +223,12 @@
       "setGeneral": "Geral",
       "setLook": "Aparência",
       "setData": "Dados",
-      "backToLib": "Voltar à biblioteca"
+      "backToLib": "Voltar à biblioteca",
+      "hide": "Ocultar",
+      "unhide": "Mostrar novamente",
+      "hiddenSec": "Ocultos",
+      "showAdult": "Conteúdo adulto",
+      "adultNote": "Mostrar jogos que a Steam marca com conteúdo sexual só para adultos ou nudez frequente"
     },
     "pages": {
       "about": "Sobre",
