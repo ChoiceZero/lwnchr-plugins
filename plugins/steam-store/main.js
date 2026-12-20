@@ -7,12 +7,14 @@ const CDN = 'https://shared.akamai.steamstatic.com/store_item_assets/';
 const REQ = { include_assets: true, include_basic_info: true, include_release: true, include_reviews: true };
 
 const lang = ctx => LW.steamLang(ctx.lang);
+// The store region (ctx.region, like 'us') and its currency (ctx.currency) pick the prices.
+const cc = ctx => ctx.region || 'us';
 const names = list => list?.map(x => x.name).join(', ') || undefined;
 const asset = (it, k) => it.assets?.[k] ? CDN + it.assets.asset_url_format.replace('${FILENAME}', it.assets[k]) : '';
 const call = (ctx, method, input) => ctx.fetchJSON(`${API}/${method}/v1/?input_json=${encodeURIComponent(JSON.stringify(input))}`);
 
-// One IStoreBrowseService item as a store item.
-function item(it) {
+// One IStoreBrowseService item as a store item. Its prices are in the request's currency.
+function item(it, currency = 'USD') {
   const bp = it.best_purchase_option, rv = it.reviews?.summary_filtered;
   return {
     id: String(it.appid), service: 'steam', steamAppId: String(it.appid), name: it.name,
@@ -25,8 +27,8 @@ function item(it) {
       release: it.release?.steam_release_date ? new Date(it.release.steam_release_date * 1000).toISOString().slice(0, 10) : undefined,
       reviews: rv?.review_score_label ? `${rv.review_score_label} · ${rv.percent_positive}%` : undefined,
     },
-    price: it.is_free ? { cents: 0, currency: 'USD' }
-      : bp ? { cents: +bp.final_price_in_cents, base: +bp.original_price_in_cents, discount: bp.discount_pct || 0, currency: 'USD' } : null,
+    price: it.is_free ? { cents: 0, currency }
+      : bp ? { cents: +bp.final_price_in_cents, base: +bp.original_price_in_cents, discount: bp.discount_pct || 0, currency } : null,
   };
 }
 const isGame = it => it?.success === 1 && it.type === 0 && it.name;
@@ -36,15 +38,15 @@ async function items(ctx, ids) {
   const out = new Map();
   for (let i = 0; i < ids.length; i += 100) {
     const r = await call(ctx, 'IStoreBrowseService/GetItems', {
-      ids: ids.slice(i, i + 100).map(appid => ({ appid: +appid })), context: { language: lang(ctx), country_code: 'US' }, data_request: REQ,
+      ids: ids.slice(i, i + 100).map(appid => ({ appid: +appid })), context: { language: lang(ctx), country_code: cc(ctx).toUpperCase() }, data_request: REQ,
     });
-    for (const it of r.response?.store_items || []) if (isGame(it)) out.set(String(it.appid), item(it));
+    for (const it of r.response?.store_items || []) if (isGame(it)) out.set(String(it.appid), item(it, ctx.currency));
   }
   return ids.map(id => out.get(String(id))).filter(Boolean);
 }
 
 async function appDetails(ctx, id) {
-  const j = await ctx.fetchJSON(`${STORE}/api/appdetails?appids=${id}&cc=us&l=${lang(ctx)}`);
+  const j = await ctx.fetchJSON(`${STORE}/api/appdetails?appids=${id}&cc=${cc(ctx)}&l=${lang(ctx)}`);
   return j?.[id]?.success ? j[id].data : null;
 }
 const priceOf = d => d.price_overview ? { cents: d.price_overview.final, currency: d.price_overview.currency } : d.is_free ? { cents: 0, currency: 'USD' } : null;
@@ -53,7 +55,7 @@ lwnchr.register({
   async details(ctx) {
     let id = ctx.game.steamAppId;
     if (!id) {
-      const s = await ctx.fetchJSON(`${STORE}/api/storesearch/?term=${encodeURIComponent(ctx.game.name)}&l=english&cc=us`);
+      const s = await ctx.fetchJSON(`${STORE}/api/storesearch/?term=${encodeURIComponent(ctx.game.name)}&l=english&cc=${cc(ctx)}`);
       id = LW.pickSteamMatch(s.items, ctx.game.name)?.id;
     }
     const d = id && await appDetails(ctx, id);
@@ -78,13 +80,13 @@ lwnchr.register({
       return (await items(ctx, ranks.slice(0, 100).map(r => r.appid))).map(g => ({ ...g, players: peak[g.steamAppId] }));
     }
     const top = await call(ctx, 'IStoreTopSellersService/GetWeeklyTopSellers', {
-      country_code: 'US', context: { language: lang(ctx), country_code: 'US' }, data_request: REQ, page_count: 100,
+      country_code: cc(ctx).toUpperCase(), context: { language: lang(ctx), country_code: cc(ctx).toUpperCase() }, data_request: REQ, page_count: 100,
     });
-    return (top.response?.ranks || []).map(r => r.item).filter(isGame).map(item);
+    return (top.response?.ranks || []).map(r => r.item).filter(isGame).map(it => item(it, ctx.currency));
   },
 
   async search(ctx) {
-    const s = await ctx.fetchJSON(`${STORE}/api/storesearch/?term=${encodeURIComponent(ctx.query)}&l=english&cc=us`);
+    const s = await ctx.fetchJSON(`${STORE}/api/storesearch/?term=${encodeURIComponent(ctx.query)}&l=english&cc=${cc(ctx)}`);
     return items(ctx, (s.items || []).filter(i => i.type === 'app').map(i => i.id));
   },
 

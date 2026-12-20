@@ -12,7 +12,7 @@ function item(p) {
 }
 
 const catalog = async (ctx, params) =>
-  ((await ctx.fetchJSON(`https://catalog.gog.com/v1/catalog?limit=48&productType=in:game,pack&countryCode=US&locale=en-US&currencyCode=USD&${params}`)).products || []).map(item);
+  ((await ctx.fetchJSON(`https://catalog.gog.com/v1/catalog?limit=48&productType=in:game,pack&countryCode=${(ctx.region || 'us').toUpperCase()}&locale=en-US&currencyCode=${ctx.currency || 'USD'}&${params}`)).products || []).map(item);
 
 lwnchr.register({
   trending: ctx => catalog(ctx, ctx.kind === 'popular' ? 'order=desc:bestselling' : 'order=desc:trending'),

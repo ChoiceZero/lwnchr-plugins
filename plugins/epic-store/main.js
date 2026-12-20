@@ -4,8 +4,12 @@
 lwnchr.register({
   async trending(ctx) {
     if (ctx.kind === 'popular') return [];
-    const j = await ctx.fetchJSON('https://store-site-backend-static-ipv4.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=US&allowCountries=US');
-    return (j.data?.Catalog?.searchStore?.elements || [])
+    const get = async c => (await ctx.fetchJSON(`https://store-site-backend-static-ipv4.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=${c}&allowCountries=${c}`)).data?.Catalog?.searchStore?.elements || [];
+    // Some regions (Germany, for one) get an empty list; the US list is the fallback.
+    const C = (ctx.region || 'us').toUpperCase();
+    let list = await get(C);
+    if (!list.length && C !== 'US') list = await get('US');
+    return list
       .filter(e => e.promotions?.promotionalOffers?.[0]?.promotionalOffers?.length)
       .map(e => {
         const img = type => e.keyImages?.find(k => k.type === type)?.url;

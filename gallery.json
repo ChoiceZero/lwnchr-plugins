@@ -3,6 +3,26 @@
   "description": "The plugins, themes and languages that ship with lwnchr.",
   "plugins": [
     {
+      "id": "battlenet",
+      "name": "Battle.net",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Finds Blizzard games installed with Battle.net.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "library",
+      "platform": "battlenet",
+      "platforms": [
+        "windows"
+      ],
+      "permissions": [
+        "registry"
+      ],
+      "hosts": [],
+      "minAppVersion": "1.0.0",
+      "path": "plugins/battlenet"
+    },
+    {
       "id": "cheapshark",
       "name": "CheapShark",
       "version": "1.0.0",
@@ -27,7 +47,7 @@
     {
       "id": "epic",
       "name": "Epic Games",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "ChoiceZero",
       "description": "Finds Epic Games Store games installed with the Epic Games Launcher or Heroic, and your Heroic Epic library.",
       "license": "GPL-3.0-or-later",
@@ -49,7 +69,7 @@
     {
       "id": "epic-store",
       "name": "Epic Games Store",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "ChoiceZero",
       "description": "The week's free games on the Epic Games Store, for the Explore tab.",
       "license": "GPL-3.0-or-later",
@@ -72,7 +92,7 @@
     {
       "id": "gog",
       "name": "GOG",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "ChoiceZero",
       "description": "Finds GOG games installed with GOG Galaxy or Heroic, and your Heroic GOG library.",
       "license": "GPL-3.0-or-later",
@@ -95,7 +115,7 @@
     {
       "id": "gog-catalog",
       "name": "GOG catalog",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "ChoiceZero",
       "description": "Trending and bestselling games from the GOG catalog for Explore, and GOG store search.",
       "license": "GPL-3.0-or-later",
@@ -115,6 +135,98 @@
       "priority": 30,
       "minAppVersion": "1.0.0",
       "path": "plugins/gog-catalog"
+    },
+    {
+      "id": "heroic",
+      "name": "Heroic: Amazon and sideloaded",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Finds Amazon Prime Gaming games and sideloaded apps in Heroic, your Heroic Amazon library, and the playtime Heroic recorded.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "library",
+      "platform": "amazon",
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "permissions": [
+        "fs"
+      ],
+      "hosts": [],
+      "minAppVersion": "1.0.0",
+      "path": "plugins/heroic"
+    },
+    {
+      "id": "igdb",
+      "name": "IGDB",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Descriptions, artwork, developers, release dates and genres from IGDB, for games on any platform. Needs the client id and secret of a free Twitch developer app.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "metadata",
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "hosts": [
+        "id.twitch.tv",
+        "api.igdb.com"
+      ],
+      "provides": [
+        "details"
+      ],
+      "priority": 25,
+      "minAppVersion": "1.0.0",
+      "path": "plugins/igdb"
+    },
+    {
+      "id": "itch",
+      "name": "itch.io",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Finds games installed with the itch app.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "library",
+      "platform": "itch",
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "permissions": [
+        "fs"
+      ],
+      "hosts": [],
+      "minAppVersion": "1.0.0",
+      "path": "plugins/itch"
+    },
+    {
+      "id": "lutris",
+      "name": "Lutris",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Finds the games set up in Lutris and starts them through Lutris.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "library",
+      "platform": "lutris",
+      "platforms": [
+        "linux"
+      ],
+      "permissions": [
+        "fs"
+      ],
+      "hosts": [],
+      "minAppVersion": "1.0.0",
+      "path": "plugins/lutris"
     },
     {
       "id": "openxbl",
@@ -139,6 +251,33 @@
       ],
       "minAppVersion": "1.0.0",
       "path": "plugins/openxbl"
+    },
+    {
+      "id": "rawg",
+      "name": "RAWG",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Descriptions, artwork, developers and genres from the RAWG video game database. Needs a free RAWG API key.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "metadata",
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "hosts": [
+        "api.rawg.io"
+      ],
+      "provides": [
+        "details"
+      ],
+      "priority": 35,
+      "minAppVersion": "1.0.0",
+      "path": "plugins/rawg"
     },
     {
       "id": "retroachievements",
@@ -189,9 +328,9 @@
     {
       "id": "steam",
       "name": "Steam",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "ChoiceZero",
-      "description": "Finds installed Steam games, the games in your Steam library for the Not installed tab, and achievements from Steam's cache on this computer.",
+      "description": "Finds installed Steam games, the games in your Steam library for the Not installed tab, achievements from Steam's cache on this computer, and the playtime Steam recorded.",
       "license": "GPL-3.0-or-later",
       "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
       "type": "library",
@@ -212,7 +351,7 @@
     {
       "id": "steam-store",
       "name": "Steam Store",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "ChoiceZero",
       "description": "Artwork, descriptions, release details and prices from the Steam Store, Steam's trending and most-played charts for Explore, store search, and live player counts.",
       "license": "GPL-3.0-or-later",
@@ -262,9 +401,36 @@
       "path": "plugins/steam-web"
     },
     {
+      "id": "steamgriddb",
+      "name": "SteamGridDB",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Community artwork from SteamGridDB: wide covers and hero banners for any game, Steam or not. Other providers fill in the description. Needs a free SteamGridDB API key.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "metadata",
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "hosts": [
+        "www.steamgriddb.com"
+      ],
+      "provides": [
+        "details"
+      ],
+      "priority": 5,
+      "minAppVersion": "1.0.0",
+      "path": "plugins/steamgriddb"
+    },
+    {
       "id": "wikipedia",
       "name": "Wikipedia",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "ChoiceZero",
       "description": "A description and an image from English Wikipedia, for games and apps no other provider knows.",
       "license": "GPL-3.0-or-later",
@@ -343,7 +509,7 @@
     {
       "id": "de",
       "name": "Deutsch",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "ChoiceZero",
       "description": "lwnchr auf Deutsch.",
       "license": "GPL-3.0-or-later",
@@ -353,7 +519,7 @@
     {
       "id": "fr",
       "name": "Français",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "ChoiceZero",
       "description": "Interface de lwnchr en français.",
       "license": "GPL-3.0-or-later",
@@ -363,7 +529,7 @@
     {
       "id": "it",
       "name": "Italiano",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "ChoiceZero",
       "description": "lwnchr in italiano.",
       "license": "GPL-3.0-or-later",
@@ -373,7 +539,7 @@
     {
       "id": "pt",
       "name": "Português",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "ChoiceZero",
       "description": "lwnchr em português.",
       "license": "GPL-3.0-or-later",

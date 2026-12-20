@@ -13,7 +13,19 @@ async function heroicLibrary(ctx, root) {
   return ((await ctx.fs.readJSON(ctx.join(root, 'store_cache', 'gog_library.json'))) || (await ctx.fs.readJSON(ctx.join(root, 'gog_store', 'library.json'))))?.games || [];
 }
 
+// Heroic's play record for a game it launches (store/timestamp.json, by app name): { minutes, lastPlayed (ms) }.
+async function playtime(ctx) {
+  const app = /^heroic:\/\/launch\/gog\/([^/?#]+)/.exec(ctx.game.path || '')?.[1];
+  if (!app) return null;
+  for (const root of heroicRoots(ctx)) {
+    const t = (await ctx.fs.readJSON(ctx.join(root, 'store', 'timestamp.json')))?.[decodeURIComponent(app)];
+    if (+t?.totalPlayed > 0) return { minutes: +t.totalPlayed, lastPlayed: Date.parse(t.lastPlayed) || undefined };
+  }
+  return null;
+}
+
 lwnchr.register({
+  playtime,
   async scan(ctx) {
     const out = [];
     if (ctx.platform === 'windows') {

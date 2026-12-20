@@ -1,0 +1,20 @@
+{
+  "id": "steamgriddb",
+  "name": "SteamGridDB",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "Community artwork from SteamGridDB: wide covers and hero banners for any game, Steam or not. Other providers fill in the description. Needs a free SteamGridDB API key.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "metadata",
+  "platforms": ["linux", "windows", "macos"],
+  "entry": "main.js",
+  "permissions": ["network"],
+  "hosts": ["www.steamgriddb.com"],
+  "provides": ["details"],
+  "priority": 5,
+  "settings": [
+    { "key": "apiKey", "label": "API key", "type": "text", "secret": true, "placeholder": "From steamgriddb.com/profile/preferences/api" }
+  ],
+  "minAppVersion": "1.0.0"
+}

@@ -1,7 +1,7 @@
 {
   "id": "wikipedia",
   "name": "Wikipedia",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "ChoiceZero",
   "description": "A description and an image from English Wikipedia, for games and apps no other provider knows.",
   "license": "GPL-3.0-or-later",

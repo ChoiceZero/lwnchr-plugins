@@ -8,9 +8,10 @@ async function roots(ctx) {
     : ctx.platform === 'macos' ? [`${h}/Library/Application Support/Steam`]
     : [`${h}/.local/share/Steam`, `${h}/.steam/steam`, `${h}/.var/app/com.valvesoftware.Steam/.local/share/Steam`];
   list.push(...ctx.lines(ctx.config.extraRoots));
-  const out = [];
-  for (const p of list) if (p && await ctx.fs.exists(p)) out.push(p);
-  return out;
+  // ~/.steam/steam is usually a link to ~/.local/share/Steam: one entry per real folder. Older lwnchr builds have no realpath.
+  const out = new Map();
+  for (const p of list) if (p && await ctx.fs.exists(p)) { const real = await ctx.fs.realpath(p).catch(() => p); if (!out.has(real)) out.set(real, p); }
+  return [...out.values()];
 }
 
 async function installed(ctx) {
@@ -55,24 +56,41 @@ async function achievements(ctx) {
   return null;
 }
 
+// Per-app play records of the most recent account: { appid: { Playtime (minutes), LastPlayed (unix seconds) } }.
+async function localApps(ctx, root) {
+  const account = await recentAccount(ctx, root);
+  if (!account) return {};
+  const cfg = LW.parseVdf(await ctx.fs.read(ctx.join(root, 'userdata', account, 'config', 'localconfig.vdf')));
+  const steam = cfg.UserLocalConfigStore?.Software?.Valve?.Steam || cfg.UserLocalConfigStore?.Software?.valve?.Steam || {};
+  return steam.apps || steam.Apps || {};
+}
+
 // Without a Web API key Steam has no offline list of owned games, so this combines the apps Steam cached
 // library art for with the apps the most recent account has played. lwnchr fills in names and art.
 async function ownedIds(ctx) {
   const ids = new Set();
   for (const root of await roots(ctx)) {
     for (const f of await ctx.fs.list(ctx.join(root, 'appcache', 'librarycache'))) if (/^\d+$/.test(f)) ids.add(f);
-    const account = await recentAccount(ctx, root);
-    if (!account) continue;
-    const cfg = LW.parseVdf(await ctx.fs.read(ctx.join(root, 'userdata', account, 'config', 'localconfig.vdf')));
-    const steam = cfg.UserLocalConfigStore?.Software?.Valve?.Steam || cfg.UserLocalConfigStore?.Software?.valve?.Steam || {};
-    for (const [id, a] of Object.entries(steam.apps || steam.Apps || {})) if (a?.LastPlayed || a?.Playtime) ids.add(id);
+    for (const [id, a] of Object.entries(await localApps(ctx, root))) if (a?.LastPlayed || a?.Playtime) ids.add(id);
   }
   return [...ids];
+}
+
+// The playtime Steam recorded for a game: { minutes, lastPlayed (ms) }.
+async function playtime(ctx) {
+  const app = ctx.game.steamAppId;
+  if (!app) return null;
+  for (const root of await roots(ctx)) {
+    const a = (await localApps(ctx, root))[app];
+    if (+a?.Playtime > 0) return { minutes: +a.Playtime, lastPlayed: +a.LastPlayed * 1000 || undefined };
+  }
+  return null;
 }
 
 lwnchr.register({
   scan: installed,
   achievements,
+  playtime,
   async owned(ctx) {
     const have = new Set((await installed(ctx)).map(g => g.steamAppId));
     return (await ownedIds(ctx)).map(id => ({ platform: 'steam', steamAppId: id, installed: have.has(id) }));

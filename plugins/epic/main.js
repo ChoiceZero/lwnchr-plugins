@@ -24,7 +24,19 @@ async function launcherGames(ctx) {
   return out;
 }
 
+// Heroic's play record for a game it launches (store/timestamp.json, by app name): { minutes, lastPlayed (ms) }.
+async function playtime(ctx) {
+  const app = /^heroic:\/\/launch\/legendary\/([^/?#]+)/.exec(ctx.game.path || '')?.[1];
+  if (!app) return null;
+  for (const root of heroicRoots(ctx)) {
+    const t = (await ctx.fs.readJSON(ctx.join(root, 'store', 'timestamp.json')))?.[decodeURIComponent(app)];
+    if (+t?.totalPlayed > 0) return { minutes: +t.totalPlayed, lastPlayed: Date.parse(t.lastPlayed) || undefined };
+  }
+  return null;
+}
+
 lwnchr.register({
+  playtime,
   async scan(ctx) {
     const out = await launcherGames(ctx);
     for (const root of heroicRoots(ctx)) {

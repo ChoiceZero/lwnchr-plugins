@@ -1,0 +1,17 @@
+{
+  "id": "battlenet",
+  "name": "Battle.net",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "Finds Blizzard games installed with Battle.net.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "library",
+  "platform": "battlenet",
+  "platforms": ["windows"],
+  "entry": "main.js",
+  "permissions": ["registry"],
+  "hosts": [],
+  "settings": [],
+  "minAppVersion": "1.0.0"
+}

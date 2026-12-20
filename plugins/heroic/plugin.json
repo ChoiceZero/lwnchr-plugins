@@ -1,0 +1,19 @@
+{
+  "id": "heroic",
+  "name": "Heroic: Amazon and sideloaded",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "Finds Amazon Prime Gaming games and sideloaded apps in Heroic, your Heroic Amazon library, and the playtime Heroic recorded.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "library",
+  "platform": "amazon",
+  "platforms": ["linux", "windows", "macos"],
+  "entry": "main.js",
+  "permissions": ["fs"],
+  "hosts": [],
+  "settings": [
+    { "key": "heroicPath", "label": "Other Heroic folders", "type": "text", "multiline": true, "placeholder": "One per line, if Heroic keeps its files elsewhere" }
+  ],
+  "minAppVersion": "1.0.0"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "itch",
+  "name": "itch.io",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "Finds games installed with the itch app.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "library",
+  "platform": "itch",
+  "platforms": ["linux", "windows", "macos"],
+  "entry": "main.js",
+  "permissions": ["fs"],
+  "hosts": [],
+  "settings": [
+    { "key": "extraDirs", "label": "More install folders", "type": "text", "multiline": true, "placeholder": "One itch install location per line" }
+  ],
+  "minAppVersion": "1.0.0"
+}

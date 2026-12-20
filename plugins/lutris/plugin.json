@@ -1,0 +1,19 @@
+{
+  "id": "lutris",
+  "name": "Lutris",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "Finds the games set up in Lutris and starts them through Lutris.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "library",
+  "platform": "lutris",
+  "platforms": ["linux"],
+  "entry": "main.js",
+  "permissions": ["fs"],
+  "hosts": [],
+  "settings": [
+    { "key": "extraDirs", "label": "More game folders", "type": "text", "multiline": true, "placeholder": "One folder of Lutris .yml files per line" }
+  ],
+  "minAppVersion": "1.0.0"
+}

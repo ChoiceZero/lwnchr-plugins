@@ -1,7 +1,7 @@
 {
   "id": "epic-store",
   "name": "Epic Games Store",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "ChoiceZero",
   "description": "The week's free games on the Epic Games Store, for the Explore tab.",
   "license": "GPL-3.0-or-later",
