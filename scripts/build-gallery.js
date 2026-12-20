@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Regenerates gallery.json from plugins/*/plugin.json and themes/*.json, and checks each one.
+// Regenerates gallery.json from plugins/*/plugin.json, themes/*.json and languages/*.json, and checks each one.
 // Usage: node scripts/build-gallery.js        (writes gallery.json)
 //        node scripts/build-gallery.js --check (fails if gallery.json is out of date)
 'use strict';
@@ -8,6 +8,8 @@ const path = require('path');
 
 const root = path.join(__dirname, '..');
 const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const LANG_ID = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/;
+const TYPES = ['library', 'achievements'];
 const PERMS = ['fs', 'registry', 'network'];
 const META = ['id', 'name', 'version', 'author', 'description', 'license', 'repository'];
 const errors = [];
@@ -21,11 +23,11 @@ const plugins = dirs('plugins').filter(d => fs.existsSync(path.join(root, 'plugi
   need(m.id === d, where, `id "${m.id}" must match the folder name`);
   need(ID.test(m.id || ''), where, 'id must be lowercase letters, digits and dashes');
   for (const k of META) need(typeof m[k] === 'string' && m[k], where, `${k} is missing`);
-  need(m.type === 'library', where, 'type must be "library"');
+  need(TYPES.includes(m.type), where, `type must be one of: ${TYPES.join(', ')}`);
   need(/^[\w.-]+\.js$/.test(m.entry || '') && fs.existsSync(path.join(root, 'plugins', d, m.entry || '')), where, 'entry must name a .js file in the folder');
   need(Array.isArray(m.permissions) && m.permissions.every(p => PERMS.includes(p)), where, `permissions must be a list of: ${PERMS.join(', ')}`);
   need(!m.hosts || (Array.isArray(m.hosts) && m.hosts.every(h => /^[a-z0-9.-]+$/i.test(h))), where, 'hosts must be a list of host names');
-  return { ...pick(m, [...META, 'platform', 'platforms', 'permissions', 'hosts', 'minAppVersion']), path: `plugins/${d}` };
+  return { ...pick(m, [...META, 'type', 'platform', 'platforms', 'permissions', 'hosts', 'minAppVersion']), path: `plugins/${d}` };
 });
 
 const themes = dirs('themes').filter(f => f.endsWith('.json')).map(f => {
@@ -36,6 +38,15 @@ const themes = dirs('themes').filter(f => f.endsWith('.json')).map(f => {
   return { ...pick(t, [...META, 'scheme']), path: where };
 });
 
+const languages = dirs('languages').filter(f => f.endsWith('.json')).map(f => {
+  const where = `languages/${f}`, l = read(where);
+  need(l.id === f.slice(0, -5), where, `id "${l.id}" must match the file name`);
+  need(LANG_ID.test(l.id || ''), where, 'id must be a language code, like fr or pt-BR');
+  for (const k of META) need(typeof l[k] === 'string' && l[k], where, `${k} is missing`);
+  need(l.strings && typeof l.strings === 'object', where, 'strings is missing');
+  return { ...pick(l, META), path: where };
+});
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
@@ -43,9 +54,10 @@ if (errors.length) {
 
 const out = JSON.stringify({
   name: 'lwnchr default gallery',
-  description: 'The library plugins and themes that ship with lwnchr.',
+  description: 'The plugins, themes and languages that ship with lwnchr.',
   plugins,
   themes,
+  languages,
 }, null, 2) + '\n';
 const file = path.join(root, 'gallery.json');
 
@@ -55,8 +67,8 @@ if (process.argv.includes('--check')) {
     console.error('gallery.json is out of date: run node scripts/build-gallery.js');
     process.exit(1);
   }
-  console.log(`gallery.json is up to date (${plugins.length} plugins, ${themes.length} themes)`);
+  console.log(`gallery.json is up to date (${plugins.length} plugins, ${themes.length} themes, ${languages.length} languages)`);
 } else {
   fs.writeFileSync(file, out);
-  console.log(`Wrote gallery.json (${plugins.length} plugins, ${themes.length} themes)`);
+  console.log(`Wrote gallery.json (${plugins.length} plugins, ${themes.length} themes, ${languages.length} languages)`);
 }

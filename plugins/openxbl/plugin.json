@@ -1,0 +1,33 @@
+{
+  "id": "openxbl",
+  "name": "Xbox network",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "Xbox achievements through OpenXBL (xbl.io), matched by name with the games on your Xbox profile. Needs an OpenXBL API key.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "achievements",
+  "platform": "xbox",
+  "platforms": [
+    "linux",
+    "windows",
+    "macos"
+  ],
+  "entry": "main.js",
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "xbl.io"
+  ],
+  "settings": [
+    {
+      "key": "apiKey",
+      "label": "OpenXBL API key",
+      "type": "text",
+      "secret": true,
+      "placeholder": "From xbl.io"
+    }
+  ],
+  "minAppVersion": "1.0.0"
+}

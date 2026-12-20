@@ -1,7 +1,7 @@
 {
   "id": "light",
   "name": "Light",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "ChoiceZero",
   "license": "GPL-3.0-or-later",
   "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
@@ -21,7 +21,8 @@
     "accent": "#4f5bd5",
     "danger": "#d93f3f",
     "success": "#1f9d55",
-    "tip-bg": "#ffffff"
+    "tip-bg": "#ffffff",
+    "warning": "#8a5d00"
   },
   "font": {
     "family": "Inter, \"Inter Variable\", system-ui, -apple-system, sans-serif",

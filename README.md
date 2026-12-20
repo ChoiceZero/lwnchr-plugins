@@ -1,8 +1,8 @@
 # lwnchr plugins
 
-The default plugin and theme gallery for [lwnchr](https://github.com/ChoiceZero/lwnchr), the game and app launcher.
+The default plugin, theme and language gallery for [lwnchr](https://github.com/ChoiceZero/lwnchr), the game and app launcher.
 
-lwnchr lists this gallery under **Plugins and themes → Gallery** out of the box. You can add other galleries there by pasting a GitHub repository link.
+lwnchr lists this gallery under **Plugins, themes and languages → Gallery** out of the box. You can add other galleries there by pasting a GitHub repository link.
 
 | Plugin | Finds | Systems | Access |
 | --- | --- | --- | --- |
@@ -10,6 +10,11 @@ lwnchr lists this gallery under **Plugins and themes → Gallery** out of the bo
 | [Epic Games](plugins/epic) | Games from the Epic Games Launcher or Heroic, and your Heroic Epic library | Linux, Windows, macOS | Files |
 | [GOG](plugins/gog) | Games from GOG Galaxy or Heroic, and your Heroic GOG library | Linux, Windows, macOS | Files, Windows registry |
 | [Xbox](plugins/xbox) | PC Game Pass and Microsoft Store games | Windows | Windows registry |
+| [Steam](plugins/steam) | Also: Steam achievements from the cache on this computer | Linux, Windows, macOS | Files |
+| [Steam Web API](plugins/steam-web) | Steam achievements and rarity, with your Web API key and Steam ID | All | Network: api.steampowered.com |
+| [RetroAchievements](plugins/retroachievements) | Achievements for emulated games, with your username and web API key | All | Network: retroachievements.org |
+| [RPCS3 trophies](plugins/rpcs3) | PlayStation 3 trophies saved by RPCS3 | Linux, Windows, macOS | Files |
+| [Xbox network](plugins/openxbl) | Xbox achievements through OpenXBL, with your xbl.io API key | All | Network: xbl.io |
 
 | Theme | Look |
 | --- | --- |
@@ -17,7 +22,14 @@ lwnchr lists this gallery under **Plugins and themes → Gallery** out of the bo
 | [Light](themes/light.json) | The same layout in light colors |
 | [Studio](themes/studio.json) | Collections on the right, details at the bottom, toolbar at the bottom edge, amber accent |
 
-These plugins and themes also ship inside lwnchr. Installing one from here only matters when this gallery has a newer version.
+| Language | |
+| --- | --- |
+| [Français](languages/fr.json) | French |
+| [Deutsch](languages/de.json) | German |
+| [Português](languages/pt.json) | Portuguese |
+| [Italiano](languages/it.json) | Italian |
+
+These plugins, themes and languages also ship inside lwnchr. Installing one from here only matters when this gallery has a newer version.
 
 ## Make a gallery
 
@@ -35,15 +47,19 @@ A gallery is a public GitHub repository with a `gallery.json` at its root:
   "themes": [
     { "id": "nord", "name": "Nord", "version": "1.0.0", "author": "you", "description": "…", "license": "MIT",
       "repository": "https://github.com/you/your-gallery", "path": "themes/nord.json" }
+  ],
+  "languages": [
+    { "id": "nl", "name": "Nederlands", "version": "1.0.0", "author": "you", "description": "…", "license": "MIT",
+      "repository": "https://github.com/you/your-gallery", "path": "languages/nl.json" }
   ]
 }
 ```
 
-- `path` points to the plugin's folder (which holds `plugin.json` and its code) or to the theme's JSON file.
+- `path` points to the plugin's folder (which holds `plugin.json` and its code) or to the theme's or language's JSON file.
 - lwnchr reads files from the default branch through `raw.githubusercontent.com`.
 - The fields in `gallery.json` are only for display. On install, lwnchr reads the real `plugin.json` or theme file and checks it.
 
-In this repository, `node scripts/build-gallery.js` rebuilds `gallery.json` from the plugin and theme files and checks every one. `node scripts/build-gallery.js --check` fails when `gallery.json` is out of date; CI runs it.
+In this repository, `node scripts/build-gallery.js` rebuilds `gallery.json` from the plugin, theme and language files and checks every one. `node scripts/build-gallery.js --check` fails when `gallery.json` is out of date; CI runs it.
 
 ## Themes
 
@@ -122,13 +138,13 @@ A plugin is a folder with a `plugin.json` and one JavaScript file.
 | Field | Meaning |
 | --- | --- |
 | `id` | Lowercase letters, digits and dashes. It must match the folder name. A plugin you install replaces a built-in plugin with the same id. |
-| `type` | Only `library` for now. |
+| `type` | `library` (finds games) or `achievements` (syncs achievements and trophies). |
 | `platform` | The service its games belong to, such as `steam` or `epic`. lwnchr uses it for the sidebar, the store links and the logo. A new value gets a sidebar entry named after the plugin. |
 | `platforms` | The systems it runs on: `linux`, `windows`, `macos`. Leave it out for all three. |
 | `entry` | The JavaScript file name in the plugin's folder. |
 | `permissions` | Any of `fs` (read files and folders), `registry` (read the Windows registry), `network` (fetch JSON from `hosts`). The plugin's card shows them. |
 | `hosts` | Host names it may fetch from, such as `api.example.com`. Only with `network`. |
-| `settings` | Fields for its Configure form. `type` is `text` (with `multiline` and `placeholder`), `bool` or `select` (with `options`, a list of strings). `default` sets the starting value. |
+| `settings` | Fields for its Configure form. `type` is `text` (with `multiline` and `placeholder`), `bool` or `select` (with `options`, a list of strings). `default` sets the starting value. `secret: true` hides a text value, for API keys. |
 | `minAppVersion` | The oldest lwnchr version it works with. |
 
 ### Code
@@ -149,12 +165,23 @@ lwnchr.register({
   async owned(ctx) {
     return [{ name: 'Example', id: 'example', installed: false, url: 'https://example.com/game', image: 'https://example.com/cover.jpg' }];
   },
+
+  // Achievements for ctx.game, in plugins of type "achievements" (a library plugin may add it too).
+  // Return null when the plugin doesn't know the game.
+  async achievements(ctx) {
+    if (ctx.game.platform !== 'example') return null;
+    return { kind: 'achievements', url: 'https://example.com/me/achievements', list: [
+      { id: 'first', name: 'First steps', description: 'Finish the tutorial', unlocked: true, unlockedAt: 1735689600000 },
+    ] };
+  },
 });
 ```
 
 `scan` returns a list of `{ name, path, platform?, steamAppId? }`.
 
 `owned` returns a list of `{ name, id?, installed, url?, image?, description?, developer?, platform? }`. A Steam entry may give only `{ steamAppId, installed }`, and lwnchr fills in the rest from the Steam store.
+
+`achievements` returns `{ kind, url?, list }` or `null`. `kind` is `achievements` or `trophies`. Each list entry is `{ id, name, description?, icon?, unlocked, unlockedAt?, hidden?, grade?, percent? }`: `icon` is an HTTPS URL or a local file path, `unlockedAt` is milliseconds since 1970, `grade` is `platinum`, `gold`, `silver` or `bronze`, and `percent` is the share of players who have it. lwnchr asks the plugin for the game's platform first, then the others, and keeps the first non-empty answer. Values the user set by hand stay until the platform agrees.
 
 ### ctx
 
@@ -163,16 +190,19 @@ lwnchr.register({
 | `platform`, `arch` | The system: `linux`, `windows` or `macos`, and the CPU architecture. |
 | `home`, `appdata`, `programdata` | The home folder; the user config folder (`~/.config`, AppData\Roaming or ~/Library/Application Support); and on Windows the ProgramData folder. |
 | `appVersion` | lwnchr's version. |
+| `lang` | The language to use for names: the game's own language, else the interface language, such as `fr` or `pt-BR`. |
+| `game` | In `achievements` only: `{ name, path, platform, steamAppId }`. |
 | `config` | The values from the Configure form, by `key`. |
 | `join(...parts)` | Joins path parts with the system's separator. |
 | `lines(text)` | Splits text into trimmed, non-empty lines. Useful for multiline settings. |
 | `fs.read(path)` | A file's text, or `null` if it can't be read. Needs `fs`. |
+| `fs.readBytes(path)` | A file's bytes as a `Uint8Array` (up to 16 MiB), or `null`. Needs `fs`. |
 | `fs.readJSON(path)` | A parsed JSON file, or `null`. Needs `fs`. |
 | `fs.list(path)` | The names in a folder, or an empty list. Needs `fs`. |
 | `fs.exists(path)` | Whether a path exists. Needs `fs`. |
 | `reg(key, ...switches)` | The output of `reg query` with `/v` or `/s`. Parse it with `LW.parseRegQuery`. Windows only. Needs `registry`. |
 | `windows.query('xbox')` | JSON text listing installed Xbox games. Windows only. Needs `registry`. |
-| `fetchJSON(url)` | Fetches JSON over HTTPS from a host in `hosts`. Needs `network`. |
+| `fetchJSON(url, { headers })` | Fetches JSON over HTTPS from a host in `hosts`. `headers` may hold up to 10 plain string headers, such as an API key; lwnchr refuses `User-Agent`, `Host` and `Cookie`. Needs `network`. |
 
 The helpers from lwnchr's `lib.js` are there as `LW`, for example `LW.parseVdf` and `LW.parseRegQuery`.
 
@@ -181,6 +211,33 @@ The helpers from lwnchr's `lib.js` are there as `LW`, for example `LW.parseVdf` 
 Every hook runs in a new sandboxed frame with no access to lwnchr's window, storage or the Tauri API. The frame cannot use the network itself. Every request goes through `ctx`, and lwnchr checks it against the plugin's `permissions` and `hosts`. A hook that runs longer than 60 seconds is stopped.
 
 lwnchr's own network allowlist also applies. `fetchJSON` reaches only hosts that lwnchr's build allows, even when they are listed in `hosts`.
+
+## Languages
+
+A language pack is one JSON file. Its `id` is a language code such as `nl` or `pt-BR`, and it must match the file name.
+
+```json
+{
+  "id": "nl",
+  "name": "Nederlands",
+  "version": "1.0.0",
+  "author": "you",
+  "description": "lwnchr in het Nederlands.",
+  "license": "MIT",
+  "repository": "https://github.com/you/your-gallery",
+  "strings": {
+    "app": { "settings": "Instellingen", "grades": { "gold": "Goud" }, "plat": { "local": "Lokaal" } },
+    "pages": { "help": "Help" },
+    "plugins": { "title": "Plug-ins, thema's en talen" }
+  }
+}
+```
+
+- `strings` has three tables: `app` (the main window), `pages` (Help, About, Legal, Setup) and `plugins` (the Plugins, themes and languages page).
+- Any key a pack leaves out shows in English. The language's card shows how much it covers.
+- Keep placeholders such as `{0}`, `{lib}` and `{rom}` as they are.
+- Strings may use only simple HTML: `a` (with an `https://` `href`), `b`, `i`, `em`, `strong`, `s`, `small`, `code`, `kbd`, `br`, `p`, `h3`, `h4`, `ul`, `ol`, `li`, `dl`, `dt` and `dd`, plus a `class`. lwnchr shows any other tag as plain text.
+- The easiest start is **Languages → Duplicate** on English in lwnchr. It opens every key in the editor.
 
 ## License
 

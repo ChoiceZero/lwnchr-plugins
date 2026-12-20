@@ -1,0 +1,39 @@
+{
+  "id": "steam-web",
+  "name": "Steam Web API",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "Achievements and how rare they are from Steam's Web API, for games played on any computer. Needs a Steam Web API key, and your profile's game details must be public.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "achievements",
+  "platform": "steam",
+  "platforms": [
+    "linux",
+    "windows",
+    "macos"
+  ],
+  "entry": "main.js",
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "api.steampowered.com"
+  ],
+  "settings": [
+    {
+      "key": "apiKey",
+      "label": "Web API key",
+      "type": "text",
+      "secret": true,
+      "placeholder": "From steamcommunity.com/dev/apikey"
+    },
+    {
+      "key": "steamId",
+      "label": "SteamID64 or profile name",
+      "type": "text",
+      "placeholder": "7656119… or your custom URL name"
+    }
+  ],
+  "minAppVersion": "1.0.0"
+}

@@ -1,6 +1,6 @@
 {
   "name": "lwnchr default gallery",
-  "description": "The library plugins and themes that ship with lwnchr.",
+  "description": "The plugins, themes and languages that ship with lwnchr.",
   "plugins": [
     {
       "id": "epic",
@@ -10,6 +10,7 @@
       "description": "Finds Epic Games Store games installed with the Epic Games Launcher or Heroic, and your Heroic Epic library.",
       "license": "GPL-3.0-or-later",
       "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "library",
       "platform": "epic",
       "platforms": [
         "linux",
@@ -31,6 +32,7 @@
       "description": "Finds GOG games installed with GOG Galaxy or Heroic, and your Heroic GOG library.",
       "license": "GPL-3.0-or-later",
       "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "library",
       "platform": "gog",
       "platforms": [
         "linux",
@@ -46,13 +48,84 @@
       "path": "plugins/gog"
     },
     {
-      "id": "steam",
-      "name": "Steam",
+      "id": "openxbl",
+      "name": "Xbox network",
       "version": "1.0.0",
       "author": "ChoiceZero",
-      "description": "Finds installed Steam games, and the games in your Steam library for the Not installed tab.",
+      "description": "Xbox achievements through OpenXBL (xbl.io), matched by name with the games on your Xbox profile. Needs an OpenXBL API key.",
       "license": "GPL-3.0-or-later",
       "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "achievements",
+      "platform": "xbox",
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "hosts": [
+        "xbl.io"
+      ],
+      "minAppVersion": "1.0.0",
+      "path": "plugins/openxbl"
+    },
+    {
+      "id": "retroachievements",
+      "name": "RetroAchievements",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Achievements for emulated games from RetroAchievements.org, matched by name with the games you have played there. Needs your username and web API key.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "achievements",
+      "platform": "retroachievements",
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "hosts": [
+        "retroachievements.org"
+      ],
+      "minAppVersion": "1.0.0",
+      "path": "plugins/retroachievements"
+    },
+    {
+      "id": "rpcs3",
+      "name": "RPCS3 trophies",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "PS3 trophies from the RPCS3 emulator's save folder, matched by game name. Works for shortcuts that run with an emulator.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "achievements",
+      "platform": "emulator",
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "permissions": [
+        "fs"
+      ],
+      "hosts": [],
+      "minAppVersion": "1.0.0",
+      "path": "plugins/rpcs3"
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "version": "1.1.0",
+      "author": "ChoiceZero",
+      "description": "Finds installed Steam games, the games in your Steam library for the Not installed tab, and achievements from Steam's cache on this computer.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "library",
       "platform": "steam",
       "platforms": [
         "linux",
@@ -68,6 +141,30 @@
       "path": "plugins/steam"
     },
     {
+      "id": "steam-web",
+      "name": "Steam Web API",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Achievements and how rare they are from Steam's Web API, for games played on any computer. Needs a Steam Web API key, and your profile's game details must be public.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "achievements",
+      "platform": "steam",
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "hosts": [
+        "api.steampowered.com"
+      ],
+      "minAppVersion": "1.0.0",
+      "path": "plugins/steam-web"
+    },
+    {
       "id": "xbox",
       "name": "Xbox",
       "version": "1.0.0",
@@ -75,6 +172,7 @@
       "description": "Finds PC Game Pass and Microsoft Store games that ship a MicrosoftGame.config.",
       "license": "GPL-3.0-or-later",
       "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "library",
       "platform": "xbox",
       "platforms": [
         "windows"
@@ -102,7 +200,7 @@
     {
       "id": "light",
       "name": "Light",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "ChoiceZero",
       "description": "A bright theme for daylight, with the same layout as Dark.",
       "license": "GPL-3.0-or-later",
@@ -120,6 +218,48 @@
       "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
       "scheme": "dark",
       "path": "themes/studio.json"
+    }
+  ],
+  "languages": [
+    {
+      "id": "de",
+      "name": "Deutsch",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "lwnchr auf Deutsch.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "languages/de.json"
+    },
+    {
+      "id": "fr",
+      "name": "Français",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Interface de lwnchr en français.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "languages/fr.json"
+    },
+    {
+      "id": "it",
+      "name": "Italiano",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "lwnchr in italiano.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "languages/it.json"
+    },
+    {
+      "id": "pt",
+      "name": "Português",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "lwnchr em português.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "languages/pt.json"
     }
   ]
 }

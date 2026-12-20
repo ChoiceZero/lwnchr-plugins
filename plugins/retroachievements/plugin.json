@@ -1,0 +1,44 @@
+{
+  "id": "retroachievements",
+  "name": "RetroAchievements",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "Achievements for emulated games from RetroAchievements.org, matched by name with the games you have played there. Needs your username and web API key.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "achievements",
+  "platform": "retroachievements",
+  "platforms": [
+    "linux",
+    "windows",
+    "macos"
+  ],
+  "entry": "main.js",
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "retroachievements.org"
+  ],
+  "settings": [
+    {
+      "key": "username",
+      "label": "Username",
+      "type": "text"
+    },
+    {
+      "key": "apiKey",
+      "label": "Web API key",
+      "type": "text",
+      "secret": true,
+      "placeholder": "From your RetroAchievements settings page"
+    },
+    {
+      "key": "hardcore",
+      "label": "Count only hardcore unlocks",
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "minAppVersion": "1.0.0"
+}
