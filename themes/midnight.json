@@ -1,0 +1,29 @@
+{
+  "id": "midnight",
+  "name": "Midnight",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "description": "Navy panels with a clear blue accent.",
+  "scheme": "dark",
+  "colors": {
+    "bg": "#0a0f1e",
+    "panel": "#0f1629",
+    "raise": "#162038",
+    "hover": "#1d2946",
+    "line": "rgba(227, 233, 247, .08)",
+    "line2": "rgba(227, 233, 247, .14)",
+    "text": "#e3e9f7",
+    "text2": "#c3cde4",
+    "muted": "#8b98b8",
+    "faint": "#5c6988",
+    "accent": "#6ea8fe",
+    "on-accent": "#06122b",
+    "danger": "#ff7b6b",
+    "success": "#7fd8a0",
+    "warning": "#e8bd55",
+    "tip-bg": "#1d2946"
+  },
+  "css": ""
+}

@@ -1,0 +1,64 @@
+# Themes
+
+The themes in lwnchr's default gallery. See and try them on the [gallery site](https://choicezero.github.io/lwnchr-plugins/themes.html). Plugins are in [plugins](../plugins).
+
+| Theme | Scheme | Look |
+| --- | --- | --- |
+| [Dark](dark.json) | Dark | The default: dark surfaces, thin borders, indigo accent |
+| [Light](light.json) | Light | The same layout in light colors |
+| [Studio](studio.json) | Dark | Collections on the right, details at the bottom, toolbar at the bottom edge, amber accent |
+| [Midnight](midnight.json) | Dark | Navy panels with a clear blue accent |
+| [Moss](moss.json) | Dark | Deep forest greens, from the background to the buttons |
+| [Ember](ember.json) | Dark | Warm browns with a glowing orange accent |
+| [Plum](plum.json) | Dark | Purple panels with an orchid accent |
+| [Lagoon](lagoon.json) | Dark | Dark teal, like deep water, with a turquoise accent |
+| [Cherry](cherry.json) | Dark | Wine-red panels with a pink accent |
+| [Pitch](pitch.json) | Dark | Pure black for OLED screens, in black, grey and white only |
+| [Paper](paper.json) | Light | A light theme in cream and ink, easy on the eyes |
+| [Lilac](lilac.json) | Light | A light theme in soft violet |
+
+## Make a theme
+
+A theme is one JSON file. Every field except `id` and `name` is optional. Anything left out keeps the Dark value.
+
+```json
+{
+  "id": "studio",
+  "name": "Studio",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "A compact layout with an amber accent.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "scheme": "dark",
+  "colors": { "bg": "#0b0d12", "accent": "#f5a524", "on-accent": "#1a1204" },
+  "font": { "family": "Inter, system-ui, sans-serif", "size": 12.5 },
+  "radius": { "large": 4, "small": 3 },
+  "layout": {
+    "sidebar": "right",
+    "panel": "bottom",
+    "toolbar": "bottom",
+    "density": "compact",
+    "sidebarWidth": 180,
+    "panelWidth": 420,
+    "panelHeight": 280
+  },
+  "css": ".row .name { letter-spacing: .01em; }"
+}
+```
+
+| Field | Values |
+| --- | --- |
+| `id` | Lowercase letters, digits and dashes. A theme you install replaces a built-in theme with the same id. |
+| `scheme` | `dark` or `light`. It sets the color of scroll bars and form controls. |
+| `colors` | Each key becomes a CSS variable: `"accent"` sets `--accent`. The ones lwnchr uses: `bg`, `panel`, `raise`, `hover`, `line`, `line2`, `text`, `text2`, `muted`, `faint`, `accent`, `on-accent` (text on accent buttons), `danger`, `success`, `tip-bg`. Values can't contain `;`, `{`, `}` or `url(`. |
+| `font` | `family` is a CSS font list. `size` is the base size in pixels, from 10 to 18. |
+| `radius` | Corner radius in pixels: `large` for cards and panels (0 to 24), `small` for buttons and fields (0 to 16). |
+| `layout.sidebar` | `left`, `right` or `hidden`. |
+| `layout.panel` | Where the details panel goes: `right`, `left` or `bottom`. |
+| `layout.toolbar` | `top` or `bottom`. |
+| `layout.density` | `comfortable` or `compact` (shorter rows and smaller grid tiles). |
+| `layout.sidebarWidth`, `panelWidth`, `panelHeight` | Sizes in pixels: 140 to 320, 320 to 640 and 200 to 520. |
+| `css` | Extra CSS, added after the app's own styles. It may only use `data:` URLs, so a theme can't load anything from the network. |
+
+Values outside these lists are ignored. If a theme still breaks the window, press **Ctrl+Shift+D** to go back to Dark.

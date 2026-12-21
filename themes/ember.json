@@ -1,0 +1,29 @@
+{
+  "id": "ember",
+  "name": "Ember",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "description": "Warm browns with a glowing orange accent.",
+  "scheme": "dark",
+  "colors": {
+    "bg": "#15100c",
+    "panel": "#1d1611",
+    "raise": "#281f18",
+    "hover": "#33281f",
+    "line": "rgba(241, 232, 223, .08)",
+    "line2": "rgba(241, 232, 223, .14)",
+    "text": "#f1e8df",
+    "text2": "#d9cabc",
+    "muted": "#a8957f",
+    "faint": "#766553",
+    "accent": "#f08a4b",
+    "on-accent": "#2a1003",
+    "danger": "#ff7b6b",
+    "success": "#7fd8a0",
+    "warning": "#e8bd55",
+    "tip-bg": "#33281f"
+  },
+  "css": ""
+}

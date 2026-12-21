@@ -1,0 +1,29 @@
+{
+  "id": "cherry",
+  "name": "Cherry",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "description": "Wine-red panels with a pink accent.",
+  "scheme": "dark",
+  "colors": {
+    "bg": "#160c0e",
+    "panel": "#1e1114",
+    "raise": "#2a181c",
+    "hover": "#361f24",
+    "line": "rgba(244, 230, 232, .08)",
+    "line2": "rgba(244, 230, 232, .14)",
+    "text": "#f4e6e8",
+    "text2": "#dcc5c9",
+    "muted": "#ae8e94",
+    "faint": "#7c5d63",
+    "accent": "#f2738c",
+    "on-accent": "#33060f",
+    "danger": "#ff8f5e",
+    "success": "#7fd8a0",
+    "warning": "#e8bd55",
+    "tip-bg": "#361f24"
+  },
+  "css": ""
+}

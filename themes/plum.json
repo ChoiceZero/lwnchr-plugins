@@ -1,0 +1,29 @@
+{
+  "id": "plum",
+  "name": "Plum",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "description": "Purple panels with an orchid accent.",
+  "scheme": "dark",
+  "colors": {
+    "bg": "#140d18",
+    "panel": "#1c1321",
+    "raise": "#271b2e",
+    "hover": "#32233b",
+    "line": "rgba(239, 230, 243, .08)",
+    "line2": "rgba(239, 230, 243, .14)",
+    "text": "#efe6f3",
+    "text2": "#d5c6dc",
+    "muted": "#a48fb0",
+    "faint": "#73607e",
+    "accent": "#d58af0",
+    "on-accent": "#2a0b35",
+    "danger": "#ff7b6b",
+    "success": "#7fd8a0",
+    "warning": "#e8bd55",
+    "tip-bg": "#32233b"
+  },
+  "css": ""
+}

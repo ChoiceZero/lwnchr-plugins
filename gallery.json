@@ -543,6 +543,17 @@
   ],
   "themes": [
     {
+      "id": "cherry",
+      "name": "Cherry",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Wine-red panels with a pink accent.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "scheme": "dark",
+      "path": "themes/cherry.json"
+    },
+    {
       "id": "dark",
       "name": "Dark",
       "version": "1.0.0",
@@ -554,6 +565,28 @@
       "path": "themes/dark.json"
     },
     {
+      "id": "ember",
+      "name": "Ember",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Warm browns with a glowing orange accent.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "scheme": "dark",
+      "path": "themes/ember.json"
+    },
+    {
+      "id": "lagoon",
+      "name": "Lagoon",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Dark teal, like deep water, with a turquoise accent.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "scheme": "dark",
+      "path": "themes/lagoon.json"
+    },
+    {
       "id": "light",
       "name": "Light",
       "version": "1.1.0",
@@ -563,6 +596,72 @@
       "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
       "scheme": "light",
       "path": "themes/light.json"
+    },
+    {
+      "id": "lilac",
+      "name": "Lilac",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "A light theme in soft violet.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "scheme": "light",
+      "path": "themes/lilac.json"
+    },
+    {
+      "id": "midnight",
+      "name": "Midnight",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Navy panels with a clear blue accent.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "scheme": "dark",
+      "path": "themes/midnight.json"
+    },
+    {
+      "id": "moss",
+      "name": "Moss",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Deep forest greens, from the background to the buttons.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "scheme": "dark",
+      "path": "themes/moss.json"
+    },
+    {
+      "id": "paper",
+      "name": "Paper",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "A light theme in cream and ink, easy on the eyes.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "scheme": "light",
+      "path": "themes/paper.json"
+    },
+    {
+      "id": "pitch",
+      "name": "Pitch",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Pure black for OLED screens, in black, grey and white only.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "scheme": "dark",
+      "path": "themes/pitch.json"
+    },
+    {
+      "id": "plum",
+      "name": "Plum",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Purple panels with an orchid accent.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "scheme": "dark",
+      "path": "themes/plum.json"
     },
     {
       "id": "studio",

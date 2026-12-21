@@ -1,0 +1,29 @@
+{
+  "id": "paper",
+  "name": "Paper",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "description": "A light theme in cream and ink, easy on the eyes.",
+  "scheme": "light",
+  "colors": {
+    "bg": "#f1e9d8",
+    "panel": "#fbf6ea",
+    "raise": "#e8dcc4",
+    "hover": "#ddcfb2",
+    "line": "rgba(51, 41, 28, .1)",
+    "line2": "rgba(51, 41, 28, .18)",
+    "text": "#33291c",
+    "text2": "#51442f",
+    "muted": "#66563f",
+    "faint": "#9b8a6c",
+    "accent": "#984321",
+    "on-accent": "#ffffff",
+    "danger": "#a52a23",
+    "success": "#175a32",
+    "warning": "#6b4600",
+    "tip-bg": "#fbf6ea"
+  },
+  "css": ".row .name { text-shadow: none; }\n.row .art { opacity: .35; }\n.tip { box-shadow: 0 6px 20px rgba(0, 0, 0, .12); }"
+}

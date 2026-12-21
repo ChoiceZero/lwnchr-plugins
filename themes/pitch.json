@@ -1,0 +1,29 @@
+{
+  "id": "pitch",
+  "name": "Pitch",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "description": "Pure black for OLED screens, in black, grey and white only.",
+  "scheme": "dark",
+  "colors": {
+    "bg": "#000000",
+    "panel": "#0a0a0a",
+    "raise": "#151515",
+    "hover": "#1f1f1f",
+    "line": "rgba(237, 237, 237, .08)",
+    "line2": "rgba(237, 237, 237, .14)",
+    "text": "#ededed",
+    "text2": "#cfcfcf",
+    "muted": "#939393",
+    "faint": "#636363",
+    "accent": "#f2f2f2",
+    "on-accent": "#111111",
+    "danger": "#ff7b6b",
+    "success": "#7fd8a0",
+    "warning": "#e8bd55",
+    "tip-bg": "#1f1f1f"
+  },
+  "css": ""
+}

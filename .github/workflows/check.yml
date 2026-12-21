@@ -14,3 +14,4 @@ jobs:
           node-version: 20
       - run: node scripts/build-gallery.js --check
       - run: for f in plugins/*/*.js; do node --check "$f"; done
+      - run: node scripts/build-site.js

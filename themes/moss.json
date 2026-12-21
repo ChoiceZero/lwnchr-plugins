@@ -1,0 +1,29 @@
+{
+  "id": "moss",
+  "name": "Moss",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "description": "Deep forest greens, from the background to the buttons.",
+  "scheme": "dark",
+  "colors": {
+    "bg": "#0d130e",
+    "panel": "#131b14",
+    "raise": "#1a251c",
+    "hover": "#223025",
+    "line": "rgba(228, 235, 226, .08)",
+    "line2": "rgba(228, 235, 226, .14)",
+    "text": "#e4ebe2",
+    "text2": "#c5d1c3",
+    "muted": "#8ea08d",
+    "faint": "#5f7060",
+    "accent": "#8fc97a",
+    "on-accent": "#0d1f08",
+    "danger": "#ff7b6b",
+    "success": "#7fd8a0",
+    "warning": "#e8bd55",
+    "tip-bg": "#223025"
+  },
+  "css": ""
+}

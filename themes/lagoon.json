@@ -1,0 +1,29 @@
+{
+  "id": "lagoon",
+  "name": "Lagoon",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "description": "Dark teal, like deep water, with a turquoise accent.",
+  "scheme": "dark",
+  "colors": {
+    "bg": "#081314",
+    "panel": "#0d1c1e",
+    "raise": "#13282b",
+    "hover": "#1a3438",
+    "line": "rgba(224, 239, 239, .08)",
+    "line2": "rgba(224, 239, 239, .14)",
+    "text": "#e0efef",
+    "text2": "#bfd6d6",
+    "muted": "#84a3a5",
+    "faint": "#557274",
+    "accent": "#3fc8bd",
+    "on-accent": "#03211f",
+    "danger": "#ff7b6b",
+    "success": "#7fd8a0",
+    "warning": "#e8bd55",
+    "tip-bg": "#1a3438"
+  },
+  "css": ""
+}
