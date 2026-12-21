@@ -1,0 +1,35 @@
+{
+  "id": "installed-apps",
+  "name": "Installed apps",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "Lists the apps installed on this computer for the Apps tab, with their categories and icons: the application menu and your icon theme on Linux (any desktop), Start menu shortcuts on Windows, and .app bundles on macOS. An icon pack folder can replace any app's icon.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "apps",
+  "platforms": [
+    "linux",
+    "windows",
+    "macos"
+  ],
+  "entry": "main.js",
+  "permissions": [
+    "fs"
+  ],
+  "hosts": [],
+  "settings": [
+    {
+      "key": "iconTheme",
+      "label": "Icon theme (Linux)",
+      "type": "text",
+      "placeholder": "The desktop's theme, e.g. Papirus-Dark"
+    },
+    {
+      "key": "iconPack",
+      "label": "Icon pack folder",
+      "type": "text",
+      "placeholder": "A folder of .png, .svg or .ico files named after apps or programs"
+    }
+  ],
+  "minAppVersion": "1.0.0"
+}

@@ -212,6 +212,27 @@
       "path": "plugins/igdb"
     },
     {
+      "id": "installed-apps",
+      "name": "Installed apps",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Lists the apps installed on this computer for the Apps tab, with their categories and icons: the application menu and your icon theme on Linux (any desktop), Start menu shortcuts on Windows, and .app bundles on macOS. An icon pack folder can replace any app's icon.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "apps",
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "permissions": [
+        "fs"
+      ],
+      "hosts": [],
+      "minAppVersion": "1.0.0",
+      "path": "plugins/installed-apps"
+    },
+    {
       "id": "itch",
       "name": "itch.io",
       "version": "1.1.4",

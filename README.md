@@ -36,6 +36,10 @@ lwnchr lists this gallery under **Settings → Gallery** out of the box. You can
 | [RAWG](plugins/rawg) | Descriptions, artwork and details for any game, with your free API key | Network: api.rawg.io |
 | [Wikipedia](plugins/wikipedia) | A description and an image for anything the others don't know | Network: en.wikipedia.org |
 
+| Apps plugin | Lists | Systems | Access |
+| --- | --- | --- | --- |
+| [Installed apps](plugins/installed-apps) | The apps installed on the computer for the Apps tab, with categories and icons from your icon theme (Linux, any desktop) or the programs' own icons (Windows), and an optional icon pack folder | Linux, Windows, macOS | Files |
+
 | Theme | Look |
 | --- | --- |
 | [Dark](themes/dark.json) | The default: dark surfaces, thin borders, indigo accent |
