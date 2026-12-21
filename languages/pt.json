@@ -1,7 +1,7 @@
 {
   "id": "pt",
   "name": "Português",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "author": "ChoiceZero",
   "description": "lwnchr em português.",
   "license": "GPL-3.0-or-later",
@@ -326,6 +326,7 @@
       "cancel": "Cancelar",
       "saved": "{0} guardado",
       "installedMsg": "{0} instalado",
+      "newPermsOff": "{0} instalado. Pede novos acessos ({1}), por isso fica desligado até você o ligar.",
       "removed": "{0} removido",
       "notOnSystem": "Não disponível neste sistema",
       "needsApp": "Requer lwnchr {0} ou mais recente",

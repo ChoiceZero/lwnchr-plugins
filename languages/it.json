@@ -1,7 +1,7 @@
 {
   "id": "it",
   "name": "Italiano",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "author": "ChoiceZero",
   "description": "lwnchr in italiano.",
   "license": "GPL-3.0-or-later",
@@ -326,6 +326,7 @@
       "cancel": "Annulla",
       "saved": "{0} salvato",
       "installedMsg": "{0} installato",
+      "newPermsOff": "{0} installato. Chiede nuovi accessi ({1}), quindi resta spento finché non lo attivi.",
       "removed": "{0} rimosso",
       "notOnSystem": "Non disponibile su questo sistema",
       "needsApp": "Richiede lwnchr {0} o successivo",

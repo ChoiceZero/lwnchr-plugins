@@ -33,7 +33,7 @@ async function receipt(ctx, dir) {
 }
 // shortcut: without butler's verdict, the program is picked by name and depth.
 // Helper programs by file name only, so CrashCourse.exe or a "redist" parent folder doesn't hide the game.
-const SKIP = /^(unins.*|.*crash.?(handler|reporter|pad)|vc_?redist.*|setup|.*helper)(32|64|\d{3})?(\.[a-z0-9]+)?$/i;
+const SKIP = /^(unins\d*|uninstall(er)?|.*crash.?(handler|reporter|pad)|vc_?redist.*|setup|.*helper)(32|64|\d{3})?(\.[a-z0-9]+)?$/i;
 // Extensionless files that are documents, not Linux programs.
 const DOCS = /^(license|licence|readme|changelog|changes|copying|authors|credits|notice|version|install)$/i;
 function guess(files, platform) {

@@ -1,7 +1,7 @@
 {
   "id": "de",
   "name": "Deutsch",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "author": "ChoiceZero",
   "description": "lwnchr auf Deutsch.",
   "license": "GPL-3.0-or-later",
@@ -326,6 +326,7 @@
       "cancel": "Abbrechen",
       "saved": "{0} gespeichert",
       "installedMsg": "{0} installiert",
+      "newPermsOff": "{0} installiert. Es verlangt neue Zugriffe ({1}) und bleibt daher aus, bis du es einschaltest.",
       "removed": "{0} entfernt",
       "notOnSystem": "Auf diesem System nicht verfügbar",
       "needsApp": "Benötigt lwnchr {0} oder neuer",

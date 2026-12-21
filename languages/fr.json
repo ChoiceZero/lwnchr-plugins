@@ -1,7 +1,7 @@
 {
   "id": "fr",
   "name": "Français",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "author": "ChoiceZero",
   "description": "Interface de lwnchr en français.",
   "license": "GPL-3.0-or-later",
@@ -326,6 +326,7 @@
       "cancel": "Annuler",
       "saved": "{0} enregistré",
       "installedMsg": "{0} installé",
+      "newPermsOff": "{0} installé. Il demande de nouveaux accès ({1}) : il reste désactivé jusqu’à ce que vous l’activiez.",
       "removed": "{0} supprimé",
       "notOnSystem": "Non disponible sur ce système",
       "needsApp": "Nécessite lwnchr {0} ou plus récent",
