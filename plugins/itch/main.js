@@ -33,7 +33,7 @@ async function receipt(ctx, dir) {
 }
 // shortcut: without butler's verdict, the program is picked by name and depth.
 // Helper programs by file name only, so CrashCourse.exe or a "redist" parent folder doesn't hide the game.
-const SKIP = /^(unins|.*crash.?(handler|reporter|pad)|vc_?redist.*|setup|.*helper)(32|64|\d{3})?\.[a-z0-9]+$/i;
+const SKIP = /^(unins.*|.*crash.?(handler|reporter|pad)|vc_?redist.*|setup|.*helper)(32|64|\d{3})?(\.[a-z0-9]+)?$/i;
 function guess(files, platform) {
   const ok = platform === 'windows' ? f => /\.exe$/i.test(f) : platform === 'macos' ? f => /\.app(\/|$)/i.test(f)
     : f => /\.(x86_64|x86|sh|AppImage)$/i.test(f) || !/[./]/.test(f.split('/').pop());

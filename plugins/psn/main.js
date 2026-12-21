@@ -44,7 +44,8 @@ lwnchr.register({
         titles.push(...(r.trophyTitles || []).map(t => ({ id: t.npCommunicationId, name: t.trophyTitleName, svc: t.npServiceName || 'trophy', at: Date.parse(t.lastUpdatedDateTime) || 0 })));
         offset = Number.isFinite(r.nextOffset) && r.nextOffset > offset ? r.nextOffset : null;
       }
-      await ctx.cache.set(`titles:${npsso}`, titles, 900);
+      // A very long list may not fit the cache; matching goes on without it.
+      await ctx.cache.set(`titles:${npsso}`, titles, 900).catch(() => {});
     }
     // The same game on two consoles: the one played most recently is most likely the one being launched.
     const name = fold(ctx.game.name);

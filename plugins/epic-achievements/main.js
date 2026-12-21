@@ -48,14 +48,14 @@ lwnchr.register({
     { s, l: locale }))?.data?.Achievement?.productAchievementsRecordBySandbox?.achievements;
     if (!defs?.length) return null;
     const id = await account(ctx), mine = new Map();
-    if (id) {
-      const r = await query(ctx, `query P($a: String!, $s: String!) { PlayerAchievement { playerAchievementGameRecordsBySandbox(epicAccountId: $a, sandboxId: $s) {
-        records { playerAchievements { playerAchievement { achievementName unlocked unlockDate } } } } } }`, { a: id, s });
-      // A failed player query must not turn every achievement into a locked one: the sync fails and keeps what it had.
-      if (!r?.data?.PlayerAchievement) throw new Error('Epic did not return your achievements');
-      for (const rec of r?.data?.PlayerAchievement?.playerAchievementGameRecordsBySandbox?.records || [])
-        for (const x of rec.playerAchievements || []) if (x.playerAchievement?.achievementName) mine.set(x.playerAchievement.achievementName, x.playerAchievement);
-    }
+    // Without an account there is no telling what is unlocked; a list of locked achievements would replace real progress.
+    if (!id) throw new Error('No Epic account id: sign in with Heroic, or enter your account id in Configure');
+    const r = await query(ctx, `query P($a: String!, $s: String!) { PlayerAchievement { playerAchievementGameRecordsBySandbox(epicAccountId: $a, sandboxId: $s) {
+      records { playerAchievements { playerAchievement { achievementName unlocked unlockDate } } } } } }`, { a: id, s });
+    // A failed player query must not turn every achievement into a locked one: the sync fails and keeps what it had.
+    if (!r?.data?.PlayerAchievement) throw new Error('Epic did not return your achievements');
+    for (const rec of r?.data?.PlayerAchievement?.playerAchievementGameRecordsBySandbox?.records || [])
+      for (const x of rec.playerAchievements || []) if (x.playerAchievement?.achievementName) mine.set(x.playerAchievement.achievementName, x.playerAchievement);
     return {
       kind: 'achievements',
       list: defs.map(({ achievement: a }) => {
