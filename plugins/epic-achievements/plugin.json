@@ -1,7 +1,7 @@
 {
   "id": "epic-achievements",
   "name": "Epic Games achievements",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "author": "ChoiceZero",
   "description": "Achievements and how rare they are for Epic Games Store games, from the store's public data. Your unlocks show when your Epic profile shares achievements publicly; lwnchr uses the account id Heroic signed in with, or the one you enter.",
   "license": "GPL-3.0-or-later",

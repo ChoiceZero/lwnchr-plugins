@@ -69,7 +69,7 @@
     {
       "id": "epic-achievements",
       "name": "Epic Games achievements",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "author": "ChoiceZero",
       "description": "Achievements and how rare they are for Epic Games Store games, from the store's public data. Your unlocks show when your Epic profile shares achievements publicly; lwnchr uses the account id Heroic signed in with, or the one you enter.",
       "license": "GPL-3.0-or-later",
@@ -214,7 +214,7 @@
     {
       "id": "itch",
       "name": "itch.io",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "author": "ChoiceZero",
       "description": "Finds games installed with the itch app, starts the program the itch app would pick, and shows the playtime it recorded.",
       "license": "GPL-3.0-or-later",
@@ -280,7 +280,7 @@
     {
       "id": "psn",
       "name": "PlayStation Network",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "author": "ChoiceZero",
       "description": "Your PlayStation trophies for any game on your PSN account, matched by name, such as games you play in an emulator or by Remote Play. Needs the NPSSO token from your browser.",
       "license": "GPL-3.0-or-later",

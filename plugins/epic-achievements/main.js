@@ -53,8 +53,10 @@ lwnchr.register({
     const r = await query(ctx, `query P($a: String!, $s: String!) { PlayerAchievement { playerAchievementGameRecordsBySandbox(epicAccountId: $a, sandboxId: $s) {
       records { playerAchievements { playerAchievement { achievementName unlocked unlockDate } } } } } }`, { a: id, s });
     // A failed player query must not turn every achievement into a locked one: the sync fails and keeps what it had.
-    if (!r?.data?.PlayerAchievement) throw new Error('Epic did not return your achievements');
-    for (const rec of r?.data?.PlayerAchievement?.playerAchievementGameRecordsBySandbox?.records || [])
+    // A private profile can answer with null records, which says nothing about what is unlocked.
+    const records = r?.data?.PlayerAchievement?.playerAchievementGameRecordsBySandbox?.records;
+    if (!Array.isArray(records)) throw new Error('Epic did not return your achievements');
+    for (const rec of records)
       for (const x of rec.playerAchievements || []) if (x.playerAchievement?.achievementName) mine.set(x.playerAchievement.achievementName, x.playerAchievement);
     return {
       kind: 'achievements',

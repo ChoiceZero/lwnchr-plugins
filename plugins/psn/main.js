@@ -51,7 +51,7 @@ lwnchr.register({
     const name = fold(ctx.game.name);
     const title = name && titles.filter(t => fold(t.name) === name).sort((a, b) => (b.at || 0) - (a.at || 0))[0];
     if (!title) return null;
-    const part = `npCommunicationIds/${encodeURIComponent(title.id)}/trophyGroups/all/trophies?npServiceName=${title.svc}`;
+    const part = `npCommunicationIds/${encodeURIComponent(title.id)}/trophyGroups/all/trophies?npServiceName=${encodeURIComponent(title.svc)}`;
     const [defs, mine] = await Promise.all([
       ctx.fetchJSON(`${API}/${part}`, { headers: auth }),
       ctx.fetchJSON(`${API}/users/me/${part}`, { headers: auth }),
