@@ -5,7 +5,7 @@
     {
       "id": "battlenet",
       "name": "Battle.net",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": "ChoiceZero",
       "description": "Finds Blizzard games installed with Battle.net.",
       "license": "GPL-3.0-or-later",
@@ -280,7 +280,7 @@
     {
       "id": "psn",
       "name": "PlayStation Network",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "author": "ChoiceZero",
       "description": "Your PlayStation trophies for any game on your PSN account, matched by name, such as games you play in an emulator or by Remote Play. Needs the NPSSO token from your browser.",
       "license": "GPL-3.0-or-later",

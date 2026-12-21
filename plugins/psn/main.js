@@ -8,7 +8,8 @@ const API = 'https://m.np.playstation.com/api/trophy/v1';
 const CLIENT = '09515159-7237-4370-9b40-3806e67c0891';
 const BASIC = 'MDk1MTUxNTktNzIzNy00MzcwLTliNDAtMzgwNmU2N2MwODkxOnVjUGprYTV0bnRCMktxc1A=';
 const REDIRECT = 'com.scee.psxandroid.scecompcall://redirect';
-const fold = s => String(s).toLowerCase().replace(/[™®©]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+// Letters and digits of any script, so Japanese or Korean names still compare.
+const fold = s => String(s).replace(/[™®©]/g, '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 // An access token, kept for this session: NPSSO cookie, then an authorization code from the redirect, then the token.
 async function token(ctx, npsso) {
@@ -40,12 +41,14 @@ lwnchr.register({
       titles = [];
       for (let offset = 0; offset != null;) {
         const r = await ctx.fetchJSON(`${API}/users/me/trophyTitles?limit=800&offset=${offset}`, { headers: auth });
-        titles.push(...(r.trophyTitles || []).map(t => ({ id: t.npCommunicationId, name: t.trophyTitleName, svc: t.npServiceName || 'trophy' })));
+        titles.push(...(r.trophyTitles || []).map(t => ({ id: t.npCommunicationId, name: t.trophyTitleName, svc: t.npServiceName || 'trophy', at: Date.parse(t.lastUpdatedDateTime) || 0 })));
         offset = Number.isFinite(r.nextOffset) && r.nextOffset > offset ? r.nextOffset : null;
       }
       await ctx.cache.set(`titles:${npsso}`, titles, 900);
     }
-    const title = titles.find(t => fold(t.name) === fold(ctx.game.name));
+    // The same game on two consoles: the one played most recently is most likely the one being launched.
+    const name = fold(ctx.game.name);
+    const title = name && titles.filter(t => fold(t.name) === name).sort((a, b) => (b.at || 0) - (a.at || 0))[0];
     if (!title) return null;
     const part = `npCommunicationIds/${encodeURIComponent(title.id)}/trophyGroups/all/trophies?npServiceName=${title.svc}`;
     const [defs, mine] = await Promise.all([
