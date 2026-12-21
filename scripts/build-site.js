@@ -108,7 +108,7 @@ function page(file, { title, description, nav, body }) {
     ${link(`${up}plugins.html`, 'Plugins', 'plugins')}
     ${link(`${up}themes.html`, 'Themes', 'themes')}
     ${link(`${up}community.html`, 'Community', 'community')}
-    <a class="btn hide-sm" href="${APP}">Get lwnchr</a>
+    <a class="btn hide-sm" href="https://choicezero.github.io/lwnchr/">Get lwnchr</a>
   </nav>
 </div></header>
 <main id="main" class="wrap">
