@@ -1,0 +1,47 @@
+{
+  "id": "advanced-stats",
+  "name": "Advanced statistics",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "Adds a Statistics tab: playtime by day, game, genre and platform, your habits and streaks, new games in your store libraries, and a Wrapped of your year every 1 December. Everything stays on your computer.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "stats",
+  "platforms": ["linux", "windows", "macos"],
+  "entry": "main.js",
+  "permissions": ["library"],
+  "hosts": [],
+  "settings": [
+    { "key": "hidden", "label": "Count hidden games", "type": "bool" },
+    { "key": "goal", "label": "Weekly playtime goal in hours (empty: none)", "type": "text", "placeholder": "10" }
+  ],
+  "dataPolicy": {
+    "en": {
+      "collects": [
+        "The games in your lwnchr library: name, platform, genres, and when each one was added after you installed this plugin",
+        "How long you played each game on each day, from the sessions lwnchr records and the totals Steam, Heroic, Lutris and itch.io keep on this computer",
+        "The names of the games you own in the stores your library plugins read, and the day a new one first shows up",
+        "When your achievements were unlocked. This is read from your library each time and not copied"
+      ],
+      "purpose": "Only to draw the Statistics tab and your yearly Wrapped for you. It is not used for advertising, profiling or anything else.",
+      "storage": "In lwnchr's own data folder on this computer, in the library.json file, in plain text. It is also part of the export file you make in Settings → Data.",
+      "sharing": "Nobody. The plugin has no network access, there is no server, and neither the author nor any store receives your statistics. Anyone who can open your user account or gets your export file can read it.",
+      "retention": "Until you delete it. Playtime by day older than 5 years is dropped.",
+      "control": "Turn the plugin off to stop recording. \"Delete its data\" on the plugin's card erases everything it recorded, turns it off and takes back your acceptance. Removing the plugin erases it too. The playtime lwnchr itself keeps for each game stays in your library."
+    },
+    "es": {
+      "collects": [
+        "Los juegos de tu biblioteca de lwnchr: nombre, plataforma, géneros y cuándo se añadió cada uno desde que instalaste este plugin",
+        "Cuánto jugaste a cada juego cada día, según las sesiones que registra lwnchr y los totales que Steam, Heroic, Lutris e itch.io guardan en este ordenador",
+        "Los nombres de los juegos que tienes en las tiendas que leen tus plugins de biblioteca, y el día en que aparece uno nuevo",
+        "Cuándo desbloqueaste tus logros. Se lee de tu biblioteca cada vez y no se copia"
+      ],
+      "purpose": "Solo para mostrarte la pestaña Estadísticas y tu resumen anual. No se usa para publicidad, perfiles ni nada más.",
+      "storage": "En la carpeta de datos de lwnchr de este ordenador, en el archivo library.json, como texto sin cifrar. También va en el archivo de exportación que creas en Ajustes → Datos.",
+      "sharing": "Con nadie. El plugin no tiene acceso a la red, no hay ningún servidor, y ni el autor ni ninguna tienda reciben tus estadísticas. Quien pueda abrir tu cuenta de usuario o tenga tu archivo de exportación puede leerlas.",
+      "retention": "Hasta que lo borres. El tiempo de juego por día de hace más de 5 años se descarta.",
+      "control": "Desactiva el plugin para dejar de registrar. «Borrar sus datos» en la tarjeta del plugin elimina todo lo que registró, lo desactiva y retira tu aceptación. Quitar el plugin también lo borra. El tiempo de juego que guarda el propio lwnchr de cada juego sigue en tu biblioteca."
+    }
+  },
+  "minAppVersion": "1.0.0"
+}

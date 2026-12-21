@@ -35,6 +35,10 @@ The plugins in lwnchr's default gallery. Browse them on the [gallery site](https
 | --- | --- | --- | --- |
 | [Installed apps](installed-apps) | The apps installed on the computer for the Apps tab, with categories and icons from your icon theme (Linux, any desktop) or the programs' own icons (Windows), and an optional icon pack folder | Linux, Windows, macOS | Files |
 
+| Statistics plugin | Shows | Systems | Access |
+| --- | --- | --- | --- |
+| [Advanced statistics](advanced-stats) | The Statistics tab: playtime by day, game, genre and platform, habits and streaks, new games in your store libraries, and a Wrapped of your year every 1 December. It isn't part of lwnchr: you add it from the gallery and accept its data usage policy. | Linux, Windows, macOS | Your library |
+
 ## Write a plugin
 
 A plugin is a folder with a `plugin.json` and one JavaScript file.
@@ -66,13 +70,14 @@ A plugin is a folder with a `plugin.json` and one JavaScript file.
 | Field | Meaning |
 | --- | --- |
 | `id` | Lowercase letters, digits and dashes. It must match the folder name. A plugin you install replaces a built-in plugin with the same id. |
-| `type` | `library` (finds games), `achievements` (syncs achievements and trophies) or `metadata` (artwork, details, store charts and prices). |
+| `type` | `library` (finds games), `achievements` (syncs achievements and trophies), `metadata` (artwork, details, store charts and prices), `apps` (lists installed apps) or `stats` (fills the Statistics tab). |
 | `provides` | Metadata plugins only: the hooks it implements, any of `details`, `trending`, `search`, `items`, `live`. lwnchr runs only those hooks, and uses the list to tell the user when nothing provides a feature. |
 | `priority` | Metadata plugins only: lower numbers go first. The built-ins use 10 (Steam Store) to 90 (Wikipedia). Default 50. |
 | `platform` | The service its games belong to, such as `steam` or `epic`. lwnchr uses it for the sidebar, the store links and the logo. A new value gets a sidebar entry named after the plugin. |
 | `platforms` | The systems it runs on: `linux`, `windows`, `macos`. Leave it out for all three. |
 | `entry` | The JavaScript file name in the plugin's folder. |
-| `permissions` | Any of `fs` (read files and folders), `registry` (read the Windows registry), `network` (fetch JSON from `hosts`). The plugin's card shows them. |
+| `permissions` | Any of `fs` (read files and folders), `registry` (read the Windows registry), `network` (fetch JSON from `hosts`), `library` (read the user's games, playtime, sessions and owned games; needs a `dataPolicy`). The plugin's card shows them. |
+| `dataPolicy` | What the plugin does with the user's data, by language, English at least: `{ "en": { "collects": ["…"], "purpose", "storage", "sharing", "retention", "control" } }`. `collects` is a list, the others are text, and all six are needed. lwnchr shows it with an "I accept the data usage policy" box before it installs the plugin, and doesn't run the plugin until it is accepted. A new policy, permission or host asks again. Required with `library`; any plugin may have one. |
 | `hosts` | Host names it may fetch from, such as `api.example.com`. Only with `network`. |
 | `settings` | Fields for its Configure form. `type` is `text` (with `multiline` and `placeholder`), `bool` or `select` (with `options`, a list of strings). `default` sets the starting value. `secret: true` hides a text value, for API keys. |
 | `minAppVersion` | The oldest lwnchr version it works with. |
@@ -144,6 +149,33 @@ A plugin of type `metadata` implements the hooks in its `provides` list. Store i
 
 With no `trending` provider on, Explore shows a warning instead of a grid; with no `items` provider, Not installed does too.
 
+### Stats hook
+
+A plugin of type `stats` implements `stats`. lwnchr runs it when it starts, when the Statistics tab opens and once a day, and draws what it returns:
+
+```js
+lwnchr.register({
+  async stats(ctx) {
+    const { games, owned } = await ctx.library();
+    const runs = (ctx.saved?.runs || 0) + 1;
+    return {
+      save: { runs }, // up to 1 MB of JSON, given back as ctx.saved next time
+      pages: [{ id: 'main', title: 'Overview', blocks: [
+        { type: 'tiles', items: [{ label: 'Games', value: String(games.length) }] },
+        { type: 'games', title: 'Newest', items: games.slice(-5).map(g => ({ id: g.id, label: g.name })) },
+      ] }],
+      wrapped: [], // [{ year, title, slides: [{ title, value, text, game, blocks }] }]
+    };
+  },
+});
+```
+
+Blocks have a `type`, a `title` and `items` of `{ label, value, text?, id?, platform? }`: `tiles` (a value as text), `bars` and `columns` (a number, with `text` as its label), `games` (a list with covers; `id` is a game's id in the library), or `text` with a `text` instead of items. Everything is shown as plain text. A Wrapped shows as slides over the app, `game` being the game whose artwork goes behind a slide, and the sidebar announces the newest one until it is opened.
+
+`save` lives with the plugin's settings, so exports contain it. **Delete its data** on the plugin's card and removing the plugin both erase it.
+
+`ctx.library()` gives `{ games, owned }`. A game is `{ id, name, platform, steamAppId, genres, tags, favorite, hidden, playMs, launches, last, sessions: [{ t, ms }], recorded, achievements }`. `recorded` is `{ minutes, lastPlayed, at }`, the total the game's platform keeps and when lwnchr read it, or `null`. `achievements` is `{ total, done, unlockedAt }` or `null`. `owned` is a list of `{ key, service, name }`, or `null` while it isn't loaded.
+
 ### Achievements hook
 
 `achievements` returns `{ kind, url?, list }` or `null`. `kind` is `achievements` or `trophies`. Each list entry is `{ id, name, description?, icon?, unlocked, unlockedAt?, hidden?, grade?, percent? }`: `icon` is an HTTPS URL or a local file path, `unlockedAt` is milliseconds since 1970, `grade` is `platinum`, `gold`, `silver` or `bronze`, and `percent` is the share of players who have it. lwnchr asks the plugin for the game's platform first, then the others, and keeps the first non-empty answer. Values the user set by hand stay until the platform agrees.
@@ -171,6 +203,8 @@ With no `trending` provider on, Explore shows a warning instead of a grid; with 
 | `windows.query('xbox')` | JSON text listing installed Xbox games. Windows only. Needs `registry`. |
 | `fetchJSON(url, { headers, method, body })` | Fetches JSON over HTTPS from a host in `hosts`. `headers` may hold up to 10 plain string headers, such as an API key or a sign-in cookie the user entered; lwnchr refuses `User-Agent` and `Host`. `method` is `GET` (the default) or `POST`; `body` is a string of up to 10,000 characters. Needs `network`. |
 | `fetch(url, { headers, method, body, redirect })` | Like `fetchJSON`, for any response: resolves with `{ status, headers, text }` (header names in lowercase) and doesn't fail on an HTTP error. `redirect: 'manual'` returns a redirect instead of following it, for sign-in flows that read its `location`. Needs `network`. |
+| `library()` | The user's games and owned games, as described under [Stats hook](#stats-hook). Needs `library`. |
+| `saved` | In `stats`: what the last run returned as `save`, or `null`. |
 | `cache.get(key)`, `cache.set(key, value, seconds)` | Values kept for this session only, such as an access token: up to 50 JSON values of 100 kB each, for at most a day (an hour by default). `get` gives `null` once a value expired. |
 
 The helpers from lwnchr's `lib.js` are there as `LW`, for example `LW.parseVdf` and `LW.parseRegQuery`.

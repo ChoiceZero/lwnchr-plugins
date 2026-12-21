@@ -1,7 +1,28 @@
 {
   "name": "lwnchr default gallery",
-  "description": "The plugins, themes and languages that ship with lwnchr.",
+  "description": "The plugins, themes and languages made for lwnchr. Nearly all of them ship with it.",
   "plugins": [
+    {
+      "id": "advanced-stats",
+      "name": "Advanced statistics",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Adds a Statistics tab: playtime by day, game, genre and platform, your habits and streaks, new games in your store libraries, and a Wrapped of your year every 1 December. Everything stays on your computer.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "stats",
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "permissions": [
+        "library"
+      ],
+      "hosts": [],
+      "minAppVersion": "1.0.0",
+      "path": "plugins/advanced-stats"
+    },
     {
       "id": "battlenet",
       "name": "Battle.net",

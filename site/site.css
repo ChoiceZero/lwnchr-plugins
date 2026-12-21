@@ -172,3 +172,6 @@ pre b { color: var(--accent-text); font-weight: 500; }
   .top nav a:not(.btn) { padding: 6px 8px; }
 }
 @media (max-width: 440px) { .brand .sub { display: none; } .find { flex-direction: column; } .find .search { flex: none; } }
+.policy { padding-top: 0; }
+.policy h3 { margin-top: 20px; font-size: 1.0625rem; }
+.policy ul { margin-top: 4px; }

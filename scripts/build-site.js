@@ -21,14 +21,20 @@ const TYPES = {
   achievements: ['Achievements', 'Bring in achievements and trophies.', '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8M10 17h4"/>'],
   metadata: ['Artwork and prices', 'Fetch covers, descriptions, charts and prices.', '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L5 20"/>'],
   apps: ['Apps', 'List the programs on your computer.', '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'],
+  stats: ['Statistics', 'See how, when and what you play.', '<path d="M4 20h16M7 16v-5M12 16V5M17 16V9"/>'],
 };
 const SYSTEMS = { windows: 'Windows', linux: 'Linux', macos: 'macOS' };
 const systems = p => (p.platforms?.length ? p.platforms : Object.keys(SYSTEMS)).map(s => SYSTEMS[s] || s);
 const access = p => {
   const list = [p.permissions?.includes('fs') && 'Reads files on your computer', p.permissions?.includes('registry') && 'Reads the Windows registry',
-    p.permissions?.includes('network') && `Connects to ${(p.hosts || []).join(', ')}`].filter(Boolean);
+    p.permissions?.includes('library') && 'Reads your lwnchr library, playtime and sessions', p.permissions?.includes('network') && `Connects to ${(p.hosts || []).join(', ')}`].filter(Boolean);
   return list.length ? list : ['No special access'];
 };
+
+// A plugin's data usage policy, with the same headings as in lwnchr's install dialog.
+const POLICY = [['collects', 'What it collects'], ['purpose', 'What for'], ['storage', 'Where it is kept'], ['sharing', 'Who it is shared with'], ['retention', 'How long it is kept'], ['control', 'How to stop it and delete the data']];
+const policy = d => d ? `<section aria-labelledby="h-policy"><div class="head"><div><h2 id="h-policy">Data usage policy</h2><p>lwnchr shows this before it installs the plugin, and the plugin doesn't run until you accept it.</p></div></div>
+<div class="text policy">${POLICY.map(([k, l]) => `<h3>${l}</h3>${k === 'collects' ? `<ul>${d[k].map(v => `<li>${esc(v)}</li>`).join('')}</ul>` : `<p>${esc(d[k])}</p>`}`).join('')}</div></section>` : '';
 
 /* ---------- parts ---------- */
 const svg = body => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
@@ -153,9 +159,9 @@ ${notice('')}`,
 
 page('plugins.html', {
   title: 'Plugins for lwnchr',
-  description: 'Game libraries, achievements, artwork, prices and apps for the lwnchr launcher.',
+  description: 'Game libraries, achievements, artwork, prices, apps and statistics for the lwnchr launcher.',
   nav: 'plugins',
-  body: () => `<div class="title"><h1>Plugins</h1><p>Every plugin runs in a sandbox and can only use the access its page lists. They also ship inside lwnchr, so adding one here matters when this gallery has a newer version.</p></div>
+  body: () => `<div class="title"><h1>Plugins</h1><p>Every plugin runs in a sandbox and can only use the access its page lists. All but the statistics plugin also ship inside lwnchr, so adding one of those matters when this gallery has a newer version.</p></div>
 <div class="tools">${search('Search plugins', 'Search plugins')}
 ${chips('type', 'Kind of plugin', [['', 'All'], ...Object.entries(TYPES).map(([k, [l]]) => [k, l])])}
 ${chips('system', 'System', [['', 'Any system'], ...Object.entries(SYSTEMS)])}</div>
@@ -188,7 +194,8 @@ for (const p of gallery.plugins) {
 <p class="meta">The sandbox refuses everything else. lwnchr shows this list again before it installs the plugin.</p>
 ${m.settings?.length ? `<h2>Settings</h2><ul>${m.settings.map(s => `<li>${esc(s.label || s.key)}${s.secret ? ' <span class="meta">(kept out of exports unless you include it)</span>' : ''}</li>`).join('')}</ul>` : ''}</section>
 <dl>${row('Works on', esc(systems(p).join(', ')))}${row('Needs', esc([p.minAppVersion && `lwnchr ${p.minAppVersion} or newer`, ...(p.requires || [])].filter(Boolean).join(', ')))}${row('Can\'t run beside', esc((p.conflicts || []).join(', ')))}${row('License', esc(p.license))}${row('Code', `<a href="${esc(https(p.repository))}/tree/main/${esc(p.path)}">Read it on GitHub</a>`)}</dl></div></article>
-<section aria-labelledby="h-more"><div class="head"><h2 id="h-more">More ${TYPES[p.type][0].toLowerCase()}</h2></div><ul class="plugins">${gallery.plugins.filter(q => q.id !== p.id && q.type === p.type).slice(0, 3).map(q => pluginCard(q, up)).join('') || gallery.plugins.filter(q => q.id !== p.id).slice(0, 3).map(q => pluginCard(q, up)).join('')}</ul></section>`,
+${policy(m.dataPolicy?.en)}
+<section aria-labelledby="h-more"><div class="head"><h2 id="h-more">More ${byType(p.type).length > 1 ? TYPES[p.type][0].toLowerCase() : 'plugins'}</h2></div><ul class="plugins">${gallery.plugins.filter(q => q.id !== p.id && q.type === p.type).slice(0, 3).map(q => pluginCard(q, up)).join('') || gallery.plugins.filter(q => q.id !== p.id).slice(0, 3).map(q => pluginCard(q, up)).join('')}</ul></section>`,
   });
 }
 
