@@ -1,9 +1,9 @@
 {
   "id": "lutris",
   "name": "Lutris",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "ChoiceZero",
-  "description": "Finds the games installed in Lutris, with their titles and the playtime Lutris recorded, and starts them through Lutris.",
+  "description": "Finds the games installed in Lutris, with their titles, favorites and the playtime Lutris recorded, and starts them through Lutris.",
   "license": "GPL-3.0-or-later",
   "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
   "type": "library",

@@ -16,6 +16,7 @@ The themes in lwnchr's default gallery. See and try them on the [gallery site](h
 | [Pitch](pitch.json) | Dark | Pure black for OLED screens, in black, grey and white only |
 | [Paper](paper.json) | Light | A light theme in cream and ink, easy on the eyes |
 | [Lilac](lilac.json) | Light | A light theme in soft violet |
+| [Aurora](aurora.json) | Dark | Northern lights behind see-through panels, with its own big screen look |
 
 ## Make a theme
 
@@ -59,6 +60,14 @@ A theme is one JSON file. Every field except `id` and `name` is optional. Anythi
 | `layout.toolbar` | `top` or `bottom`. |
 | `layout.density` | `comfortable` or `compact` (shorter rows and smaller grid tiles). |
 | `layout.sidebarWidth`, `panelWidth`, `panelHeight` | Sizes in pixels: 140 to 320, 320 to 640 and 200 to 520. |
+| `wallpaper` | `{ image, dim, blur, panels }`: a picture behind the window. `image` is a CSS gradient (or several, separated by commas) or an image inside the file (`data:image/…;base64,`, up to 4 MB); links aren't allowed. `dim` mixes in the background color (0 to 90 percent), `blur` is 0 to 60 pixels, and `panels` is how opaque panels are (30 to 100 percent). |
+| `bigScreen.colors` | The same keys as `colors`, for big screen only. |
+| `bigScreen.background` | What is behind the tiles: `game` (the artwork of the game in focus, over the wallpaper), `wallpaper` or `plain`. |
+| `bigScreen.wallpaper` | A wallpaper for big screen, with the same fields as `wallpaper`. Without it, big screen uses the theme's `wallpaper`. |
+| `bigScreen.tiles` | `wide` or `square`. |
+| `bigScreen.tileSize` | Tile width, 160 to 600 pixels on a 1080p screen. It grows and shrinks with the screen, like `fontSize`. |
+| `bigScreen.fontSize` | Text size, 16 to 40 pixels on a 1080p screen. |
+| `bigScreen.radius` | Corner radius in big screen, 0 to 40 pixels. |
 | `css` | Extra CSS, added after the app's own styles. It may only use `data:` URLs, so a theme can't load anything from the network. |
 
 Values outside these lists are ignored. If a theme still breaks the window, press **Ctrl+Shift+D** to go back to Dark.

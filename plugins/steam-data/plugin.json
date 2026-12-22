@@ -1,0 +1,37 @@
+{
+  "id": "steam-data",
+  "name": "Steam data",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "The kind of facts SteamDB lists, read from Steam itself: charts, trending games, players, prices by region, DLC, depots, branches, achievements and updates. Not affiliated with SteamDB or Valve.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "database",
+  "platform": "steam",
+  "entry": "main.js",
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "api.steampowered.com",
+    "store.steampowered.com",
+    "api.steamcmd.net",
+    "steamspy.com",
+    "shared.akamai.steamstatic.com"
+  ],
+  "settings": [
+    {
+      "key": "steamcmd",
+      "label": "Depots, branches and builds (SteamCMD API)",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "steamspy",
+      "label": "Owner and playtime estimates (SteamSpy)",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "minAppVersion": "1.0.0"
+}

@@ -4,7 +4,7 @@
 /* global lwnchr, LW */
 
 const IMG = /^(.+)\.(svg|png|ico)$/i;
-const MIME = { svg: 'image/svg+xml', png: 'image/png', ico: 'image/x-icon', icns: 'image/x-icns' };
+const MIME = { svg: 'image/svg+xml', png: 'image/png', ico: 'image/x-icon' };
 
 // The icon pack folder from the settings: file names (compared without case or punctuation) to paths.
 // shortcut: the folder and its subfolders one level down, first match wins; search deeper if packs nest further.
@@ -20,6 +20,7 @@ async function packIcons(ctx) {
 const fromPack = (pack, ...names) => names.map(n => n && pack.get(LW.norm(n))).find(Boolean) || '';
 
 // A path the app can show. lwnchr can't show files under dot folders (~/.local, ~/.icons) by path, so those come inline.
+// shortcut: not .icns, which only WebKit draws; take the PNG inside it if Macs keep apps under dot folders.
 async function viewable(ctx, path) {
   if (!path || ctx.platform === 'windows') return path || '';
   const real = await ctx.fs.realpath(path); // icon themes link icons to each other with relative links

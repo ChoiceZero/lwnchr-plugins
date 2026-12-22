@@ -1,9 +1,9 @@
 {
   "id": "steam",
   "name": "Steam",
-  "version": "1.2.2",
+  "version": "1.3.0",
   "author": "ChoiceZero",
-  "description": "Finds installed Steam games, the games in your Steam library for the Not installed tab, achievements from Steam's cache on this computer, and the playtime Steam recorded.",
+  "description": "Finds installed Steam games, the games in your Steam library for the Not installed tab, achievements from Steam's cache on this computer, your Steam favorites, and the playtime Steam recorded.",
   "license": "GPL-3.0-or-later",
   "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
   "type": "library",

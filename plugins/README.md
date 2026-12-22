@@ -127,7 +127,7 @@ lwnchr.register({
 });
 ```
 
-`scan` returns a list of `{ name, path, platform?, steamAppId? }`.
+`scan` returns a list of `{ name, path, platform?, steamAppId?, favorite? }`. `favorite: true` marks a game the user made a favorite on the platform; lwnchr stars it unless the user chose otherwise.
 
 `owned` returns a list of `{ name, id?, installed, url?, image?, description?, developer?, platform? }`. A Steam entry may give only `{ steamAppId, installed }`, and lwnchr fills in the rest from the Steam store.
 

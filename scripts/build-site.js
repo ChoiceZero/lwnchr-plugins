@@ -22,6 +22,7 @@ const TYPES = {
   metadata: ['Artwork and prices', 'Fetch covers, descriptions, charts and prices.', '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L5 20"/>'],
   apps: ['Apps', 'List the programs on your computer.', '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'],
   stats: ['Statistics', 'See how, when and what you play.', '<path d="M4 20h16M7 16v-5M12 16V5M17 16V9"/>'],
+  database: ['Databases', 'Look up charts, prices, players and everything else about a game.', '<path d="M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>'],
 };
 const SYSTEMS = { windows: 'Windows', linux: 'Linux', macos: 'macOS' };
 const systems = p => (p.platforms?.length ? p.platforms : Object.keys(SYSTEMS)).map(s => SYSTEMS[s] || s);
@@ -70,7 +71,7 @@ const themes = gallery.themes.map(e => { const t = json(e.path); return { ...e, 
 function shot(t) {
   const L = t.layout || {}, right = L.sidebar === 'right', r = t.radius || {};
   const row = (on, w) => `<div class="s-row${on ? ' on' : ''}"><b></b><span><i style="width:${w}%"></i><i class="dim" style="width:${w * 0.6}%"></i></span></div>`;
-  const css = [...Object.entries(t.vars), ['--radius', `${r.large ?? 10}px`]].map(([k, v]) => `${k}:${v}`).join(';');
+  const css = [...Object.entries(t.vars), ['--radius', `${r.large ?? 10}px`]].map(([k, v]) => `${k}:${v}`).join(';') + (t.wallpaper ? `;background:${t.wallpaper.image.startsWith('data:') ? `center / cover url(${t.wallpaper.image})` : t.wallpaper.image}` : '');
   return `<div class="shot${right ? ' right' : ''}${L.panel === 'bottom' ? ' bottom' : ''}${L.toolbar === 'bottom' ? ' bar-end' : ''}" style="${esc(css)}" aria-hidden="true">
     <div class="s-bar"><i></i><i></i><i class="dot"></i></div>
     <div class="s-side"><i></i><i class="on"></i><i></i><i></i></div>

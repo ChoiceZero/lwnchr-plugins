@@ -4,12 +4,15 @@
 // Lutris's database, native or Flatpak, plus any folder from the settings.
 const dataDirs = ctx => [`${ctx.home}/.local/share/lutris`, `${ctx.home}/.var/app/net.lutris.Lutris/data/lutris`, ...ctx.lines(ctx.config.extraDirs)];
 
-// Installed games from pga.db: [{ id, name, slug, playtime (hours), lastplayed (unix seconds) }].
+// Installed games from pga.db: [{ id, name, slug, playtime (hours), lastplayed (unix seconds), favorite }].
 async function dbGames(ctx) {
   const out = new Map();
   for (const dir of dataDirs(ctx)) {
-    const rows = LW.sqliteRows(await ctx.fs.readBytes(ctx.join(dir, 'pga.db')), 'games') || [];
-    for (const g of rows) if (g.installed && g.name && g.slug && !out.has(g.slug)) out.set(g.slug, g);
+    const db = await ctx.fs.readBytes(ctx.join(dir, 'pga.db')), rows = t => LW.sqliteRows(db, t) || [];
+    // Lutris keeps favorites in a category with this name, in every language.
+    const cat = rows('categories').find(c => c.name === 'favorite')?.id;
+    const favs = new Set(rows('games_categories').filter(x => x.category_id === cat).map(x => x.game_id));
+    for (const g of rows('games')) if (g.installed && g.name && g.slug && !out.has(g.slug)) out.set(g.slug, { ...g, favorite: favs.has(g.id) });
   }
   return [...out.values()];
 }
@@ -32,7 +35,7 @@ lwnchr.register({
   async scan(ctx) {
     const db = await dbGames(ctx);
     return (db.length ? db : await ymlGames(ctx)).map(g => ({
-      name: g.name, path: g.id ? `lutris:rungameid/${g.id}` : `lutris:rungame/${g.slug}`, platform: 'lutris',
+      name: g.name, path: g.id ? `lutris:rungameid/${g.id}` : `lutris:rungame/${g.slug}`, platform: 'lutris', favorite: !!g.favorite,
     }));
   },
   async playtime(ctx) {

@@ -1,0 +1,41 @@
+{
+  "id": "aurora",
+  "name": "Aurora",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "description": "Northern lights behind see-through panels, with big rounded tiles in big screen.",
+  "scheme": "dark",
+  "colors": {
+    "bg": "#070d18",
+    "panel": "#0f1828",
+    "raise": "#182338",
+    "hover": "#1f2c45",
+    "line": "rgba(190, 220, 255, .09)",
+    "line2": "rgba(190, 220, 255, .16)",
+    "text": "#e6eef8",
+    "text2": "#c2cfdf",
+    "muted": "#8b9bb2",
+    "faint": "#5f6f87",
+    "accent": "#5fe0b0",
+    "on-accent": "#04231a",
+    "danger": "#ff7a7a",
+    "success": "#6fe0a0",
+    "warning": "#f0c060",
+    "tip-bg": "#1f2c45"
+  },
+  "wallpaper": {
+    "image": "radial-gradient(ellipse 70% 45% at 22% 8%, rgba(70, 230, 170, .55), transparent 70%), radial-gradient(ellipse 60% 50% at 62% 0%, rgba(60, 150, 230, .5), transparent 72%), radial-gradient(ellipse 50% 60% at 96% 22%, rgba(150, 90, 230, .42), transparent 70%), linear-gradient(180deg, #0b1a2c, #050912)",
+    "dim": 10,
+    "blur": 0,
+    "panels": 62
+  },
+  "bigScreen": {
+    "background": "game",
+    "tileSize": 380,
+    "fontSize": 25,
+    "radius": 18
+  },
+  "css": ""
+}

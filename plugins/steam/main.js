@@ -25,13 +25,13 @@ async function libraries(ctx) {
 }
 
 async function installed(ctx) {
-  const games = new Map();
+  const games = new Map(), favs = await favorites(ctx);
   for (const dir of await libraries(ctx)) {
     for (const f of await ctx.fs.list(dir)) {
       if (!/^appmanifest_\d+\.acf$/.test(f)) continue;
       const a = LW.parseVdf(await ctx.fs.read(ctx.join(dir, f))).AppState;
       if (a?.appid && a.name && !LW.isSteamTool(a.name))
-        games.set(a.appid, { name: a.name, path: `steam://rungameid/${a.appid}`, steamAppId: a.appid, platform: 'steam' });
+        games.set(a.appid, { name: a.name, path: `steam://rungameid/${a.appid}`, steamAppId: a.appid, platform: 'steam', favorite: favs.has(a.appid) });
     }
   }
   return [...games.values()];
@@ -42,6 +42,26 @@ async function recentAccount(ctx, root) {
   const users = LW.parseVdf(await ctx.fs.read(ctx.join(root, 'config', 'loginusers.vdf'))).users || {};
   const recent = Object.keys(users).find(id => users[id].MostRecent === '1') || Object.keys(users)[0];
   return recent && /^\d+$/.test(recent) ? String(BigInt(recent) - 76561197960265728n) : null;
+}
+
+// App ids in the recent account's Favorites. Steam keeps its collections in a JSON file; older clients tagged apps in sharedconfig.vdf.
+async function favorites(ctx) {
+  const ids = new Set();
+  for (const root of await roots(ctx)) {
+    const account = await recentAccount(ctx, root);
+    if (!account) continue;
+    const user = ctx.join(root, 'userdata', account);
+    const list = await ctx.fs.readJSON(ctx.join(user, 'config', 'cloudstorage', 'cloud-storage-namespace-1.json'));
+    if (Array.isArray(list)) {
+      const e = list.find(x => x?.[0] === 'user-collections.favorite')?.[1];
+      try { for (const id of e && !e.is_deleted && JSON.parse(e.value).added || []) ids.add(String(id)); } catch { /* not a collection */ }
+      continue;
+    }
+    const cfg = LW.parseVdf(await ctx.fs.read(ctx.join(user, '7', 'remote', 'sharedconfig.vdf')));
+    const steam = cfg.UserRoamingConfigStore?.Software?.Valve?.Steam || {};
+    for (const [id, a] of Object.entries(steam.apps || steam.Apps || {})) if (Object.values(a?.tags || {}).includes('favorite')) ids.add(id);
+  }
+  return ids;
 }
 
 // Achievements from Steam's own cache in appcache/stats, written when the game runs on this computer.

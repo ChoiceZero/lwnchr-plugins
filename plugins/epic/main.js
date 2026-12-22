@@ -24,6 +24,12 @@ async function launcherGames(ctx) {
   return out;
 }
 
+// App names in Heroic's Favorites (games.favourites in its settings).
+const favorites = async (ctx, root) => {
+  const list = (await ctx.fs.readJSON(ctx.join(root, 'store', 'config.json')))?.games?.favourites;
+  return new Set((Array.isArray(list) ? list : []).map(f => f?.appName));
+};
+
 // Heroic's play record for a game it launches (store/timestamp.json, by app name): { minutes, lastPlayed (ms) }.
 async function playtime(ctx) {
   const app = /^heroic:\/\/launch\/legendary\/([^/?#]+)/.exec(ctx.game.path || '')?.[1];
@@ -40,9 +46,10 @@ lwnchr.register({
   async scan(ctx) {
     const out = await launcherGames(ctx);
     for (const root of heroicRoots(ctx)) {
+      const favs = await favorites(ctx, root);
       const installed = await ctx.fs.readJSON(ctx.join(root, 'legendaryConfig', 'legendary', 'installed.json'));
       for (const g of Object.values(installed || {}))
-        if (g?.app_name && !g.is_dlc && !g.install?.is_dlc) out.push({ name: g.title || g.app_name, path: `heroic://launch/legendary/${g.app_name}`, platform: 'epic' });
+        if (g?.app_name && !g.is_dlc && !g.install?.is_dlc) out.push({ name: g.title || g.app_name, path: `heroic://launch/legendary/${g.app_name}`, platform: 'epic', favorite: favs.has(g.app_name) });
     }
     return out;
   },

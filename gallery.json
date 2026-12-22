@@ -68,9 +68,9 @@
     {
       "id": "epic",
       "name": "Epic Games",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "author": "ChoiceZero",
-      "description": "Finds Epic Games Store games installed with the Epic Games Launcher or Heroic, and your Heroic Epic library.",
+      "description": "Finds Epic Games Store games installed with the Epic Games Launcher or Heroic, your Heroic Epic library, and your Heroic favorites.",
       "license": "GPL-3.0-or-later",
       "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
       "type": "library",
@@ -138,9 +138,9 @@
     {
       "id": "gog",
       "name": "GOG",
-      "version": "1.2.3",
+      "version": "1.3.0",
       "author": "ChoiceZero",
-      "description": "Finds GOG games installed with GOG Galaxy or Heroic, your Heroic GOG library, the playtime Heroic recorded, and the GOG achievements Heroic loaded.",
+      "description": "Finds GOG games installed with GOG Galaxy or Heroic, your Heroic GOG library and favorites, the playtime Heroic recorded, and the GOG achievements Heroic loaded.",
       "license": "GPL-3.0-or-later",
       "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
       "type": "library",
@@ -185,9 +185,9 @@
     {
       "id": "heroic",
       "name": "Heroic: Amazon and sideloaded",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "ChoiceZero",
-      "description": "Finds Amazon Prime Gaming games and sideloaded apps in Heroic, your Heroic Amazon library, and the playtime Heroic recorded.",
+      "description": "Finds Amazon Prime Gaming games and sideloaded apps in Heroic, your Heroic Amazon library, your Heroic favorites, and the playtime Heroic recorded.",
       "license": "GPL-3.0-or-later",
       "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
       "type": "library",
@@ -235,7 +235,7 @@
     {
       "id": "installed-apps",
       "name": "Installed apps",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "ChoiceZero",
       "description": "Lists the apps installed on this computer for the Apps tab, with their categories and icons: the application menu and your icon theme on Linux (any desktop), Start menu shortcuts on Windows, and .app bundles on macOS. An icon pack folder can replace any app's icon.",
       "license": "GPL-3.0-or-later",
@@ -278,9 +278,9 @@
     {
       "id": "lutris",
       "name": "Lutris",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "ChoiceZero",
-      "description": "Finds the games installed in Lutris, with their titles and the playtime Lutris recorded, and starts them through Lutris.",
+      "description": "Finds the games installed in Lutris, with their titles, favorites and the playtime Lutris recorded, and starts them through Lutris.",
       "license": "GPL-3.0-or-later",
       "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
       "type": "library",
@@ -420,9 +420,9 @@
     {
       "id": "steam",
       "name": "Steam",
-      "version": "1.2.2",
+      "version": "1.3.0",
       "author": "ChoiceZero",
-      "description": "Finds installed Steam games, the games in your Steam library for the Not installed tab, achievements from Steam's cache on this computer, and the playtime Steam recorded.",
+      "description": "Finds installed Steam games, the games in your Steam library for the Not installed tab, achievements from Steam's cache on this computer, your Steam favorites, and the playtime Steam recorded.",
       "license": "GPL-3.0-or-later",
       "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
       "type": "library",
@@ -439,6 +439,29 @@
       "hosts": [],
       "minAppVersion": "1.0.0",
       "path": "plugins/steam"
+    },
+    {
+      "id": "steam-data",
+      "name": "Steam data",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "The kind of facts SteamDB lists, read from Steam itself: charts, trending games, players, prices by region, DLC, depots, branches, achievements and updates. Not affiliated with SteamDB or Valve.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "type": "database",
+      "platform": "steam",
+      "permissions": [
+        "network"
+      ],
+      "hosts": [
+        "api.steampowered.com",
+        "store.steampowered.com",
+        "api.steamcmd.net",
+        "steamspy.com",
+        "shared.akamai.steamstatic.com"
+      ],
+      "minAppVersion": "1.0.0",
+      "path": "plugins/steam-data"
     },
     {
       "id": "steam-store",
@@ -563,6 +586,17 @@
     }
   ],
   "themes": [
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Northern lights behind see-through panels, with big rounded tiles in big screen.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "scheme": "dark",
+      "path": "themes/aurora.json"
+    },
     {
       "id": "cherry",
       "name": "Cherry",

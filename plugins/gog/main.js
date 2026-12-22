@@ -13,6 +13,12 @@ async function heroicLibrary(ctx, root) {
   return ((await ctx.fs.readJSON(ctx.join(root, 'store_cache', 'gog_library.json'))) || (await ctx.fs.readJSON(ctx.join(root, 'gog_store', 'library.json'))))?.games || [];
 }
 
+// App names in Heroic's Favorites (games.favourites in its settings).
+const favorites = async (ctx, root) => {
+  const list = (await ctx.fs.readJSON(ctx.join(root, 'store', 'config.json')))?.games?.favourites;
+  return new Set((Array.isArray(list) ? list : []).map(f => f?.appName));
+};
+
 // Heroic's play record for a game it launches (store/timestamp.json, by app name): { minutes, lastPlayed (ms) }.
 async function playtime(ctx) {
   const app = /^heroic:\/\/launch\/gog\/([^/?#]+)/.exec(ctx.game.path || '')?.[1];
@@ -56,10 +62,11 @@ lwnchr.register({
     for (const root of heroicRoots(ctx)) {
       const installed = (await ctx.fs.readJSON(ctx.join(root, 'gog_store', 'installed.json')))?.installed || [];
       if (!installed.length) continue;
+      const favs = await favorites(ctx, root);
       const titles = Object.fromEntries((await heroicLibrary(ctx, root)).map(g => [g.app_name, g.title]));
       for (const g of installed) {
         const name = titles[g.appName] || String(g.install_path || '').split(/[\\/]/).filter(Boolean).pop() || g.appName;
-        if (g?.appName && !g.is_dlc) out.push({ name, path: `heroic://launch/gog/${g.appName}`, platform: 'gog' });
+        if (g?.appName && !g.is_dlc) out.push({ name, path: `heroic://launch/gog/${g.appName}`, platform: 'gog', favorite: favs.has(g.appName) });
       }
     }
     return out;
