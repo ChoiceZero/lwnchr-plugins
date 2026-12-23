@@ -22,6 +22,7 @@ The plugins in lwnchr's default gallery. Browse them on the [gallery site](https
 | Metadata provider | Gives | Access |
 | --- | --- | --- |
 | [Steam Store](steam-store) | Artwork and details, Steam charts and search for Explore, Steam games for Not installed, player counts and prices | Network: store.steampowered.com, api.steampowered.com |
+| [Steam wishlist](steam-wishlist) | Your Steam wishlist for the Wishlist tab, when your profile's game details are public | Files, Windows registry, Network: api.steampowered.com |
 | [Epic Games Store](epic-store) | The week's free games for Explore | Network: store-site-backend-static-ipv4.ak.epicgames.com |
 | [CheapShark](cheapshark) | Prices by store, the lowest recorded price, and Epic Games Store search and discounts for Explore | Network: www.cheapshark.com |
 | [SteamGridDB](steamgriddb) | Community artwork for any game, with your free API key | Network: www.steamgriddb.com |

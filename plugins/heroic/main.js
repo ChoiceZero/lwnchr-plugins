@@ -20,7 +20,7 @@ async function games(ctx) {
   for (const root of roots(ctx)) {
     const favs = await favorites(ctx, root);
     const nile = await ctx.fs.readJSON(ctx.join(root, 'store_cache', 'nile_library.json'));
-    for (const g of nile?.library || nile?.games || []) if (g?.app_name && g.title && !g.install?.is_dlc) out.push({ g, runner: 'nile', platform: 'amazon', favorite: favs.has(g.app_name) });
+    for (const g of nile?.library || nile?.games || []) if (g?.app_name && g.title && (!g.install?.is_dlc || ctx.dlc)) out.push({ g, runner: 'nile', platform: 'amazon', favorite: favs.has(g.app_name) });
     const side = await ctx.fs.readJSON(ctx.join(root, 'sideload_apps', 'library.json'));
     for (const g of side?.games || []) if (g?.app_name && g.title) out.push({ g, runner: 'sideload', platform: 'heroic', favorite: favs.has(g.app_name) });
   }
@@ -44,7 +44,7 @@ lwnchr.register({
   scan: async ctx => (await games(ctx)).filter(x => x.g.is_installed).map(entry),
   // Amazon games you own but haven't installed, for the Not installed tab.
   owned: async ctx => (await games(ctx)).filter(x => x.runner === 'nile').map(({ g }) => ({
-    id: g.app_name, name: g.title, platform: 'amazon', installed: !!g.is_installed, image: g.art_cover || g.art_square, url: g.store_url, developer: g.developer,
+    id: g.app_name, name: g.title, platform: 'amazon', dlc: !!g.install?.is_dlc, installed: !!g.is_installed, image: g.art_cover || g.art_square, url: g.store_url, developer: g.developer,
   })),
   playtime,
 });

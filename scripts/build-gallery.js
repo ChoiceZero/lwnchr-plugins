@@ -10,7 +10,7 @@ const root = path.join(__dirname, '..');
 const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const LANG_ID = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/;
 const TYPES = ['library', 'achievements', 'metadata', 'apps', 'emulators', 'stats', 'database', 'offers', 'pages'];
-const META_HOOKS = ['details', 'trending', 'search', 'items', 'live', 'prices'];
+const META_HOOKS = ['details', 'trending', 'search', 'items', 'live', 'prices', 'wishlist'];
 const PERMS = ['fs', 'registry', 'network', 'library'];
 const POLICY_KEYS = ['collects', 'purpose', 'storage', 'sharing', 'retention', 'control'];
 const policyOk = d => d && POLICY_KEYS.every(k => k === 'collects' ? Array.isArray(d[k]) && d[k].length && d[k].every(v => typeof v === 'string' && v.trim()) : typeof d[k] === 'string' && d[k].trim());

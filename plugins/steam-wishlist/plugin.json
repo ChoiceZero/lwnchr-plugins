@@ -1,0 +1,20 @@
+{
+  "id": "steam-wishlist",
+  "name": "Steam wishlist",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "Your Steam wishlist, for the Wishlist tab. Opening the tab sends Steam the SteamID that signed in last on this computer, or the one you enter. Steam lists the wishlist only when the game details of your profile are public.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "metadata",
+  "platform": "steam",
+  "entry": "main.js",
+  "permissions": ["fs", "registry", "network"],
+  "hosts": ["api.steampowered.com"],
+  "provides": ["wishlist"],
+  "settings": [
+    { "key": "steamId", "label": "SteamID64", "type": "text", "placeholder": "Empty: the account that signed in last on this computer" }
+  ],
+  "priority": 10,
+  "minAppVersion": "1.0.0"
+}

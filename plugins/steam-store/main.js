@@ -34,15 +34,16 @@ function item(it, currency = 'USD') {
   };
 }
 const isGame = it => it?.success === 1 && it.type === 0 && it.name;
+const isDlc = it => it?.success === 1 && it.type === 4 && !!it.name;
 
-// Store items for many app ids, 100 per request, in the order given.
-async function items(ctx, ids) {
+// Store items for many app ids, 100 per request, in the order given. DLC only when dlc is set.
+async function items(ctx, ids, dlc) {
   const out = new Map();
   for (let i = 0; i < ids.length; i += 100) {
     const r = await call(ctx, 'IStoreBrowseService/GetItems', {
       ids: ids.slice(i, i + 100).map(appid => ({ appid: +appid })), context: { language: lang(ctx), country_code: cc(ctx).toUpperCase() }, data_request: REQ,
     });
-    for (const it of r.response?.store_items || []) if (isGame(it)) out.set(String(it.appid), item(it, ctx.currency));
+    for (const it of r.response?.store_items || []) if (isGame(it) || (dlc && isDlc(it))) out.set(String(it.appid), { ...item(it, ctx.currency), dlc: isDlc(it) });
   }
   return ids.map(id => out.get(String(id))).filter(Boolean);
 }
@@ -93,7 +94,7 @@ lwnchr.register({
   },
 
   // Store items for owned Steam games that a library plugin listed by app id only.
-  items: ctx => items(ctx, ctx.steamAppIds || []),
+  items: ctx => items(ctx, ctx.steamAppIds || [], ctx.dlc),
 
   // Today's price of many Steam games: { app id: price }. From the same place as live's, 100 per request.
   async prices(ctx) {

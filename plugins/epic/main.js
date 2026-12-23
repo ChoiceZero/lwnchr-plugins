@@ -58,9 +58,9 @@ lwnchr.register({
     const out = [];
     for (const root of heroicRoots(ctx)) {
       for (const g of (await ctx.fs.readJSON(ctx.join(root, 'store_cache', 'legendary_library.json')))?.library || []) {
-        if (!g?.app_name || !g.title || g.install?.is_dlc) continue;
+        if (!g?.app_name || !g.title || (g.install?.is_dlc && !ctx.dlc)) continue;
         out.push({
-          id: g.app_name, name: g.title, platform: 'epic', installed: !!g.is_installed, image: g.art_cover || g.art_square,
+          id: g.app_name, name: g.title, platform: 'epic', dlc: !!g.install?.is_dlc, installed: !!g.is_installed, image: g.art_cover || g.art_square,
           url: g.store_url, description: g.extra?.about?.shortDescription || g.extra?.about?.description || '', developer: g.developer,
         });
       }

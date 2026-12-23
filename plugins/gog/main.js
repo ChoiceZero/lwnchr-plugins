@@ -78,10 +78,10 @@ lwnchr.register({
       const installed = new Set(((await ctx.fs.readJSON(ctx.join(root, 'gog_store', 'installed.json')))?.installed || []).map(g => g?.appName));
       const info = (await ctx.fs.readJSON(ctx.join(root, 'store_cache', 'gog_api_info.json'))) || {};
       for (const g of await heroicLibrary(ctx, root)) {
-        if (!g?.app_name || !g.title || g.install?.is_dlc || g.app_name === 'gog-redist') continue;
+        if (!g?.app_name || !g.title || (g.install?.is_dlc && !ctx.dlc) || g.app_name === 'gog-redist') continue;
         // The covers Heroic lists are on GOG's servers, which lwnchr asks nothing. Heroic also saves the game's Steam id, and lwnchr gets the cover from there.
         const steam = info[`gog_${g.app_name}`]?.game?.releases?.find(r => r?.platform_id === 'steam')?.external_id;
-        out.push({ id: g.app_name, name: g.title, platform: 'gog', installed: installed.has(g.app_name), steamAppId: steam, url: g.store_url, developer: g.developer });
+        out.push({ id: g.app_name, name: g.title, platform: 'gog', dlc: !!g.install?.is_dlc, installed: installed.has(g.app_name), steamAppId: steam, url: g.store_url, developer: g.developer });
       }
     }
     return out;
