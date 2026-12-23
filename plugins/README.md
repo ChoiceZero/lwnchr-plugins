@@ -23,7 +23,6 @@ The plugins in lwnchr's default gallery. Browse them on the [gallery site](https
 | --- | --- | --- |
 | [Steam Store](steam-store) | Artwork and details, Steam charts and search for Explore, Steam games for Not installed, player counts and prices | Network: store.steampowered.com, api.steampowered.com |
 | [Epic Games Store](epic-store) | The week's free games for Explore | Network: store-site-backend-static-ipv4.ak.epicgames.com |
-| [GOG catalog](gog-catalog) | GOG charts and search for Explore | Network: catalog.gog.com |
 | [CheapShark](cheapshark) | Prices by store and the lowest recorded price | Network: www.cheapshark.com |
 | [SteamGridDB](steamgriddb) | Community artwork for any game, with your free API key | Network: www.steamgriddb.com |
 | [IGDB](igdb) | Descriptions, artwork and details for any game, with a free Twitch developer app | Network: id.twitch.tv, api.igdb.com |
