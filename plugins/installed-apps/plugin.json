@@ -1,7 +1,7 @@
 {
   "id": "installed-apps",
   "name": "Installed apps",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "author": "ChoiceZero",
   "description": "Lists the apps installed on this computer for the Apps tab, with their categories and icons: the application menu and your icon theme on Linux (any desktop), Start menu shortcuts on Windows, and .app bundles on macOS. An icon pack folder can replace any app's icon.",
   "license": "GPL-3.0-or-later",
@@ -18,6 +18,16 @@
   ],
   "hosts": [],
   "settings": [
+    {
+      "key": "tileSize",
+      "label": "Size of the tiles in the grid",
+      "type": "range",
+      "min": 90,
+      "max": 240,
+      "step": 10,
+      "unit": "px",
+      "default": 140
+    },
     {
       "key": "iconTheme",
       "label": "Icon theme (Linux)",

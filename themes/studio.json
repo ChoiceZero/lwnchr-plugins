@@ -1,11 +1,11 @@
 {
   "id": "studio",
   "name": "Studio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "ChoiceZero",
   "license": "GPL-3.0-or-later",
   "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
-  "description": "A compact layout: collections on the right, details along the bottom and the toolbar at the bottom edge. Amber accent, tighter corners.",
+  "description": "A compact layout: sidebar on the right, details along the bottom and the toolbar at the bottom edge. Amber accent, tighter corners.",
   "scheme": "dark",
   "colors": {
     "bg": "#0b0d12",

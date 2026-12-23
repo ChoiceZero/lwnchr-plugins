@@ -1,0 +1,42 @@
+{
+  "id": "game-deals",
+  "name": "Game deals",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "PC game discounts from Steam, GOG, Epic, Fanatical, Green Man Gaming and other shops, with each game's price in every shop and its lowest price ever. PlayStation, Xbox and Nintendo don't let programs read their prices, so each game links to its search there. Prices from CheapShark, in US dollars, and itch.io; not affiliated with any shop.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "offers",
+  "priority": 30,
+  "entry": "main.js",
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "www.cheapshark.com",
+    "itch.io"
+  ],
+  "settings": [
+    {
+      "key": "sort",
+      "label": "Order deals by",
+      "type": "select",
+      "options": [
+        "Deal Rating",
+        "Savings",
+        "Price",
+        "Recent",
+        "Reviews",
+        "Metacritic"
+      ],
+      "default": "Deal Rating"
+    },
+    {
+      "key": "itch",
+      "label": "Sales on itch.io",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "minAppVersion": "1.0.0"
+}

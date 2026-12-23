@@ -21,8 +21,11 @@ const TYPES = {
   achievements: ['Achievements', 'Bring in achievements and trophies.', '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8M10 17h4"/>'],
   metadata: ['Artwork and prices', 'Fetch covers, descriptions, charts and prices.', '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L5 20"/>'],
   apps: ['Apps', 'List the programs on your computer.', '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'],
+  emulators: ['Emulators', 'Choose from more emulators to run your games.', '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M8 10.5h4M10 8.5v4M15.5 10.5h.01"/>'],
   stats: ['Statistics', 'See how, when and what you play.', '<path d="M4 20h16M7 16v-5M12 16V5M17 16V9"/>'],
   database: ['Databases', 'Look up charts, prices, players and everything else about a game.', '<path d="M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>'],
+  offers: ['Deals and giveaways', 'See what shops give away or sell for less.', '<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-4-6-4-6-1.5S9 7 12 7c3 0 6 .5 6-1.5S13.5 3 12 7z"/>'],
+  pages: ['Pages', 'Add a tab with pages of their own.', '<path d="M4 6h16M4 12h16M4 18h16"/>'],
 };
 const SYSTEMS = { windows: 'Windows', linux: 'Linux', macos: 'macOS' };
 const systems = p => (p.platforms?.length ? p.platforms : Object.keys(SYSTEMS)).map(s => SYSTEMS[s] || s);
@@ -72,7 +75,7 @@ function shot(t) {
   const L = t.layout || {}, right = L.sidebar === 'right', r = t.radius || {};
   const row = (on, w) => `<div class="s-row${on ? ' on' : ''}"><b></b><span><i style="width:${w}%"></i><i class="dim" style="width:${w * 0.6}%"></i></span></div>`;
   const css = [...Object.entries(t.vars), ['--radius', `${r.large ?? 10}px`]].map(([k, v]) => `${k}:${v}`).join(';') + (t.wallpaper ? `;background:${t.wallpaper.image.startsWith('data:') ? `center / cover url(${t.wallpaper.image})` : t.wallpaper.image}` : '');
-  return `<div class="shot${right ? ' right' : ''}${L.panel === 'bottom' ? ' bottom' : ''}${L.toolbar === 'bottom' ? ' bar-end' : ''}" style="${esc(css)}" aria-hidden="true">
+  return `<div class="shot${right ? ' right' : ''}${L.panel === 'bottom' ? ' bottom' : ''}${L.toolbar === 'bottom' ? ' bar-end' : ''}${L.sidebar === 'hidden' ? ' tabs' : ''}${L.toolbar === 'left' ? ' bar-left' : ''}" style="${esc(css)}" aria-hidden="true">
     <div class="s-bar"><i></i><i></i><i class="dot"></i></div>
     <div class="s-side"><i></i><i class="on"></i><i></i><i></i></div>
     <div class="s-list">${row(0, 62)}${row(1, 48)}${row(0, 70)}${row(0, 54)}</div>

@@ -99,6 +99,8 @@ pre b { color: var(--accent-text); font-weight: 500; }
 .shot { display: grid; grid-template: auto minmax(0, 1fr) / 19% minmax(0, 1fr) 31%; grid-template-areas: "bar bar bar" "side list panel"; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line2); border-radius: 10px; background: var(--bg); }
 .shot.right.bottom { grid-template: auto minmax(0, 1fr) 36% / minmax(0, 1fr) 21%; grid-template-areas: "bar bar" "list side" "panel side"; }
 .shot.right.bottom.bar-end { grid-template: minmax(0, 1fr) 34% auto / minmax(0, 1fr) 21%; grid-template-areas: "list side" "panel side" "bar bar"; }
+.shot.tabs { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) 31%; grid-template-areas: "bar bar" "side side" "list panel"; }
+.shot.tabs.bar-left { grid-template: auto minmax(0, 1fr) / auto 31% minmax(0, 1fr); grid-template-areas: "bar side side" "bar panel list"; }
 .shot i { display: block; height: 4px; border-radius: 2px; background: var(--text2); }
 .shot i.dim { background: var(--faint); }
 .s-bar { grid-area: bar; display: flex; align-items: center; gap: 6px; padding: 7px 9px; border-bottom: 1px solid var(--line); background: var(--panel); }
@@ -109,6 +111,11 @@ pre b { color: var(--accent-text); font-weight: 500; }
 .right .s-side { border-right: 0; border-left: 1px solid var(--line); }
 .s-side i { width: 78%; background: var(--faint); }
 .s-side i.on { background: var(--text); }
+.tabs .s-side { display: flex; padding: 9px 9px 0; border: 0; }
+.tabs .s-side i { width: 16%; }
+.bar-left .s-bar { flex-direction: column; padding: 9px 7px; border-bottom: 0; border-right: 1px solid var(--line); }
+.bar-left .s-bar i.dot { margin: auto 0 0; }
+.bar-left .s-panel { margin: 9px 0 9px 9px; }
 .s-list { grid-area: list; display: grid; grid-auto-rows: 1fr; gap: 5px; padding: 9px; min-height: 0; }
 .s-row { min-height: 0; display: flex; align-items: center; gap: 8px; padding: 0 8px; border: 1px solid var(--line); border-radius: calc(var(--radius) * .5); background: var(--panel); }
 .s-row.on { border-color: var(--accent); background: var(--raise); }

@@ -1,0 +1,41 @@
+{
+  "id": "game-giveaways",
+  "name": "Game giveaways",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "PC, console and mobile games given away by Epic Games, Steam, GOG, itch.io, IndieGala and more, with when they start and end and what you need to claim them. Epic's next free games show too, mystery ones included. Data from GamerPower.com, itch.io and the Epic Games Store; not affiliated with any of them.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "offers",
+  "priority": 10,
+  "entry": "main.js",
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "www.gamerpower.com",
+    "itch.io",
+    "store-site-backend-static-ipv4.ak.epicgames.com"
+  ],
+  "settings": [
+    {
+      "key": "epic",
+      "label": "Epic's current, next and mystery free games (Epic Games Store)",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "gamerpower",
+      "label": "Every other shop (GamerPower.com)",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "itch",
+      "label": "Games at 100% off on itch.io",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "minAppVersion": "1.0.0"
+}

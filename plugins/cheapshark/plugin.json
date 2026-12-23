@@ -1,9 +1,9 @@
 {
   "id": "cheapshark",
   "name": "CheapShark",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "ChoiceZero",
-  "description": "Prices by store and the lowest recorded price for Steam games, from CheapShark.",
+  "description": "Prices by store and the lowest recorded price for Steam games, and Epic Games Store search and discounts for Explore, from CheapShark.",
   "license": "GPL-3.0-or-later",
   "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
   "type": "metadata",
@@ -15,7 +15,9 @@
     "www.cheapshark.com"
   ],
   "provides": [
-    "live"
+    "live",
+    "trending",
+    "search"
   ],
   "priority": 40,
   "minAppVersion": "1.0.0"

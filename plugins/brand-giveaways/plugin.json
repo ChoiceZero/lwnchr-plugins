@@ -1,0 +1,27 @@
+{
+  "id": "brand-giveaways",
+  "name": "Gear and other giveaways",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "The official giveaway pages of ASUS ROG, Acer, Razer, MSI, Lenovo Legion and other hardware brands, plus free DLC and in-game items from GamerPower.com. The brands don't let programs read their pages, so nothing is requested from them: lwnchr only links to them and doesn't list their prize draws. Not affiliated with any of them.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "offers",
+  "priority": 20,
+  "entry": "main.js",
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "www.gamerpower.com"
+  ],
+  "settings": [
+    {
+      "key": "loot",
+      "label": "Free DLC and in-game items (GamerPower.com)",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "minAppVersion": "1.0.0"
+}

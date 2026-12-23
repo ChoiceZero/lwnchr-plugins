@@ -95,6 +95,16 @@ lwnchr.register({
   // Store items for owned Steam games that a library plugin listed by app id only.
   items: ctx => items(ctx, ctx.steamAppIds || []),
 
+  // Today's price of many Steam games: { app id: price }. From the same place as live's, 100 per request.
+  async prices(ctx) {
+    const out = {};
+    for (let i = 0; i < ctx.steamAppIds.length; i += 100) {
+      const j = await ctx.fetchJSON(`${STORE}/api/appdetails?appids=${ctx.steamAppIds.slice(i, i + 100).join(',')}&cc=${cc(ctx)}&filters=price_overview`);
+      for (const [id, r] of Object.entries(j || {})) if (r.data?.price_overview) out[id] = priceOf(r.data, ctx.currency);
+    }
+    return out;
+  },
+
   async live(ctx) {
     const id = ctx.game.steamAppId;
     if (!id) return null;

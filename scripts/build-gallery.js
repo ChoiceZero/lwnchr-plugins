@@ -9,8 +9,8 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const LANG_ID = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/;
-const TYPES = ['library', 'achievements', 'metadata', 'apps', 'stats', 'database'];
-const META_HOOKS = ['details', 'trending', 'search', 'items', 'live'];
+const TYPES = ['library', 'achievements', 'metadata', 'apps', 'emulators', 'stats', 'database', 'offers', 'pages'];
+const META_HOOKS = ['details', 'trending', 'search', 'items', 'live', 'prices'];
 const PERMS = ['fs', 'registry', 'network', 'library'];
 const POLICY_KEYS = ['collects', 'purpose', 'storage', 'sharing', 'retention', 'control'];
 const policyOk = d => d && POLICY_KEYS.every(k => k === 'collects' ? Array.isArray(d[k]) && d[k].length && d[k].every(v => typeof v === 'string' && v.trim()) : typeof d[k] === 'string' && d[k].trim());
@@ -31,6 +31,7 @@ const plugins = dirs('plugins').filter(d => fs.existsSync(path.join(root, 'plugi
   need(Array.isArray(m.permissions) && m.permissions.every(p => PERMS.includes(p)), where, `permissions must be a list of: ${PERMS.join(', ')}`);
   need(!m.hosts || (Array.isArray(m.hosts) && m.hosts.every(h => /^[a-z0-9.-]+$/i.test(h))), where, 'hosts must be a list of host names');
   need(m.type !== 'metadata' || (Array.isArray(m.provides) && m.provides.length && m.provides.every(h => META_HOOKS.includes(h))), where, `provides must be a list of: ${META_HOOKS.join(', ')}`);
+  need(m.tab == null || (typeof m.tab === 'object' && [m.tab.label, m.tab.before].every(v => v == null || typeof v === 'string')), where, 'tab must be { "label": text, "before": page }');
   need(m.priority == null || Number.isFinite(m.priority), where, 'priority must be a number');
   need(m.dataPolicy == null || (policyOk(m.dataPolicy.en) && Object.values(m.dataPolicy).every(policyOk)), where, `dataPolicy needs, for "en" and any other language: ${POLICY_KEYS.join(', ')}`);
   need(!m.permissions?.includes('library') || m.dataPolicy, where, 'a plugin with the "library" permission needs a dataPolicy');

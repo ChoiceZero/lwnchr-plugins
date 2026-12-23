@@ -1,0 +1,21 @@
+{
+  "id": "emulators",
+  "name": "Emulators",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "description": "The emulators you can choose for a game, with the arguments each one needs. Finds the ones installed on this computer, Flatpaks and RetroArch cores included.",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "type": "emulators",
+  "platforms": [
+    "linux",
+    "windows",
+    "macos"
+  ],
+  "entry": "main.js",
+  "permissions": [
+    "fs"
+  ],
+  "hosts": [],
+  "minAppVersion": "1.0.0"
+}

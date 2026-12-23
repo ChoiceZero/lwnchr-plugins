@@ -23,7 +23,7 @@ The plugins in lwnchr's default gallery. Browse them on the [gallery site](https
 | --- | --- | --- |
 | [Steam Store](steam-store) | Artwork and details, Steam charts and search for Explore, Steam games for Not installed, player counts and prices | Network: store.steampowered.com, api.steampowered.com |
 | [Epic Games Store](epic-store) | The week's free games for Explore | Network: store-site-backend-static-ipv4.ak.epicgames.com |
-| [CheapShark](cheapshark) | Prices by store and the lowest recorded price | Network: www.cheapshark.com |
+| [CheapShark](cheapshark) | Prices by store, the lowest recorded price, and Epic Games Store search and discounts for Explore | Network: www.cheapshark.com |
 | [SteamGridDB](steamgriddb) | Community artwork for any game, with your free API key | Network: www.steamgriddb.com |
 | [IGDB](igdb) | Descriptions, artwork and details for any game, with a free Twitch developer app | Network: id.twitch.tv, api.igdb.com |
 | [RAWG](rawg) | Descriptions, artwork and details for any game, with your free API key | Network: api.rawg.io |
@@ -32,6 +32,10 @@ The plugins in lwnchr's default gallery. Browse them on the [gallery site](https
 | Apps plugin | Lists | Systems | Access |
 | --- | --- | --- | --- |
 | [Installed apps](installed-apps) | The apps installed on the computer for the Apps tab, with categories and icons from your icon theme (Linux, any desktop) or the programs' own icons (Windows), and an optional icon pack folder | Linux, Windows, macOS | Files |
+
+| Emulators plugin | Lists | Systems | Access |
+| --- | --- | --- | --- |
+| [Emulators](emulators) | The emulators to choose from in Settings → Emulators and Run with, and where the installed ones are, Flatpaks and RetroArch cores included | Linux, Windows, macOS | Files |
 
 | Statistics plugin | Shows | Systems | Access |
 | --- | --- | --- | --- |
@@ -68,16 +72,17 @@ A plugin is a folder with a `plugin.json` and one JavaScript file.
 | Field | Meaning |
 | --- | --- |
 | `id` | Lowercase letters, digits and dashes. It must match the folder name. A plugin you install replaces a built-in plugin with the same id. |
-| `type` | `library` (finds games), `achievements` (syncs achievements and trophies), `metadata` (artwork, details, store charts and prices), `apps` (lists installed apps) or `stats` (fills the Statistics tab). |
-| `provides` | Metadata plugins only: the hooks it implements, any of `details`, `trending`, `search`, `items`, `live`. lwnchr runs only those hooks, and uses the list to tell the user when nothing provides a feature. |
-| `priority` | Metadata plugins only: lower numbers go first. The built-ins use 10 (Steam Store) to 90 (Wikipedia). Default 50. |
+| `type` | `library` (finds games), `achievements` (syncs achievements and trophies), `metadata` (artwork, details, store charts and prices), `apps` (lists installed apps), `emulators` (lists emulators to run games with), `stats` (fills the Statistics tab), `database` (fills the Database tab) `offers` (a tab in Offers) or `pages` (a tab of its own). The hooks of the last three are described in [lwnchr's documentation](https://choicezero.github.io/lwnchr/docs/plugin-api.html). |
+| `provides` | Metadata plugins only: the hooks it implements, any of `details`, `trending`, `search`, `items`, `live`, `prices`. lwnchr runs only those hooks, and uses the list to tell the user when nothing provides a feature. |
+| `tab` | `pages`, `offers` and `database` plugins only: a tab of their own, as `{ "label": "News", "before": "explore" }`. |
+| `priority` | Metadata and offers plugins only: lower numbers go first. The built-in metadata plugins use 10 (Steam Store) to 90 (Wikipedia). Default 50. |
 | `platform` | The service its games belong to, such as `steam` or `epic`. lwnchr uses it for the sidebar, the store links and the logo. A new value gets a sidebar entry named after the plugin. |
 | `platforms` | The systems it runs on: `linux`, `windows`, `macos`. Leave it out for all three. |
 | `entry` | The JavaScript file name in the plugin's folder. |
 | `permissions` | Any of `fs` (read files and folders), `registry` (read the Windows registry), `network` (fetch JSON from `hosts`), `library` (read the user's games, playtime, sessions and owned games; needs a `dataPolicy`). The plugin's card shows them. |
 | `dataPolicy` | What the plugin does with the user's data, by language, English at least: `{ "en": { "collects": ["…"], "purpose", "storage", "sharing", "retention", "control" } }`. `collects` is a list, the others are text, and all six are needed. lwnchr shows it with an "I accept the data usage policy" box before it installs the plugin, and doesn't run the plugin until it is accepted. A new policy, permission or host asks again. Required with `library`; any plugin may have one. |
 | `hosts` | Host names it may fetch from, such as `api.example.com`. Only with `network`. |
-| `settings` | Fields for its Configure form. `type` is `text` (with `multiline` and `placeholder`), `bool` or `select` (with `options`, a list of strings). `default` sets the starting value. `secret: true` hides a text value, for API keys. |
+| `settings` | The options its Settings section shows. `type` is `text` (with `multiline` and `placeholder`), `bool`, `select` (with `options`, a list of strings) or `range` (a slider with `min`, `max`, `step` and `unit`). `default` sets the starting value. `secret: true` hides a text value, for API keys. |
 | `minAppVersion` | The oldest lwnchr version it works with. |
 | `requires` | Other plugins it needs, by id, each optionally with a minimum version: `["epic", "steam>=1.2.0"]`. Each one must be installed and on. |
 | `conflicts` | Plugins it can't run beside, by id. lwnchr shows an error on both cards while both are on. |
@@ -144,10 +149,13 @@ A plugin of type `metadata` implements the hooks in its `provides` list. Store i
 | `search` | `ctx.query` | A list of store items | Explore search. |
 | `items` | `ctx.steamAppIds` | A list of store items | Steam games that a library plugin listed by app id only, for Not installed. |
 | `live` | `ctx.game`: `{ steamAppId }` | `{ players?, price?, lowest?: { cents, t }, deals?: [{ store, cents, retail, savings }] }` | Player counts and prices. Every provider runs; the first value for each field wins and deals are joined. |
+| `prices` | `ctx.steamAppIds` | `{ [appId]: price }` | Today's prices of the library's Steam games, once a day, for the price history. Ask for many games in one request. |
 
 With no `trending` provider on, Explore shows a warning instead of a grid; with no `items` provider, Not installed does too.
 
 ### Stats hook
+
+A plugin of type `emulators` implements `emulators`, which returns a list of `{ id, name, path?, args?, needsSetup? }`. `path` is the program when it is installed, `args` its arguments as one line with `{rom}` where the game goes, and `needsSetup: true` says the user has to complete them first.
 
 A plugin of type `stats` implements `stats`. lwnchr runs it when it starts, when the Statistics tab opens and once a day, and draws what it returns:
 
@@ -188,7 +196,7 @@ Blocks have a `type`, a `title` and `items` of `{ label, value, text?, id?, plat
 | `lang` | The language to use for names: the game's own language, else the interface language, such as `fr` or `pt-BR`. |
 | `region`, `currency` | The store region from Settings, such as `us` or `jp`, and its currency, such as `USD` or `JPY`. Store plugins use them for prices. |
 | `game` | In `achievements` and `playtime`: `{ name, path, platform, steamAppId }`. In metadata hooks, as in the table above. |
-| `config` | The values from the Configure form, by `key`. |
+| `config` | The values from its settings, by `key`. |
 | `join(...parts)` | Joins path parts with the system's separator. |
 | `lines(text)` | Splits text into trimmed, non-empty lines. Useful for multiline settings. |
 | `fs.read(path)` | A file's text, or `null` if it can't be read. Needs `fs`. |

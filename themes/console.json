@@ -1,0 +1,44 @@
+{
+  "id": "console",
+  "name": "Console",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "description": "Tall covers, a bar of tabs instead of the sidebar, the details on the left and the toolbar down the left edge, in plum and orange.",
+  "scheme": "dark",
+  "colors": {
+    "bg": "#120d18",
+    "panel": "#1c1424",
+    "raise": "#271c33",
+    "hover": "#32243f",
+    "accent": "#ff8a5c",
+    "on-accent": "#2a1006"
+  },
+  "radius": {
+    "large": 18,
+    "small": 12
+  },
+  "vars": {
+    "cover-ratio": "3 / 4",
+    "tile-min": "170px",
+    "bar-h": "52px"
+  },
+  "layout": {
+    "sidebar": "hidden",
+    "toolbar": "left",
+    "panelWidth": 360,
+    "areas": ["nav nav", "panel list"],
+    "tabs": [
+      "library",
+      { "open": "library", "list": "favs", "icon": "star" },
+      "apps",
+      "owned",
+      "explore",
+      "db",
+      "offers",
+      "stats"
+    ]
+  },
+  "css": ".nav { padding-top: 14px; } .nav .mtab { height: 36px; border-radius: 18px; } .nav .mtab.on { background: var(--accent); color: var(--on-accent); }"
+}
