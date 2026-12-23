@@ -320,31 +320,6 @@
       "path": "plugins/openxbl"
     },
     {
-      "id": "psn",
-      "name": "PlayStation Network",
-      "version": "1.0.5",
-      "author": "ChoiceZero",
-      "description": "Your PlayStation trophies for any game on your PSN account, matched by name, such as games you play in an emulator or by Remote Play. Needs the NPSSO token from your browser.",
-      "license": "GPL-3.0-or-later",
-      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
-      "type": "achievements",
-      "platform": "playstation",
-      "platforms": [
-        "linux",
-        "windows",
-        "macos"
-      ],
-      "permissions": [
-        "network"
-      ],
-      "hosts": [
-        "ca.account.sony.com",
-        "m.np.playstation.com"
-      ],
-      "minAppVersion": "1.0.0",
-      "path": "plugins/psn"
-    },
-    {
       "id": "rawg",
       "name": "RAWG",
       "version": "1.0.0",

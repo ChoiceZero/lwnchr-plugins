@@ -141,7 +141,7 @@ const chips = (name, label, list) => `<div class="chips" role="group" aria-label
 /* ---------- pages ---------- */
 fs.rmSync(out, { recursive: true, force: true });
 const byType = type => gallery.plugins.filter(p => p.type === type);
-const HOME = { library: ['steam', 'epic', 'gog'], achievements: ['retroachievements', 'psn', 'steam-web'], metadata: ['steam-store', 'steamgriddb', 'cheapshark'] };
+const HOME = { library: ['steam', 'epic', 'gog'], achievements: ['retroachievements', 'rpcs3', 'steam-web'], metadata: ['steam-store', 'steamgriddb', 'cheapshark'] };
 
 page('index.html', {
   title: 'lwnchr gallery: plugins and themes',

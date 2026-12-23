@@ -15,7 +15,6 @@ The plugins in lwnchr's default gallery. Browse them on the [gallery site](https
 | [Steam](steam) | Also: Steam achievements from the cache on this computer | Linux, Windows, macOS | Files |
 | [Steam Web API](steam-web) | Steam achievements and rarity, with your Web API key and Steam ID | All | Network: api.steampowered.com |
 | [Epic Games achievements](epic-achievements) | Epic achievements and rarity; your unlocks when your Epic profile shows them publicly | All | Files, Network: store.epicgames.com |
-| [PlayStation Network](psn) | Your PSN trophies for games matched by name, with your NPSSO token | All | Network: ca.account.sony.com, m.np.playstation.com |
 | [RetroAchievements](retroachievements) | Achievements for emulated games, with your username and web API key | All | Network: retroachievements.org |
 | [RPCS3 trophies](rpcs3) | PlayStation 3 trophies saved by RPCS3 | Linux, Windows, macOS | Files |
 | [Xbox network](openxbl) | Xbox achievements through OpenXBL, with your xbl.io API key | All | Network: xbl.io |
