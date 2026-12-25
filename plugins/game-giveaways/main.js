@@ -2,11 +2,14 @@
 // Sources and why they may be read: GamerPower's API is free to use with a link back (gamerpower.com/api-read), and itch.io
 // documents an RSS feed for every browse page. Epic documents nothing for its public list of free games and doesn't forbid
 // reading it; it is the only source of upcoming and mystery games, and the user can turn it off.
+// Amazon's Conditions of Use forbid robots and data gathering tools, so nothing is requested from Luna: LUNA only links to it.
 /* global lwnchr, LW */
 
 const TEXT = {
-  en: { account: 'Needs an account: {0}.', region: 'Offered in: {0}.', check: 'Country and age limits: see its page.', listed: 'GamerPower gives days, not times, and the day it listed a giveaway instead of the day it began.', free: '100% off' },
-  es: { account: 'Necesita una cuenta: {0}.', region: 'Se ofrece en: {0}.', check: 'Límites de país y edad: mira su página.', listed: 'GamerPower da días, no horas, y el día en que publicó cada sorteo en vez del día en que empezó.', free: '100 % de descuento' },
+  en: { account: 'Needs an account: {0}.', region: 'Offered in: {0}.', check: 'Country and age limits: see its page.', listed: 'GamerPower gives days, not times, and the day it listed a giveaway instead of the day it began.', free: '100% off',
+    luna: 'Claim Prime games', prime: 'Needs an Amazon Prime membership. Games vary by country.', lunaText: 'Amazon gives Prime members PC games to keep. Some need an account at another shop, such as GOG or Epic Games. Amazon doesn\'t let programs read its site, so the games aren\'t listed here: open the page to see and claim them.' },
+  es: { account: 'Necesita una cuenta: {0}.', region: 'Se ofrece en: {0}.', check: 'Límites de país y edad: mira su página.', listed: 'GamerPower da días, no horas, y el día en que publicó cada sorteo en vez del día en que empezó.', free: '100 % de descuento',
+    luna: 'Reclamar juegos de Prime', prime: 'Necesita una suscripción a Amazon Prime. Los juegos varían según el país.', lunaText: 'Amazon da a los miembros de Prime juegos de PC para siempre. Algunos necesitan una cuenta en otra tienda, como GOG o Epic Games. Amazon no deja que los programas lean su web, así que los juegos no aparecen aquí: abre la página para verlos y reclamarlos.' },
 };
 const words = ctx => TEXT[ctx.lang] || TEXT.en;
 const fill = (s, v) => s.replace('{0}', v);
@@ -65,6 +68,8 @@ async function itch(ctx) {
   }));
 }
 
+const LUNA = 'https://luna.amazon.com/claims';
+
 lwnchr.register({
   async offers(ctx) {
     const on = [['epic', epic], ['itch', itch], ['gamerpower', gamerpower]].filter(([k]) => ctx.config[k]);
@@ -76,6 +81,7 @@ lwnchr.register({
     const items = ['epic', 'itch', 'gamerpower'].flatMap(got).filter(o => { const k = LW.norm(o.title) || o.id; return !seen.has(k) && seen.add(k); });
     // What ends first comes first, and what has no end date goes last.
     items.sort((a, b) => (a.end || Infinity) - (b.end || Infinity) || (b.start || 0) - (a.start || 0));
+    if (ctx.config.luna) { const w = words(ctx); items.push({ id: 'luna', title: w.luna, shop: 'Amazon Luna', url: LUNA, page: true, eligibility: w.prime, description: w.lunaText }); }
     const credit = { gamerpower: { label: 'GamerPower.com', url: 'https://www.gamerpower.com' }, itch: { label: 'itch.io', url: 'https://itch.io/games/on-sale' }, epic: { label: 'Epic Games Store', url: 'https://store.epicgames.com/free-games' } };
     return { items, credit: on.map(([k]) => credit[k]), note: ctx.config.gamerpower ? words(ctx).listed : '' };
   },

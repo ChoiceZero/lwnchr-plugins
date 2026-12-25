@@ -200,9 +200,9 @@
     {
       "id": "game-giveaways",
       "name": "Game giveaways",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "ChoiceZero",
-      "description": "PC, console and mobile games given away by Epic Games, Steam, GOG, itch.io, IndieGala and more, with when they start and end and what you need to claim them. Epic's next free games show too, mystery ones included. Data from GamerPower.com, itch.io and the Epic Games Store; not affiliated with any of them.",
+      "description": "PC, console and mobile games given away by Epic Games, Steam, GOG, itch.io, IndieGala and more, with when they start and end and what you need to claim them. Epic's next free games show too, mystery ones included. Links to Amazon Luna's page for Prime members' games, without reading it. Data from GamerPower.com, itch.io and the Epic Games Store; not affiliated with any of them.",
       "license": "GPL-3.0-or-later",
       "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
       "type": "offers",
@@ -805,7 +805,7 @@
     {
       "id": "de",
       "name": "Deutsch",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "author": "ChoiceZero",
       "description": "lwnchr auf Deutsch.",
       "license": "GPL-3.0-or-later",
@@ -815,7 +815,7 @@
     {
       "id": "fr",
       "name": "Français",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "author": "ChoiceZero",
       "description": "Interface de lwnchr en français.",
       "license": "GPL-3.0-or-later",
@@ -825,7 +825,7 @@
     {
       "id": "it",
       "name": "Italiano",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "author": "ChoiceZero",
       "description": "lwnchr in italiano.",
       "license": "GPL-3.0-or-later",
@@ -835,7 +835,7 @@
     {
       "id": "pt",
       "name": "Português",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "author": "ChoiceZero",
       "description": "lwnchr em português.",
       "license": "GPL-3.0-or-later",

@@ -1,7 +1,7 @@
 {
   "id": "de",
   "name": "Deutsch",
-  "version": "1.6.5",
+  "version": "1.6.6",
   "author": "ChoiceZero",
   "description": "lwnchr auf Deutsch.",
   "license": "GPL-3.0-or-later",
@@ -350,6 +350,7 @@
       "offerStatus": "Wann",
       "offerNotGiven": "Nicht angegeben",
       "offerOpen": "Seite öffnen",
+      "offerLaunch": "In {0} öffnen",
       "offerCompare": "Preise nach Shop",
       "offerElsewhere": "In anderen Shops suchen",
       "noOptions": "Dieses Plugin hat keine eigenen Optionen.",
