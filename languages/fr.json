@@ -1,7 +1,7 @@
 {
   "id": "fr",
   "name": "Français",
-  "version": "1.6.5",
+  "version": "1.6.6",
   "author": "ChoiceZero",
   "description": "Interface de lwnchr en français.",
   "license": "GPL-3.0-or-later",
@@ -350,6 +350,7 @@
       "offerStatus": "Quand",
       "offerNotGiven": "Non indiqué",
       "offerOpen": "Ouvrir la page",
+      "offerLaunch": "Ouvrir dans {0}",
       "offerCompare": "Prix par boutique",
       "offerElsewhere": "Voir d’autres boutiques",
       "noOptions": "Ce plugin n’a pas d’options propres.",
