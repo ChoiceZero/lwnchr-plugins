@@ -803,6 +803,26 @@
   ],
   "bigThemes": [
     {
+      "id": "blades",
+      "name": "Blades",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "In the style of the first Xbox 360 dashboard: the tabs are tall blades at both sides that open on their games.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/blades.json"
+    },
+    {
+      "id": "bubbles",
+      "name": "Bubbles",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "In the style of the PlayStation Vita home screen: glossy round bubbles in rows of three and four.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/bubbles.json"
+    },
+    {
       "id": "carousel",
       "name": "Carousel",
       "version": "1.0.0",
@@ -811,6 +831,16 @@
       "license": "GPL-3.0-or-later",
       "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
       "path": "bigthemes/carousel.json"
+    },
+    {
+      "id": "cartridges",
+      "name": "Cartridges",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Every game is a cartridge with its label. The one you are on lifts out of the slot.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/cartridges.json"
     },
     {
       "id": "catalog",
@@ -823,6 +853,26 @@
       "path": "bigthemes/catalog.json"
     },
     {
+      "id": "channels",
+      "name": "Channels",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "In the style of the Wii menu: a white wall of rounded channels, four to a row, with the clock at the bottom.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/channels.json"
+    },
+    {
+      "id": "crossbar",
+      "name": "Crossbar",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "In the style of the PlayStation 3 and PSP menu: the tabs are a line of icons that slides, with the games in a column below.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/crossbar.json"
+    },
+    {
       "id": "cutout",
       "name": "Cutout",
       "version": "1.0.0",
@@ -831,6 +881,36 @@
       "license": "GPL-3.0-or-later",
       "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
       "path": "bigthemes/cutout.json"
+    },
+    {
+      "id": "discs",
+      "name": "Discs",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Every game is a disc in a stack. The one you are on slides out and spins.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/discs.json"
+    },
+    {
+      "id": "duo",
+      "name": "Duo",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "In the style of the Nintendo DS and 3DS: the artwork on the top screen, and two rows of small tiles on the bottom one.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/duo.json"
+    },
+    {
+      "id": "horizon",
+      "name": "Horizon",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "In the style of the PlayStation 5 home screen: one row of small square tiles on top, and the artwork behind.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/horizon.json"
     },
     {
       "id": "lobby",
@@ -853,6 +933,16 @@
       "path": "bigthemes/marquee.json"
     },
     {
+      "id": "mosaic",
+      "name": "Mosaic",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "In the style of the Xbox One home screen: flat square tiles, with one large tile for every four small ones.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/mosaic.json"
+    },
+    {
       "id": "pocket",
       "name": "Pocket",
       "version": "1.0.0",
@@ -863,6 +953,26 @@
       "path": "bigthemes/pocket.json"
     },
     {
+      "id": "ribbon",
+      "name": "Ribbon",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "In the style of the PlayStation 4 home screen: square tiles in a line on blue, with the name beside the one you are on.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/ribbon.json"
+    },
+    {
+      "id": "shelf",
+      "name": "Shelf",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Game cases on a wooden shelf, spines out. The one you are on turns to show its cover.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/shelf.json"
+    },
+    {
       "id": "slant",
       "name": "Slant",
       "version": "1.0.0",
@@ -871,6 +981,16 @@
       "license": "GPL-3.0-or-later",
       "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
       "path": "bigthemes/slant.json"
+    },
+    {
+      "id": "stripes",
+      "name": "Stripes",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Vertical stripes from edge to edge. The game you are on expands, and the others make room.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/stripes.json"
     },
     {
       "id": "terminal",
