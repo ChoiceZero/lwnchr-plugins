@@ -18,7 +18,7 @@ h1, h2, h3 { letter-spacing: -.02em; line-height: 1.2; font-weight: 600; text-wr
 a { color: var(--accent-text); text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent); }
 a:hover { text-decoration-color: currentcolor; }
 :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; border-radius: 4px; }
-button, input, select { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 code, pre { font-family: var(--mono); font-size: .875em; }
 code { padding: .1em .35em; border: 1px solid var(--line); border-radius: 4px; background: var(--raise); color: var(--text2); }
 pre { margin: 12px 0; padding: 14px 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
@@ -158,6 +158,10 @@ pre b { color: var(--accent-text); font-weight: 500; }
 .maker label:first-child, .maker output { grid-column: 1 / -1; }
 .maker .input { background: var(--bg); color: var(--text); font-size: 15px; }
 .maker output { height: auto; min-height: 38px; padding: 8px 12px; font-family: var(--mono); font-size: 13.5px; overflow-wrap: anywhere; user-select: all; }
+
+.report > * { grid-column: 1 / -1; }
+.report textarea { height: auto; padding: 9px 12px; resize: vertical; }
+.report .btn { justify-self: start; }
 
 .foot { margin-top: 88px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 .foot .in { max-width: 1160px; margin: 0 auto; padding: 28px 20px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px; }

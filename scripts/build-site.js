@@ -126,7 +126,7 @@ ${body(up)}
 </main>
 <footer class="foot"><div class="in">
   <p>The default plugin and theme gallery for <a href="${APP}">lwnchr</a>, a quiet launcher for games and apps. GPL-3.0-or-later. lwnchr does not endorse piracy.</p>
-  <ul><li><a href="${REPO}">Gallery source</a></li><li><a href="${up}community.html">Community galleries</a></li><li><a href="${APP}/issues">Report a problem</a></li></ul>
+  <ul><li><a href="${REPO}">Gallery source</a></li><li><a href="${up}community.html">Community galleries</a></li><li><a href="${APP}/issues">Report a problem</a></li><li>${link(`${up}report.html`, 'DMCA takedowns and reports', 'report')}</li></ul>
 </div></footer>
 <div class="bar" id="trying" hidden><span><b></b> on this page</span><button class="btn" type="button">Back to Dark</button></div>
 <div class="bar" id="sent" role="status" hidden></div>
@@ -225,6 +225,33 @@ page('community.html', {
 <output class="input"></output></form>
 <h2>If you install from one</h2>
 <p>lwnchr shows a warning before it installs anything that isn't from this gallery, with its address and the access it asks for. Read both. Install only from people you trust: a plugin that may read files can read any file you can, and one that may use the network can send data to the hosts it lists.</p>
+</article>`,
+});
+
+const reportable = [['Plugins', gallery.plugins], ['Themes', gallery.themes], ['Languages', gallery.languages]];
+page('report.html', {
+  title: 'DMCA takedowns and reports: lwnchr gallery',
+  description: 'Ask for a plugin, theme or language to be taken down from the lwnchr gallery, or report a problem with one.',
+  nav: 'report',
+  body: () => `<article class="text"><h1>DMCA takedowns and reports</h1>
+<p>If something in this gallery infringes your copyright or trademark, is unsafe or is wrong, report it here. Say which plugin, theme or language should be taken down.</p>
+<h2>Formal DMCA notice</h2>
+<p>GitHub hosts this gallery. Send the notice through <a href="https://github.com/contact/dmca">GitHub's form</a>, which asks for everything the law requires. Its <a href="https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy">takedown policy</a> explains the steps.</p>
+<h2>Any other report</h2>
+<p>This form opens a GitHub issue for you to check and send, so you need a GitHub account. <b>Issues are public:</b> don't put your address, phone number or signature in one. For a security problem, or a report you can't make in public, use the contact details on <a href="https://github.com/ChoiceZero">ChoiceZero's GitHub profile</a>.</p>
+<form class="maker report" action="${REPO}/issues/new"><label>What to take down<select class="input" name="title" required><option value="">Choose a plugin, theme or language</option>
+${reportable.map(([label, list]) => `<optgroup label="${label}">${list.map(e => `<option value="Report: ${esc(e.name)} (${esc(e.path)})">${esc(e.name)}</option>`).join('')}</optgroup>`).join('\n')}
+<optgroup label="Other"><option value="Report: the gallery website">This website</option></optgroup></select></label>
+<label>Details<textarea class="input" name="body" rows="9" required>
+What is wrong with it, and which part (file or link):
+
+Your work, if it is a copyright or trademark report (name or link):
+
+Your role (owner, representative, user):
+</textarea></label>
+<button class="btn primary">Continue on GitHub</button></form>
+<h2>What this gallery doesn't hold</h2>
+<p>To report the lwnchr app or its website, use <a href="https://choicezero.github.io/lwnchr/docs/legal.html#takedowns">lwnchr's Legal page</a>. <a href="community.html">Community galleries</a> belong to the people who run them, so report their content to them or to their host.</p>
 </article>`,
 });
 
