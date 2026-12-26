@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Regenerates gallery.json from plugins/*/plugin.json, themes/*.json and languages/*.json, and checks each one.
+// Regenerates gallery.json from plugins/*/plugin.json, themes/*.json, bigthemes/*.json and languages/*.json, and checks each one.
 // Usage: node scripts/build-gallery.js        (writes gallery.json)
 //        node scripts/build-gallery.js --check (fails if gallery.json is out of date)
 'use strict';
@@ -38,13 +38,14 @@ const plugins = dirs('plugins').filter(d => fs.existsSync(path.join(root, 'plugi
   return { ...pick(m, [...META, 'type', 'platform', 'platforms', 'permissions', 'hosts', 'provides', 'priority', 'requires', 'conflicts', 'minAppVersion']), path: `plugins/${d}` };
 });
 
-const themes = dirs('themes').filter(f => f.endsWith('.json')).map(f => {
-  const where = `themes/${f}`, t = read(where);
+const themesIn = dir => dirs(dir).filter(f => f.endsWith('.json')).map(f => {
+  const where = `${dir}/${f}`, t = read(where);
   need(t.id === f.slice(0, -5), where, `id "${t.id}" must match the file name`);
   need(ID.test(t.id || ''), where, 'id must be lowercase letters, digits and dashes');
   for (const k of META) need(typeof t[k] === 'string' && t[k], where, `${k} is missing`);
   return { ...pick(t, [...META, 'scheme']), path: where };
 });
+const themes = themesIn('themes'), bigThemes = themesIn('bigthemes'); // bigThemes: for big screen only
 
 const languages = dirs('languages').filter(f => f.endsWith('.json')).map(f => {
   const where = `languages/${f}`, l = read(where);
@@ -65,6 +66,7 @@ const out = JSON.stringify({
   description: 'The plugins, themes and languages made for lwnchr. Nearly all of them ship with it.',
   plugins,
   themes,
+  bigThemes,
   languages,
 }, null, 2) + '\n';
 const file = path.join(root, 'gallery.json');
@@ -75,8 +77,8 @@ if (process.argv.includes('--check')) {
     console.error('gallery.json is out of date: run node scripts/build-gallery.js');
     process.exit(1);
   }
-  console.log(`gallery.json is up to date (${plugins.length} plugins, ${themes.length} themes, ${languages.length} languages)`);
+  console.log(`gallery.json is up to date (${plugins.length} plugins, ${themes.length} themes, ${bigThemes.length} big screen themes, ${languages.length} languages)`);
 } else {
   fs.writeFileSync(file, out);
-  console.log(`Wrote gallery.json (${plugins.length} plugins, ${themes.length} themes, ${languages.length} languages)`);
+  console.log(`Wrote gallery.json (${plugins.length} plugins, ${themes.length} themes, ${bigThemes.length} big screen themes, ${languages.length} languages)`);
 }

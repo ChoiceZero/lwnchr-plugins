@@ -801,6 +801,88 @@
       "path": "themes/studio.json"
     }
   ],
+  "bigThemes": [
+    {
+      "id": "carousel",
+      "name": "Carousel",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "One row of large covers in the middle of the screen. The game you are on grows, and its name is below it.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/carousel.json"
+    },
+    {
+      "id": "catalog",
+      "name": "Catalog",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Your library as a printed catalog: names in columns, no covers, and one picture beside them.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/catalog.json"
+    },
+    {
+      "id": "cutout",
+      "name": "Cutout",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Torn paper in red, black and white. The tabs are a crooked menu on the left.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/cutout.json"
+    },
+    {
+      "id": "lobby",
+      "name": "Lobby",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Cards in a line that goes back into the distance, with reflections, on silver and green.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/lobby.json"
+    },
+    {
+      "id": "marquee",
+      "name": "Marquee",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "The artwork fills the screen, undimmed. The title is in very large type, over one strip of small tiles.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/marquee.json"
+    },
+    {
+      "id": "pocket",
+      "name": "Pocket",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Large square tiles on light gray, like a handheld console. The tabs are round buttons under the games.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/pocket.json"
+    },
+    {
+      "id": "slant",
+      "name": "Slant",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "Tall slanted panels, side by side. The game you are on opens to show its artwork.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/slant.json"
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "A green screen: a list of names on the left, and the game you are on in one color on the right.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/terminal.json"
+    }
+  ],
   "languages": [
     {
       "id": "de",

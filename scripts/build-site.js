@@ -117,6 +117,7 @@ function page(file, { title, description, nav, body }) {
   <nav aria-label="Site">
     ${link(`${up}plugins.html`, 'Plugins', 'plugins')}
     ${link(`${up}themes.html`, 'Themes', 'themes')}
+    ${link(`${up}bigscreen.html`, 'Big screen', 'big')}
     ${link(`${up}community.html`, 'Community', 'community')}
     <a class="btn hide-sm" href="https://choicezero.github.io/lwnchr/">Get lwnchr</a>
   </nav>
@@ -184,6 +185,20 @@ page('themes.html', {
 ${notice('')}`,
 });
 
+page('bigscreen.html', {
+  title: 'Big screen themes for lwnchr',
+  description: 'Layouts for big screen in the lwnchr launcher, for a TV or a handheld.',
+  nav: 'big',
+  body: () => `<div class="title"><h1>Big screen themes</h1><p>Layouts for big screen, for a TV or a handheld. They work beside any app theme. They need a lwnchr newer than 1.1.1, which already includes them: add one here to get a newer version of it.</p></div>
+<ul class="themes">${gallery.bigThemes.map(t => `<li class="theme">
+  <img class="big-img" src="big/${esc(t.id)}.webp" width="960" height="540" loading="lazy" alt="lwnchr's big screen with the ${esc(t.name)} theme.">
+  <div class="theme-t"><h2>${esc(t.name)}</h2><span class="meta">v${esc(t.version)}</span></div>
+  <p>${esc(t.description)}</p>
+  <div class="acts">${add('big', t)}</div>
+</li>`).join('')}</ul>
+${notice('')}`,
+});
+
 for (const p of gallery.plugins) {
   const m = json(`${p.path}/plugin.json`);
   const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
@@ -220,7 +235,7 @@ page('community.html', {
 <pre><code>lwnchr://install?kind=plugin&amp;id=<b>my-plugin</b>&amp;gallery=<b>https%3A%2F%2Fgithub.com%2Fyou%2Fyour-gallery</b></code></pre>
 <p>Fill in your gallery to get a link:</p>
 <form class="maker" id="maker" hidden><label>Gallery address<input class="input" name="gallery" type="url" placeholder="https://github.com/you/your-gallery" required></label>
-<label>Kind<select class="input" name="kind"><option value="plugin">Plugin</option><option value="theme">Theme</option><option value="lang">Language</option></select></label>
+<label>Kind<select class="input" name="kind"><option value="plugin">Plugin</option><option value="theme">Theme</option><option value="big">Big screen theme</option><option value="lang">Language</option></select></label>
 <label>Id in gallery.json<input class="input" name="id" pattern="[A-Za-z0-9\\-]+" placeholder="my-plugin" required></label>
 <output class="input"></output></form>
 <h2>If you install from one</h2>
@@ -228,7 +243,7 @@ page('community.html', {
 </article>`,
 });
 
-const reportable = [['Plugins', gallery.plugins], ['Themes', gallery.themes], ['Languages', gallery.languages]];
+const reportable = [['Plugins', gallery.plugins], ['Themes', gallery.themes], ['Big screen themes', gallery.bigThemes], ['Languages', gallery.languages]];
 page('report.html', {
   title: 'DMCA takedowns and reports: lwnchr gallery',
   description: 'Ask for a plugin, theme or language to be taken down from the lwnchr gallery, or report a problem with one.',
@@ -255,6 +270,7 @@ Your role (owner, representative, user):
 </article>`,
 });
 
+fs.cpSync(path.join(root, 'site', 'big'), path.join(out, 'big'), { recursive: true });
 for (const f of ['site.css', 'site.js', 'icon.svg']) fs.copyFileSync(path.join(root, 'site', f), path.join(out, f));
 fs.writeFileSync(path.join(out, 'themes.js'), `${read('site/try.js')}\nconst THEMES = ${JSON.stringify(Object.fromEntries(themes.map(t => [t.id, { name: t.name, vars: t.vars }])))};\napplyTry();\n`);
 console.log(`Built _site (${gallery.plugins.length} plugins, ${themes.length} themes)`);
