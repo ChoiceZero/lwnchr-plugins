@@ -9,7 +9,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const LANG_ID = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/;
-const TYPES = ['library', 'achievements', 'metadata', 'apps', 'emulators', 'stats', 'database', 'offers', 'pages'];
+const TYPES = ['library', 'achievements', 'metadata', 'apps', 'emulators', 'stats', 'database', 'offers', 'pages', 'keys'];
 const META_HOOKS = ['details', 'trending', 'search', 'items', 'live', 'prices', 'wishlist'];
 const PERMS = ['fs', 'registry', 'network', 'library'];
 const POLICY_KEYS = ['collects', 'purpose', 'storage', 'sharing', 'retention', 'control'];
@@ -32,10 +32,13 @@ const plugins = dirs('plugins').filter(d => fs.existsSync(path.join(root, 'plugi
   need(!m.hosts || (Array.isArray(m.hosts) && m.hosts.every(h => /^[a-z0-9.-]+$/i.test(h))), where, 'hosts must be a list of host names');
   need(m.type !== 'metadata' || (Array.isArray(m.provides) && m.provides.length && m.provides.every(h => META_HOOKS.includes(h))), where, `provides must be a list of: ${META_HOOKS.join(', ')}`);
   need(m.tab == null || (typeof m.tab === 'object' && [m.tab.label, m.tab.before].every(v => v == null || typeof v === 'string')), where, 'tab must be { "label": text, "before": page }');
+  need(m.keys == null || (Array.isArray(m.keys) && m.keys.length <= 20 && new Set(m.keys.map(k => k?.id)).size === m.keys.length
+    && m.keys.every(k => ID.test(k?.id || '') && typeof k.label === 'string' && k.label.trim() && (k.key == null || typeof k.key === 'string'))), where, 'keys must be a list of up to 20 { "id", "label", "key" }');
+  need(m.type !== 'keys' || m.keys?.length, where, 'a plugin of type "keys" must list its keys');
   need(m.priority == null || Number.isFinite(m.priority), where, 'priority must be a number');
   need(m.dataPolicy == null || (policyOk(m.dataPolicy.en) && Object.values(m.dataPolicy).every(policyOk)), where, `dataPolicy needs, for "en" and any other language: ${POLICY_KEYS.join(', ')}`);
   need(!m.permissions?.includes('library') || m.dataPolicy, where, 'a plugin with the "library" permission needs a dataPolicy');
-  return { ...pick(m, [...META, 'type', 'platform', 'platforms', 'permissions', 'hosts', 'provides', 'priority', 'requires', 'conflicts', 'minAppVersion']), path: `plugins/${d}` };
+  return { ...pick(m, [...META, 'type', 'platform', 'platforms', 'permissions', 'hosts', 'provides', 'keys', 'priority', 'requires', 'conflicts', 'minAppVersion']), path: `plugins/${d}` };
 });
 
 const themes = dirs('themes').filter(f => f.endsWith('.json')).map(f => {
