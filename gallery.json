@@ -917,7 +917,7 @@
       "name": "Lobby",
       "version": "1.0.0",
       "author": "ChoiceZero",
-      "description": "Cards in a line that goes back into the distance, with reflections, on silver and green.",
+      "description": "In the style of the second Xbox 360 dashboard: cards in a line that goes back into the distance, with reflections, on silver and green.",
       "license": "GPL-3.0-or-later",
       "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
       "path": "bigthemes/lobby.json"
@@ -941,6 +941,26 @@
       "license": "GPL-3.0-or-later",
       "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
       "path": "bigthemes/mosaic.json"
+    },
+    {
+      "id": "panorama",
+      "name": "Panorama",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "In the style of the Xbox Series X and S home screen: the artwork fills the screen, with round buttons on top and a line of square tiles near the bottom.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/panorama.json"
+    },
+    {
+      "id": "pivot",
+      "name": "Pivot",
+      "version": "1.0.0",
+      "author": "ChoiceZero",
+      "description": "In the style of the last Xbox 360 dashboard: pages of tiles on light gray, with a large one in the middle and small ones at its sides.",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+      "path": "bigthemes/pivot.json"
     },
     {
       "id": "pocket",

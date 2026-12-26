@@ -5,7 +5,7 @@
   "author": "ChoiceZero",
   "license": "GPL-3.0-or-later",
   "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
-  "description": "Cards in a line that goes back into the distance, with reflections, on silver and green.",
+  "description": "In the style of the second Xbox 360 dashboard: cards in a line that goes back into the distance, with reflections, on silver and green.",
   "colors": {
     "bg": "#e4e9e6",
     "panel": "#f4f7f5",

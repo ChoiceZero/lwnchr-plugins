@@ -1,0 +1,60 @@
+{
+  "id": "panorama",
+  "name": "Panorama",
+  "version": "1.0.0",
+  "author": "ChoiceZero",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/ChoiceZero/lwnchr-plugins",
+  "description": "In the style of the Xbox Series X and S home screen: the artwork fills the screen, with round buttons on top and a line of square tiles near the bottom.",
+  "colors": {
+    "bg": "#0b100c",
+    "panel": "#151c17",
+    "raise": "#232c26",
+    "hover": "#323d35",
+    "line": "rgba(255, 255, 255, .13)",
+    "line2": "rgba(255, 255, 255, .28)",
+    "text": "#ffffff",
+    "text2": "#dfe6e0",
+    "muted": "#b0bbb3",
+    "faint": "#748078",
+    "accent": "#7ad86f",
+    "on-accent": "#0a1f08"
+  },
+  "font": {
+    "family": "\"Segoe UI\", \"Selawik\", \"Open Sans\", system-ui, sans-serif"
+  },
+  "background": "game",
+  "tiles": "square",
+  "tileSize": 262,
+  "fontSize": 24,
+  "radius": 12,
+  "wallpaper": {
+    "image": "radial-gradient(ellipse 70% 60% at 80% 10%, rgba(40, 130, 60, .5), transparent 75%), linear-gradient(180deg, #0f1a12, #070a08)",
+    "dim": 0,
+    "blur": 0
+  },
+  "css": [
+    ".big-tabs { gap: .6em; }",
+    ".big-tabs button { height: calc(68 * var(--big-px)); padding: 0 1.2em; border-radius: 3em; background: color-mix(in srgb, var(--raise) 78%, transparent); }",
+    ".big-tabs button:not(.on, :focus) { width: calc(68 * var(--big-px)); justify-content: center; padding: 0; gap: 0; overflow: hidden; border-radius: 50%; font-size: 0; }",
+    ".big .big-tabs svg.i { flex: none; width: calc(30 * var(--big-px)); height: calc(30 * var(--big-px)); }",
+    ".big .big-tabs button.on { background: var(--text); color: var(--bg); }",
+    ".big-ui[data-page=home] .big-now { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: .6em; }",
+    ".big-ui[data-page=home] .big-now h1 { font-size: 2.6em; text-shadow: 0 .05em .5em rgba(0, 0, 0, .7); }",
+    ".big-ui[data-page=home] .big-body { flex: none; height: calc(530 * var(--big-px)); padding-top: 0; padding-bottom: 0; scroll-snap-type: y mandatory; }",
+    ".big-body section { display: flex; flex-direction: column; height: 82%; scroll-snap-align: start; }",
+    ".big-body section:last-child { height: 100%; }",
+    ".big-body h2 { margin: 0 0 .1em; font-size: .85em; color: var(--text2); text-shadow: 0 1px 4px rgba(0, 0, 0, .7); }",
+    ".big-row { align-items: flex-end; gap: calc(14 * var(--big-px)); }",
+    ".big-row .big-tile { box-shadow: 0 .3em 1em rgba(0, 0, 0, .45); }",
+    ".big-row .big-tile:first-child { width: calc(356 * var(--big-px)); }",
+    ".big-row .big-name, .big-grid .big-tile:not(.app) .big-name { position: absolute; inset: auto 0 0; padding: 1.8em .8em .6em; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); color: #fff; opacity: 0; }",
+    ".big .big-tile:focus .big-name { opacity: 1; }",
+    ".big .big-tile:focus { outline-width: calc(5 * var(--big-px)); outline-offset: calc(4 * var(--big-px)); }",
+    ".big-grid { --big-w: calc(262 * var(--big-px)); }",
+    ".big-art img { object-position: center 30%; }",
+    ".big-art:not(:empty)::after { background: linear-gradient(180deg, rgba(8, 12, 9, .6), rgba(8, 12, 9, .05) 25%, rgba(8, 12, 9, .15) 45%, rgba(8, 12, 9, .92)); }",
+    ".big:has(.big-grid) .big-art { opacity: .25; }",
+    ".big-btn { border-radius: 2em; }"
+  ]
+}

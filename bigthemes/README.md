@@ -8,7 +8,7 @@ Layouts for lwnchr's big screen, separate from the app's [themes](../themes). Se
 | [Pocket](pocket.json) | Square tiles on light gray, round buttons for the tabs | Switch Like Home (Steam theme) |
 | [Slant](slant.json) | Tall slanted panels; the one in focus opens | Tilted Home (Steam theme) |
 | [Marquee](marquee.json) | Undimmed artwork, a very large title, a strip of small tiles | Art Hero, Fullscreen Home (Steam themes) |
-| [Lobby](lobby.json) | Cards that go back into the distance, with reflections | NXE Deck, Game Cover Reflections (Steam themes) |
+| [Lobby](lobby.json) | Cards that go back into the distance, with reflections | Xbox 360, second dashboard; NXE Deck, Game Cover Reflections (Steam themes) |
 | [Cutout](cutout.json) | Torn paper in red and black, a crooked menu | Phantom (Steam theme) |
 | [Catalog](catalog.json) | Names in columns on paper, one picture beside them | Home Concealer (Steam theme) |
 | [Terminal](terminal.json) | A list of names on a green screen | Pip-Boy (Steam theme) |
@@ -18,8 +18,10 @@ Layouts for lwnchr's big screen, separate from the app's [themes](../themes). Se
 | [Bubbles](bubbles.json) | Glossy round bubbles in rows of three and four | PlayStation Vita |
 | [Channels](channels.json) | Rounded channels, four to a row, with the clock at the bottom | Wii |
 | [Duo](duo.json) | The artwork on a top screen, and two rows of small tiles on a bottom one | Nintendo DS, 3DS |
-| [Blades](blades.json) | The tabs are tall blades at both sides | Xbox 360 |
+| [Blades](blades.json) | The tabs are tall blades at both sides | Xbox 360, first dashboard |
 | [Mosaic](mosaic.json) | Flat square tiles, with one large tile for every four small ones | Xbox One |
+| [Panorama](panorama.json) | The artwork fills the screen, over a line of square tiles | Xbox Series X and S |
+| [Pivot](pivot.json) | Pages of tiles on light gray, with a large one in the middle | Xbox 360, last dashboard |
 | [Discs](discs.json) | Every game is a disc, and the one in focus slides out and spins | None |
 | [Stripes](stripes.json) | Vertical stripes from edge to edge, where the one in focus expands | None |
 | [Shelf](shelf.json) | Game cases on a shelf, spines out, where the one in focus shows its cover | None |
