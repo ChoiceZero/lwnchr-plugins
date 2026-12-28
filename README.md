@@ -13,6 +13,7 @@ lwnchr lists this gallery under **Settings → Gallery** out of the box. You can
 | --- | --- |
 | [plugins](plugins) | Game libraries, achievements, artwork and prices, installed apps. How to write a plugin. |
 | [themes](themes) | Colors and layouts. How to make a theme. |
+| [bigthemes](bigthemes) | Layouts for big screen. How to make one. |
 | [languages](languages) | Translations. How to write a language pack. |
 | [site](site) | The gallery site's styles and script. `node scripts/build-site.js` builds it into `_site`, and a workflow publishes it on every push to `main`. |
 
@@ -41,6 +42,10 @@ A gallery is a public GitHub repository, or any web folder served over HTTPS, wi
     { "id": "nord", "name": "Nord", "version": "1.0.0", "author": "you", "description": "…", "license": "MIT",
       "repository": "https://github.com/you/your-gallery", "path": "themes/nord.json" }
   ],
+  "bigThemes": [
+    { "id": "wall", "name": "Wall", "version": "1.0.0", "author": "you", "description": "…", "license": "MIT",
+      "repository": "https://github.com/you/your-gallery", "path": "bigthemes/wall.json" }
+  ],
   "languages": [
     { "id": "nl", "name": "Nederlands", "version": "1.0.0", "author": "you", "description": "…", "license": "MIT",
       "repository": "https://github.com/you/your-gallery", "path": "languages/nl.json" }
@@ -48,11 +53,11 @@ A gallery is a public GitHub repository, or any web folder served over HTTPS, wi
 }
 ```
 
-- `path` points to the plugin's folder (which holds `plugin.json` and its code) or to the theme's or language's JSON file.
+- `path` points to the plugin's folder (which holds `plugin.json` and its code) or to the JSON file of the theme, big screen theme or language. A lwnchr up to 1.1.1 ignores `bigThemes`.
 - For a GitHub repository, lwnchr reads files from the default branch through `raw.githubusercontent.com`. For any other link, it reads them next to `gallery.json`.
 - The fields in `gallery.json` are only for display. On install, lwnchr reads the real `plugin.json` or theme file and checks it.
 
-In this repository, `node scripts/build-gallery.js` rebuilds `gallery.json` from the plugin, theme and language files and checks every one. `node scripts/build-gallery.js --check` fails when `gallery.json` is out of date; CI runs it.
+In this repository, `node scripts/build-gallery.js` rebuilds `gallery.json` from the plugin, theme, big screen theme and language files and checks every one. `node scripts/build-gallery.js --check` fails when `gallery.json` is out of date; CI runs it.
 
 ### Install links
 
@@ -62,7 +67,7 @@ A link like this on any web page opens lwnchr and offers to install one item of 
 lwnchr://install?kind=plugin&id=my-launcher&gallery=https%3A%2F%2Fgithub.com%2Fyou%2Fyour-gallery
 ```
 
-- `kind` is `plugin`, `theme` or `lang`. `id` is the entry's `id` in `gallery.json`.
+- `kind` is `plugin`, `theme`, `big` (a big screen theme) or `lang`. `id` is the entry's `id` in `gallery.json`.
 - `gallery` is the gallery's address, URL-encoded. Without it, the link means this gallery.
 - lwnchr shows the item, its source and the access it asks for, and installs nothing until the user confirms. For any other gallery it adds a third-party warning.
 - GitHub removes `lwnchr://` links from READMEs, so put them on a web page of your own.
