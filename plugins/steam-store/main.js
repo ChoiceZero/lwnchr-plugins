@@ -6,6 +6,8 @@ const API = 'https://api.steampowered.com';
 const CDN = 'https://shared.akamai.steamstatic.com/store_item_assets/';
 const REQ = { include_assets: true, include_basic_info: true, include_release: true, include_reviews: true };
 
+// LW.norm keeps only a-z and 0-9, so two titles in Japanese would count as the same name.
+const fold = s => String(s ?? '').replace(/[™®©]/g, '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 const lang = ctx => LW.steamLang(ctx.lang);
 // The store region (ctx.region, like 'us') and its currency (ctx.currency) pick the prices.
 const cc = ctx => ctx.region || 'us';
@@ -59,7 +61,8 @@ lwnchr.register({
     let id = ctx.game.steamAppId;
     if (!id) {
       const s = await ctx.fetchJSON(`${STORE}/api/storesearch/?term=${encodeURIComponent(ctx.game.name)}&l=english&cc=${cc(ctx)}`);
-      id = LW.pickSteamMatch(s.items, ctx.game.name)?.id;
+      // The search is fuzzy, so only the same name counts.
+      id = (s.items || []).find(i => fold(i.name) === fold(ctx.game.name))?.id;
     }
     const d = id && await appDetails(ctx, id);
     if (!d) return null;

@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
-const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const ID = /^[a-z0-9][a-z0-9-]{0,40}$/; // lwnchr skips longer ids
 const LANG_ID = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/;
 const TYPES = ['library', 'achievements', 'metadata', 'apps', 'emulators', 'stats', 'database', 'offers', 'pages', 'keys'];
 const META_HOOKS = ['details', 'trending', 'search', 'items', 'live', 'prices', 'wishlist'];

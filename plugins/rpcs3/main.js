@@ -4,6 +4,9 @@
 // PS3 language numbers used in TROP_xx.SFM file names.
 const PS3_LANGS = { ja: '00', en: '01', fr: '02', es: '03', de: '04', it: '05', nl: '06', pt: '07', ru: '08', ko: '09', 'zh-TW': '10', 'zh-CN': '11', fi: '12', sv: '13', da: '14', no: '15', pl: '16', 'pt-BR': '17', tr: '19' };
 
+// LW.norm keeps only a-z and 0-9, so two titles in Japanese would count as the same name.
+const fold = s => String(s ?? '').replace(/[™®©]/g, '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+
 function roots(ctx) {
   const h = ctx.home;
   const list = ctx.lines(ctx.config.rpcs3Path);
@@ -16,13 +19,13 @@ function roots(ctx) {
 lwnchr.register({
   async achievements(ctx) {
     if (ctx.game.platform !== 'emulator') return null;
-    const want = LW.norm(ctx.game.name);
+    const want = fold(ctx.game.name);
     for (const root of roots(ctx)) {
       const dir = ctx.join(root, 'dev_hdd0', 'home', '00000001', 'trophy');
       for (const set of await ctx.fs.list(dir)) {
         const base = ctx.join(dir, set);
         const conf = LW.parseTrophyXml(await ctx.fs.read(ctx.join(base, 'TROPCONF.SFM')) || '');
-        if (!conf.title || LW.norm(conf.title) !== want) continue;
+        if (!conf.title || fold(conf.title) !== want) continue;
         // Names in the user's language when the set has them, else the set's default language.
         const code = PS3_LANGS[ctx.lang] || PS3_LANGS[ctx.lang.split('-')[0]];
         const text = (code && await ctx.fs.read(ctx.join(base, `TROP_${code}.SFM`))) || await ctx.fs.read(ctx.join(base, 'TROP.SFM'));

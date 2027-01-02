@@ -9,11 +9,12 @@ lwnchr.register({
     const C = (ctx.region || 'us').toUpperCase();
     let list = await get(C);
     if (!list.length && C !== 'US') list = await get('US');
+    // The list also has games that are only discounted: discountPercentage is the share of the price left to pay.
     return list
-      .filter(e => e.promotions?.promotionalOffers?.[0]?.promotionalOffers?.length)
+      .filter(e => (e.promotions?.promotionalOffers || []).some(x => x.promotionalOffers?.some(o => o.discountSetting?.discountPercentage === 0)))
       .map(e => {
         const img = type => e.keyImages?.find(k => k.type === type)?.url;
-        const slug = e.catalogNs?.mappings?.[0]?.pageSlug || e.productSlug || e.urlSlug;
+        const slug = e.catalogNs?.mappings?.[0]?.pageSlug || (e.productSlug !== '[]' && e.productSlug) || e.urlSlug;
         return {
           id: e.id, service: 'epic', name: e.title, description: e.description, badge: 'freeNow',
           image: img('OfferImageWide') || img('DieselStoreFrontWide') || e.keyImages?.[0]?.url, hero: img('DieselStoreFrontWide') || img('OfferImageWide'),

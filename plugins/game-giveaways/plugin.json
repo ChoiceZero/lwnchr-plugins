@@ -1,7 +1,7 @@
 {
   "id": "game-giveaways",
   "name": "Game giveaways",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "ChoiceZero",
   "description": "PC, console and mobile games given away by Epic Games, Steam, GOG, itch.io, IndieGala and more, with when they start and end and what you need to claim them. Epic's next free games show too, mystery ones included. Links to Amazon Luna's page for Prime members' games, without reading it. Data from GamerPower.com, itch.io and the Epic Games Store; not affiliated with any of them.",
   "license": "GPL-3.0-or-later",

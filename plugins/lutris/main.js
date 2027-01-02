@@ -6,15 +6,17 @@ const dataDirs = ctx => [`${ctx.home}/.local/share/lutris`, `${ctx.home}/.var/ap
 
 // Installed games from pga.db: [{ id, name, slug, playtime (hours), lastplayed (unix seconds), favorite }].
 async function dbGames(ctx) {
-  const out = new Map();
+  const out = [], taken = new Set();
   for (const dir of dataDirs(ctx)) {
     const db = await ctx.fs.readBytes(ctx.join(dir, 'pga.db')), rows = t => LW.sqliteRows(db, t) || [];
     // Lutris keeps favorites in a category with this name, in every language.
     const cat = rows('categories').find(c => c.name === 'favorite')?.id;
     const favs = new Set(rows('games_categories').filter(x => x.category_id === cat).map(x => x.game_id));
-    for (const g of rows('games')) if (g.installed && g.name && g.slug && !out.has(g.slug)) out.set(g.slug, { ...g, favorite: favs.has(g.id) });
+    // Two installs of a game share its slug, so a slug is only skipped when another folder had it.
+    const games = rows('games').filter(g => g.installed && g.name && g.slug && !taken.has(g.slug));
+    for (const g of games) { taken.add(g.slug); out.push({ ...g, favorite: favs.has(g.id) }); }
   }
-  return [...out.values()];
+  return out;
 }
 
 // Without a database, the game files (<slug>-<unix time>.yml) still list the games, named from their slug.

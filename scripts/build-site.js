@@ -25,6 +25,7 @@ const TYPES = {
   stats: ['Statistics', 'See how, when and what you play.', '<path d="M4 20h16M7 16v-5M12 16V5M17 16V9"/>'],
   database: ['Databases', 'Look up charts, prices, players and everything else about a game.', '<path d="M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>'],
   offers: ['Deals and giveaways', 'See what shops give away or sell for less.', '<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-4-6-4-6-1.5S9 7 12 7c3 0 6 .5 6-1.5S13.5 3 12 7z"/>'],
+  keys: ['Keys', 'Add actions you start with a key.', '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8"/>'],
   pages: ['Pages', 'Add a tab with pages of their own.', '<path d="M4 6h16M4 12h16M4 18h16"/>'],
 };
 const SYSTEMS = { windows: 'Windows', linux: 'Linux', macos: 'macOS' };
