@@ -1,7 +1,7 @@
 {
   "id": "lutris",
   "name": "Lutris",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": "ChoiceZero",
   "description": "Finds the games installed in Lutris, with their titles, favorites and the playtime Lutris recorded, and starts them through Lutris.",
   "license": "GPL-3.0-or-later",

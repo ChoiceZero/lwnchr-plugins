@@ -26,11 +26,12 @@ async function epic(ctx) {
     if (!o) return [];
     const img = t => e.keyImages?.find(k => k.type === t)?.url, mystery = /mystery game/i.test(e.title);
     const slug = !mystery && (e.catalogNs?.mappings?.[0]?.pageSlug || (typeof e.productSlug === 'string' && e.productSlug !== '[]' && e.productSlug));
-    const base = e.price?.totalPrice?.originalPrice;
+    // Epic counts in the currency's smallest unit, which for yen and won is the whole one; lwnchr always takes hundredths.
+    const total = e.price?.totalPrice, base = Math.round((total?.originalPrice || 0) * 10 ** (2 - (total?.currencyInfo?.decimals ?? 2)));
     return [{
       id: `epic:${e.id}`, title: e.title, shop: 'Epic Games Store', mystery, start: Date.parse(o.startDate), end: Date.parse(o.endDate),
       image: img('OfferImageWide') || img('DieselStoreFrontWide') || e.keyImages?.[0]?.url, url: slug ? `https://store.epicgames.com/p/${slug}` : 'https://store.epicgames.com/free-games',
-      price: { cents: 0, base: base || undefined, discount: base ? 100 : undefined, currency: e.price?.totalPrice?.currencyCode }, description: mystery ? '' : e.description,
+      price: { cents: 0, base: base || undefined, discount: base ? 100 : undefined, currency: total?.currencyCode }, description: mystery ? '' : e.description,
       platforms: 'PC', eligibility: `${fill(w.account, 'Epic Games')} ${fill(w.region, region)}`,
     }];
   });

@@ -1,7 +1,7 @@
 {
   "id": "openxbl",
   "name": "Xbox network",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "ChoiceZero",
   "description": "Xbox achievements through OpenXBL (xbl.io), matched by name with the games on your Xbox profile. Needs an OpenXBL API key.",
   "license": "GPL-3.0-or-later",
