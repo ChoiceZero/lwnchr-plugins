@@ -73,6 +73,15 @@ const mins = (map, key) => Object.values(map[key] || {}).reduce((a, b) => a + b,
   assert.deepEqual([...r.wrapped].map(w => [w.year, w.title]), [[2026, 'Tu resumen de 2026'], [2025, 'Tu resumen de 2025']]);
   assert.ok(tile(r, 'overview', 'Objetivo semanal'));
 
+  // Launchers that close at once leave sessions of seconds. Games or months that only add up to a minute together don't fail.
+  const brief = (id, ...days) => game(id, { sessions: days.map(d => ({ t: at(`${d}T10:00:00`), ms: 36e3 })) });
+  saved = null;
+  r = await run('2026-12-02T00:00:00', [brief('a', '2026-05-01'), brief('b', '2026-05-01')]);
+  assert.equal(r.wrapped.length, 0);
+  saved = null;
+  r = await run('2026-12-02T00:00:00', [brief('a', '2026-05-01', '2026-06-01')]);
+  assert.equal(r.wrapped[0].slides.find(s => s.title === 'Your biggest month').value, 'May');
+
   // An empty library doesn't fail, in either language.
   saved = null;
   for (const lang of ['en', 'es', 'fr']) { r = await run('2026-12-02T00:00:00', [], { lang, owned: [] }); assert.equal(r.wrapped.length, 0); }

@@ -244,11 +244,12 @@ function build(s, whole, ctx, now) {
   // Two years are compared only when both were recorded in full.
   const firstMonth = [...all.months.keys()].sort()[0];
   const wrapFor = y => {
-    const from = `${y - 1}-12-01`, to = `${y}-12-01`, r = between(from, to);
-    if (r.min < 1) return null;
+    const from = `${y - 1}-12-01`, to = `${y}-12-01`, r = between(from, to), best = top(r.games);
+    // Several games can add up to a minute without one of them reaching it.
+    if (!best.length) return null;
     const a = keyDate(from).getTime(), b = keyDate(to).getTime(), within = at => at >= a && at < b;
-    const before = between(`${y - 2}-12-01`, from), best = top(r.games), [n1, m1] = best[0], g1 = byN.get(n1);
-    const active = top(r.days), run = streaks(new Set(active.map(([k]) => k)), to).best, mon = top(r.months, 1)[0];
+    const before = between(`${y - 2}-12-01`, from), [n1, m1] = best[0], g1 = byN.get(n1);
+    const active = top(r.days), run = streaks(new Set(active.map(([k]) => k)), to).best, mon = [...r.months].sort((x, z) => z[1] - x[1])[0];
     const daysOf = n => new Set([s.days, s.extra].flatMap(map => Object.entries(map).filter(([k, g]) => k.length === 10 && k >= from && k < to && g[n] >= 1).map(([k]) => k))).size;
     const wd = Array(7).fill(0); for (const [k, m] of r.days) wd[keyDate(k).getDay()] += m;
     const wdSum = wd.reduce((x, m) => x + m, 0), wdTop = wd.indexOf(Math.max(...wd));

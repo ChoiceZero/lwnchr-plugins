@@ -5,7 +5,7 @@
     {
       "id": "advanced-stats",
       "name": "Advanced statistics",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "ChoiceZero",
       "description": "Adds a Statistics tab: playtime by day, game, genre and platform, your habits and streaks, new games in your store libraries, and a Wrapped of your year every 1 December. Everything stays on your computer.",
       "license": "GPL-3.0-or-later",
